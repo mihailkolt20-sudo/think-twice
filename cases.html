@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>База кейсов. Think Twice</title>
+<meta name="description" content="Реальные истории, когда пост, реклама или товар модного бренда обернулись скандалом. Что опубликовали, чем кончилось и как можно было иначе.">
+<meta property="og:title" content="База кейсов Think Twice">
+<meta property="og:description" content="Реальные истории, когда пост модного бренда обернулся скандалом, и как можно было иначе.">
+<meta property="og:image" content="og.png">
+<meta name="apple-mobile-web-app-title" content="Think Twice">
+<meta name="theme-color" content="#F4F4F2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css?v=42">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="cases">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="cases.html" aria-current="page">База кейсов</a>
+      <a href="account.html">Кабинет</a>
+    </nav>
+    <a class="btn btn-ink top-cta" href="check.html">Проверить пост</a>
+  </div>
+</header>
+
+<main class="flow wide">
+  <div class="wrap">
+    <div class="cat-head">
+      <h1>База кейсов</h1>
+      <p class="sub">Реальные истории, когда пост, реклама или товар бренда обернулись скандалом. Что опубликовали, чем кончилось и как можно было сказать иначе.</p>
+    </div>
+
+    <div class="cat-tools">
+      <label class="search">
+        <span class="sr">Поиск по базе</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Бренд или слово из поста" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="topics" id="topics" role="radiogroup" aria-label="Тема"></div>
+      <div class="cat-bar">
+        <p class="found" id="found" aria-live="polite">&nbsp;</p>
+        <label class="sort"><span>Сначала</span>
+          <select id="sort"><option value="new">новые</option><option value="old">старые</option><option value="ru">российские</option></select>
+        </label>
+      </div>
+    </div>
+
+    <!-- загрузка: заглушки той же высоты, чтобы страница не прыгала -->
+    <div class="case-grid" id="grid" aria-busy="true">
+      <div class="ccard skel"></div><div class="ccard skel"></div><div class="ccard skel"></div>
+      <div class="ccard skel"></div><div class="ccard skel"></div><div class="ccard skel"></div>
+    </div>
+
+    <!-- пусто: фильтр ничего не нашёл -->
+    <section class="state" id="empty" hidden>
+      <h2>Таких кейсов пока нет</h2>
+      <p>Попробуйте другое слово или уберите тему. Бот всё равно проверит ваш пост по всей базе.</p>
+      <button class="btn btn-ink" type="button" id="reset">Сбросить фильтры</button>
+    </section>
+
+    <!-- ошибка: база не загрузилась -->
+    <section class="state" id="error" hidden>
+      <h2>База не загрузилась</h2>
+      <p>Похоже, пропал интернет. Проверьте соединение и попробуйте ещё раз.</p>
+      <button class="btn btn-ink" type="button" id="retry">Попробовать снова</button>
+    </section>
+
+    <section class="cat-cta" aria-labelledby="cta-h">
+      <div>
+        <h2 id="cta-h">Не хотите в эту базу?</h2>
+        <p>Вставьте текст поста. Бот сверит его со всеми кейсами и покажет, что исправить.</p>
+      </div>
+      <a class="btn btn-lime" href="check.html">Проверить пост<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#C8F23A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </section>
+    <p class="demo-note" id="updated"></p>
+  </div>
+</main>
+
+<footer class="foot foot-plain">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
+      <p class="foot-copy">© 2026 Think Twice</p>
+      <p class="foot-note">Кейсы пересказаны по публикациям СМИ, ссылка на источник есть в каждой карточке. Названия брендов принадлежат их владельцам.</p>
+    </div>
+    <nav class="foot-col" aria-label="Сервис">
+      <p class="foot-h">Сервис</p>
+      <a href="index.html">Главная</a>
+      <a href="cases.html">База кейсов</a>
+      <a href="plans.html">Тарифы</a>
+    </nav>
+    <nav class="foot-col" aria-label="Начать">
+      <p class="foot-h">Начать</p>
+      <a href="check.html">Проверить пост</a>
+      <a href="#" data-bot>Бот в Telegram</a>
+    </nav>
+    <nav class="foot-col" aria-label="Документы">
+      <p class="foot-h">Документы</p>
+      <a href="oferta.html">Публичная оферта</a>
+      <a href="politika.html">Обработка данных</a>
+    </nav>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Меню">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Главная</span></a>
+  <a href="cases.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>База</span></a>
+  <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
+  <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
+</nav>
+<script src="assets/app.js?v=29"></script>
+</body>
+</html>

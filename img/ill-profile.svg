@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Бирка с профилем бренда">
+  <path d="M60 12v14" stroke="#0F0F0F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M36 30h48l10 14v52a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10V44z" fill="#fff" stroke="#0F0F0F" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="60" cy="40" r="6" fill="#C8F23A" stroke="#0F0F0F" stroke-width="4"/>
+  <path d="M40 60h40M40 72h28" stroke="#0F0F0F" stroke-width="4" stroke-linecap="round"/>
+  <rect x="38" y="80" width="44" height="14" rx="7" fill="#E5372B" stroke="#0F0F0F" stroke-width="3"/>
+</svg>

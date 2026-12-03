@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Разбор поста. Think Twice</title>
+<meta name="description" content="Шаг 2 из 2. Уровень риска, тип ошибки, похожий кейс и что исправить.">
+<meta property="og:title" content="Think Twice. Проверка постов до публикации">
+<meta property="og:image" content="og.png">
+<meta name="apple-mobile-web-app-title" content="Think Twice">
+<meta name="theme-color" content="#F4F4F2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css?v=42">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="result">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="cases.html">База кейсов</a>
+      <a href="account.html">Кабинет</a>
+    </nav>
+    <a class="btn btn-ink top-cta" href="check.html" aria-current="page">Проверить пост</a>
+  </div>
+</header>
+
+<main class="flow">
+  <div class="wrap">
+    <a class="crumb" href="check.html?edit=1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Изменить текст</a>
+    <div class="steps" aria-hidden="true"><span class="done"></span><span class="now"></span></div>
+    <p class="step-label">Шаг 2 из 2</p>
+    <h1 id="r-title">Проверяем пост</h1>
+
+    <!-- пусто: нечего разбирать -->
+    <section id="empty" hidden>
+      <p class="sub">Пока нечего разбирать: текст поста не найден.</p>
+      <div class="form-actions" style="margin-top:24px"><a class="btn btn-ink" href="check.html">Вставить текст поста</a></div>
+    </section>
+
+    <!-- ошибка: закончились проверки по тарифу -->
+    <section class="state" id="limit" hidden>
+      <h2>Бесплатные проверки закончились</h2>
+      <p>Текст сохранён. Подключите Pro или Max в кабинете, и разбор продолжится.</p>
+      <a class="btn btn-ink" href="account.html#plan">Выбрать тариф</a>
+    </section>
+
+    <!-- проверка идёт -->
+    <div class="analyzing" id="analyzing" aria-live="polite">
+      <p class="astep" data-a="0"><i></i>Читаю текст фраза за фразой</p>
+      <p class="astep" data-a="1"><i></i>Сверяю с базой реальных кейсов</p>
+      <p class="astep" data-a="2"><i></i>Учитываю профиль бренда</p>
+    </div>
+
+    <!-- успех: разбор -->
+    <div class="report" id="report" hidden>
+      <section class="box" aria-labelledby="v-h">
+        <div class="verdict-top"><h2 id="v-h">Итог</h2><span class="risk" id="v-risk"><i></i><span></span></span></div>
+        <p class="decision" id="v-decision"></p>
+        <div class="meter" aria-hidden="true"><i id="v-meter"></i></div>
+        <div class="meter-l" aria-hidden="true"><span>низкий</span><span>средний</span><span>высокий</span></div>
+      </section>
+
+      <section class="box" aria-labelledby="q-h">
+        <h2 id="q-h">Ваш пост</h2>
+        <p class="quote" id="v-quote"></p>
+      </section>
+
+      <section class="box" id="findings-box" aria-labelledby="f-h">
+        <h2 id="f-h">Что нашёл бот</h2>
+        <div id="v-findings"></div>
+      </section>
+
+      <div class="form-actions" id="v-actions"></div>
+      <p class="demo-note">Это пример проверки на сайте. Полный разбор делает бот в Telegram.</p>
+    </div>
+  </div>
+</main>
+<nav class="tabbar" aria-label="Меню">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Главная</span></a>
+  <a href="cases.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>База</span></a>
+  <a href="check.html" class="tab-main" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
+  <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
+</nav>
+<script src="assets/app.js?v=29"></script>
+</body>
+</html>

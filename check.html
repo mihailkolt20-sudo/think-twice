@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Проверить пост. Think Twice</title>
+<meta name="description" content="Расскажите о бренде и вставьте текст поста. Бот сверит его с базой реальных кейсов и покажет риск.">
+<meta property="og:title" content="Think Twice. Проверка постов до публикации">
+<meta property="og:image" content="og.png">
+<meta name="apple-mobile-web-app-title" content="Think Twice">
+<meta name="theme-color" content="#F4F4F2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css?v=42">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="check">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="cases.html">База кейсов</a>
+      <a href="account.html">Кабинет</a>
+    </nav>
+    <a class="btn btn-ink top-cta" href="check.html" aria-current="page">Проверить пост</a>
+  </div>
+</header>
+
+<main class="flow">
+  <div class="wrap">
+    <div class="steps" aria-hidden="true"><span class="now"></span><span></span></div>
+    <p class="step-label">Шаг 1 из 2</p>
+    <h1>Проверить пост</h1>
+    <p class="sub">Расскажите о бренде и вставьте текст. Бот сверит его с базой реальных кейсов.</p>
+
+    <!-- пришли из карточки кейса -->
+    <div class="banner" id="from-case" hidden><span><b>Сравним с кейсом <span id="fc-name"></span>.</b> Бот проверит ваш пост на этот риск и на все остальные. <a id="fc-link" href="cases.html">Открыть кейс</a></span></div>
+    <div class="banner" id="recheck" hidden><span><b>Проверяем снова.</b> Поправьте текст и отправьте ещё раз.</span></div>
+
+    <form class="form" id="check-form" novalidate>
+      <!-- профиль уже сохранён: короткая сводка -->
+      <div class="pf-sum" id="pf-sum" hidden>
+        <div><small>Профиль бренда</small><b id="pf-sum-text"></b></div>
+        <button class="btn btn-ghost" type="button" id="pf-edit">Изменить</button>
+      </div>
+
+      <fieldset class="group" id="pf-fields">
+        <legend>1. О бренде</legend>
+        <p class="hint">Один раз. Бот запомнит ответы и учтёт их в каждом разборе.</p>
+        <div class="field" id="f-name">
+          <label for="name">Название бренда</label>
+          <input id="name" name="name" type="text" autocomplete="organization" placeholder="Например, tkan.studio" maxlength="40" aria-describedby="name-err">
+          <span class="msg-err" id="name-err">Напишите название. Бот подставит его в разбор.</span>
+        </div>
+
+        <fieldset class="field" id="f-age">
+          <legend>Возраст аудитории</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="age" value="18–24"><span>18–24</span></label>
+            <label class="pill"><input type="radio" name="age" value="22–35"><span>22–35</span></label>
+            <label class="pill"><input type="radio" name="age" value="30–45"><span>30–45</span></label>
+            <label class="pill"><input type="radio" name="age" value="45+"><span>45+</span></label>
+          </div>
+          <span class="msg-err">Выберите возраст аудитории.</span>
+        </fieldset>
+
+        <fieldset class="field" id="f-tone">
+          <legend>Тон бренда</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="tone" value="спокойный"><span>Спокойный</span></label>
+            <label class="pill"><input type="radio" name="tone" value="дружелюбный"><span>Дружелюбный</span></label>
+            <label class="pill"><input type="radio" name="tone" value="дерзкий"><span>Дерзкий</span></label>
+            <label class="pill"><input type="radio" name="tone" value="премиальный"><span>Премиальный</span></label>
+          </div>
+          <span class="msg-err">Выберите тон, даже если он смешанный.</span>
+        </fieldset>
+
+        <fieldset class="field" id="f-avoid">
+          <legend>Каких тем избегаете?</legend>
+          <span class="hint">Можно выбрать несколько или ни одной. Если пост их заденет, риск будет выше.</span>
+          <div class="pills">
+            <label class="pill"><input type="checkbox" name="avoid" value="body"><span>Тело и размер</span></label>
+            <label class="pill"><input type="checkbox" name="avoid" value="ai"><span>Нейросети</span></label>
+            <label class="pill"><input type="checkbox" name="avoid" value="news"><span>Трагедии и новости</span></label>
+            <label class="pill"><input type="checkbox" name="avoid" value="gender"><span>Шутки про пол</span></label>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend id="text-legend">2. Текст поста</legend>
+        <div class="field" id="f-text">
+          <label for="text">Пост, реклама, акция или описание картинки. Черновик тоже подойдёт.</label>
+          <textarea id="text" name="text" maxlength="2000" placeholder="Например: Новая коллекция уже на сайте. Размеры XS–XL." aria-describedby="text-err text-count"></textarea>
+          <span class="msg-err" id="text-err">Вставьте текст поста.</span>
+          <span class="counter" id="text-count">0 из 2000</span>
+        </div>
+        <div class="field">
+          <span class="hint">Нет своего текста? Возьмите пример:</span>
+          <div class="examples">
+            <button type="button" data-ex="0">Новая коллекция</button>
+            <button type="button" data-ex="1">Лицо бренда</button>
+            <button type="button" data-ex="3">После марафона</button>
+            <button type="button" data-ex="2">Снова в наличии</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button class="btn btn-ink" type="submit">Проверить пост</button>
+      </div>
+      <p class="demo-note">Текст и профиль хранятся только в этом браузере.</p>
+    </form>
+  </div>
+</main>
+<nav class="tabbar" aria-label="Меню">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Главная</span></a>
+  <a href="cases.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>База</span></a>
+  <a href="check.html" class="tab-main" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
+  <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
+</nav>
+<script src="assets/app.js?v=29"></script>
+</body>
+</html>

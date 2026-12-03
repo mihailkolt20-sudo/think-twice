@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Think Twice. Проверка постов до публикации</title>
+<meta name="description" content="Вставьте текст поста: Think Twice сверит его с базой реальных кейсов и профилем бренда и покажет риск до публикации. 7 дней бесплатно.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Think Twice. Проверка постов до публикации">
+<meta property="og:description" content="Сервис проверит пост по 100+ реальным кейсам и покажет риск до того, как его увидят подписчики.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-title" content="Think Twice">
+<meta name="theme-color" content="#F4F4F2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css?v=42">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="home">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="index.html" aria-current="page">Главная</a>
+      <a href="cases.html">База кейсов</a>
+      <a href="account.html">Кабинет</a>
+    </nav>
+    <a class="btn btn-ink top-cta" href="check.html">Проверить пост</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Первый экран: сразу проверка -->
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="wrap home-grid">
+      <div class="home-left">
+        <h1 id="hero-title">Вы придумали пост. <span class="accent">Think Twice</span> подумает дважды</h1>
+        <p class="lead">Вставьте текст. Сервис сверит его со 100+ реальными кейсами и профилем бренда и покажет риск до публикации.</p>
+
+        <form class="quick" id="quick-form" novalidate>
+          <div class="field" id="f-quick">
+            <label class="sr" for="quick-text">Текст поста</label>
+            <textarea id="quick-text" name="text" maxlength="2000" rows="4" placeholder="Например: Новая коллекция уже на сайте. Размеры XS–XL." aria-describedby="quick-err"></textarea>
+            <span class="msg-err" id="quick-err">Вставьте текст поста.</span>
+          </div>
+          <div class="examples">
+            <span class="hint">Пример:</span>
+            <button type="button" data-ex="0">Новая коллекция</button>
+            <button type="button" data-ex="1">Лицо бренда</button>
+            <button type="button" data-ex="3">После марафона</button>
+          </div>
+          <button class="btn btn-lime" type="submit">Проверить пост<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#C8F23A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <p class="note" id="quick-note">Бесплатно и без регистрации. Профиль бренда спросим на следующем шаге.</p>
+        </form>
+      </div>
+
+      <div class="home-stage">
+        <div class="scene" id="scene" aria-hidden="true">
+        <!-- 1. черновик поста -->
+        <div class="sc sc-post">
+          <article class="ig ig-mini">
+            <header class="ig-head"><span class="ig-ava">t</span><span class="ig-name"><b>tkan.studio</b><small>черновик</small></span><span class="ig-more">•••</span></header>
+            <div class="ig-photo fabric-denim"><span class="ig-tag">осень–зима</span><p class="ig-poster">Новая<br>коллекция</p><span class="ig-mark">tkan.studio</span><i class="scan"></i></div>
+            <p class="ig-cap"><b>tkan.studio</b> Новая коллекция <span class="cap-old">для тех, кто <span class="hl">следит за собой</span></span><span class="cap-new">уже на сайте</span>. Размеры XS–M.</p>
+          </article>
+          <span class="sc-btn">Проверить в Think Twice</span>
+          <span class="sc-ok"><span class="risk low"><i></i>Низкий риск</span>можно публиковать</span>
+        </div>
+        <!-- 2. заставка -->
+        <div class="sc sc-intro">
+          <svg class="spark s1" viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20 27 21.5 21.5 27 20 40 18.5 27 13 21.5 0 20 13 18.5 18.5 13 20 0Z"/></svg>
+          <svg class="spark s2" viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20 27 21.5 21.5 27 20 40 18.5 27 13 21.5 0 20 13 18.5 18.5 13 20 0Z"/></svg>
+          <svg class="spark s3" viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20 27 21.5 21.5 27 20 40 18.5 27 13 21.5 0 20 13 18.5 18.5 13 20 0Z"/></svg>
+          <p>Проверка<br>в Think Twice</p>
+        </div>
+        <!-- 3. разговор с ботом -->
+        <div class="sc sc-chat">
+          <div class="cp-msg me">Новая коллекция для тех, кто следит за собой. Размеры XS–M.</div>
+          <div class="cp-row cp-wait"><span class="cp-ava"><img src="img/logo.svg" alt="" width="40" height="40"></span><div class="cp-typing"><i></i><i></i><i></i></div></div>
+          <div class="cp-row cp-ans"><span class="cp-ava"><img src="img/logo.svg" alt="" width="40" height="40"></span>
+            <div class="cp-msg bot"><span class="risk high"><i></i>Высокий риск</span><p>«Следит за собой» прочитают как упрёк тем, у кого размер больше M.</p><p><b>Похожий кейс:</b> Lululemon, 2013. «Некоторым телам наши леггинсы не подходят».</p><p class="cp-fix"><b>Правка:</b> Новая коллекция уже на сайте.</p></div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Последние проверки: видны, если человек уже проверял пост -->
+  <section class="sec-s" id="home-history" aria-labelledby="hist-title" hidden>
+    <div class="wrap">
+      <div class="row-head">
+        <h2 id="hist-title">Ваши последние проверки</h2>
+        <a class="more" href="account.html">Все в кабинете</a>
+      </div>
+      <div class="hist-list" id="hist-list"></div>
+    </div>
+  </section>
+
+  <!-- 3. База кейсов -->
+  <section class="sec-s" aria-labelledby="types-title">
+    <div class="wrap">
+      <div class="row-head">
+        <div>
+          <h2 id="types-title">Так уже было</h2>
+          <p>Реальные истории брендов: что опубликовали и чем всё закончилось. Бот сверяет ваш пост со всей базой.</p>
+        </div>
+        <a class="more" href="cases.html">Вся база</a>
+      </div>
+      <div class="topic-links" id="home-topics"></div>
+      <div class="case-grid" id="home-cases" data-ids="katami-fake-model-2026,monochrome-parade-2025,adidas-boston-2017">
+        <div class="ccard skel"></div><div class="ccard skel"></div><div class="ccard skel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Как это работает -->
+  <section class="sec-s" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="row-head"><h2 id="how-title">Как это работает</h2></div>
+      <div class="grid-3 steps-3">
+        <article class="feature">
+          <div class="feature-head c-red">
+            <span class="ill"><img src="img/ill-profile.svg" alt="" width="84" height="84"></span>
+            <div><h3>1. Профиль бренда</h3><small>один раз</small></div>
+          </div>
+          <p>Название, аудитория, тон и темы, которых бренд избегает. Бот учитывает их в каждом разборе.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-head c-sky">
+            <span class="ill"><img src="img/ill-text.svg" alt="" width="84" height="84"></span>
+            <div><h3>2. Текст поста</h3><small>черновик подойдёт</small></div>
+          </div>
+          <p>Пост, реклама, акция или рассылка. Бот читает фразу за фразой и ищет двойной смысл.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-head c-wine">
+            <span class="ill"><img src="img/ill-cases.svg" alt="" width="84" height="84"></span>
+            <div><h3>3. Разбор</h3><small>за несколько секунд</small></div>
+          </div>
+          <p>Уровень риска, опасные фразы, похожие истории из базы и что исправить. Проверка сохраняется в кабинете.</p>
+        </article>
+      </div>
+      <p class="tg-note">Тот же разбор делает бот в Telegram: пришлите пост сообщением. <a href="#" data-bot>Открыть бота</a></p>
+    </div>
+  </section>
+
+  <!-- 5. Тарифы -->
+  <section class="sec-s" id="plans" aria-labelledby="plans-title">
+    <div class="wrap">
+      <div class="row-head">
+        <div><h2 id="plans-title">Тарифы</h2><p>Удалённый пост обходится дороже месяца подписки.</p></div>
+        <a class="more" href="plans.html">Сравнить тарифы</a>
+      </div>
+      <div class="plans plans-3">
+        <a class="plan" href="plans.html?plan=start"><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price">0 <small>рублей за 7 дней</small></p><ul><li>10 проверок на весь период</li><li>Полный разбор: риск, тип, кейс, правка</li><li>1 профиль бренда</li><li>Тон: сбалансированный</li></ul><span class="plan-go">Начать бесплатно</span></a>
+        <a class="plan best" href="plans.html?plan=pro"><span class="tag">Популярный</span><h3>Pro</h3><p class="for">Для SMM-специалиста бренда</p><p class="price">1&nbsp;990 <small>рублей в месяц</small></p><ul><li>100 проверок в месяц</li><li>Полный разбор: риск, тип, кейс, правка</li><li>Свой тон бренда: строгий, сбалансированный или дерзкий</li><li>Реклама, акции, рассылки, идеи сторис</li><li>История проверок без срока</li></ul><span class="plan-go">Выбрать Pro</span></a>
+        <a class="plan dark" href="plans.html?plan=max"><h3>Max</h3><p class="for">Для команды и агентства</p><p class="price">4&nbsp;990 <small>рублей в месяц</small></p><ul><li>300 проверок в месяц</li><li>До 5 профилей бренда, свой тон у каждого</li><li>Команда до 5 человек</li><li>Согласование с собственником в боте</li><li>Отчёт для собственника, приоритет в очереди</li></ul><span class="plan-go">Выбрать Max</span></a>
+      </div>
+      <p class="plans-note">Закончились проверки? Докупите пакет: 30 проверок за 590&nbsp;рублей</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot foot-plain">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
+      <p class="foot-copy">© 2026 Think Twice</p>
+      <p class="foot-note">Сервис и бот в Telegram, которые проверяют посты модных брендов до публикации.</p>
+      <p class="foot-note">Кейсы пересказаны по публикациям СМИ, ссылка на источник есть в каждой карточке.</p>
+    </div>
+    <nav class="foot-col" aria-label="Сервис">
+      <p class="foot-h">Сервис</p>
+      <a href="check.html">Проверить пост</a>
+      <a href="cases.html">База кейсов</a>
+      <a href="account.html">Кабинет</a>
+      <a href="plans.html">Тарифы</a>
+    </nav>
+    <nav class="foot-col" aria-label="Бот">
+      <p class="foot-h">Бот</p>
+      <a href="#how">Как работает</a>
+      <a href="#" data-bot>Бот в Telegram</a>
+    </nav>
+    <nav class="foot-col" aria-label="Документы">
+      <p class="foot-h">Документы</p>
+      <a href="oferta.html">Публичная оферта</a>
+      <a href="politika.html">Обработка данных</a>
+    </nav>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Меню">
+  <a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Главная</span></a>
+  <a href="cases.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>База</span></a>
+  <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
+  <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
+</nav>
+<script src="assets/app.js?v=29"></script>
+</body>
+</html>

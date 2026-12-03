@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Текст поста под лупой">
+  <rect x="18" y="14" width="66" height="86" rx="10" fill="#fff" stroke="#0F0F0F" stroke-width="4"/>
+  <path d="M30 32h40M30 44h30M30 56h40M30 68h24" stroke="#0F0F0F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M30 56h40" stroke="#E5372B" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="78" cy="72" r="20" fill="#C8F23A" stroke="#0F0F0F" stroke-width="4"/>
+  <path d="M70 72h16" stroke="#E5372B" stroke-width="5" stroke-linecap="round"/>
+  <path d="M92 86l14 14" stroke="#0F0F0F" stroke-width="7" stroke-linecap="round"/>
+</svg>

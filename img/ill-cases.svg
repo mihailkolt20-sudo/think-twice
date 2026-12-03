@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Стопка похожих кейсов">
+  <rect x="30" y="14" width="64" height="44" rx="10" fill="#C8F23A" stroke="#0F0F0F" stroke-width="4" transform="rotate(8 62 36)"/>
+  <rect x="22" y="34" width="68" height="48" rx="10" fill="#fff" stroke="#0F0F0F" stroke-width="4" transform="rotate(-6 56 58)"/>
+  <rect x="18" y="56" width="76" height="50" rx="10" fill="#fff" stroke="#0F0F0F" stroke-width="4"/>
+  <circle cx="34" cy="72" r="6" fill="#E5372B" stroke="#0F0F0F" stroke-width="3"/>
+  <path d="M46 70h34M30 88h50" stroke="#0F0F0F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M30 96h28" stroke="#E5372B" stroke-width="4" stroke-linecap="round"/>
+</svg>

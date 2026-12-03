@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кабинет. Think Twice</title>
+<meta name="description" content="Личный кабинет Think Twice: история проверок, профиль бренда, тариф и остаток проверок.">
+<meta property="og:title" content="Think Twice. Проверка постов до публикации">
+<meta property="og:image" content="og.png">
+<meta name="apple-mobile-web-app-title" content="Think Twice">
+<meta name="theme-color" content="#F4F4F2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css?v=42">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="account">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="cases.html">База кейсов</a>
+      <a href="account.html" aria-current="page">Кабинет</a>
+    </nav>
+    <a class="btn btn-ink top-cta" href="check.html">Проверить пост</a>
+  </div>
+</header>
+
+<main class="flow wide">
+  <div class="wrap">
+
+    <!-- вход: учебный, без пароля -->
+    <section class="acc-login" id="login" hidden aria-labelledby="login-h">
+      <h1 id="login-h">Вход в кабинет</h1>
+      <p class="sub">Здесь история ваших проверок, профиль бренда и тариф.</p>
+      <form class="form" id="login-form" novalidate>
+        <div class="field" id="f-uname">
+          <label for="uname">Как к вам обращаться</label>
+          <input id="uname" name="uname" type="text" autocomplete="given-name" maxlength="40" placeholder="Например, Анна">
+          <span class="msg-err">Напишите имя.</span>
+        </div>
+        <div class="field" id="f-uemail">
+          <label for="uemail">Email</label>
+          <input id="uemail" name="uemail" type="email" autocomplete="email" inputmode="email" placeholder="name@brand.ru">
+          <span class="msg-err" id="uemail-err">Проверьте email: в нём должны быть @ и домен.</span>
+        </div>
+        <div class="field" id="f-uagree">
+          <label class="check"><input type="checkbox" name="uagree"><span>Согласен на <a href="politika.html">обработку данных</a></span></label>
+          <span class="msg-err">Без согласия войти не получится.</span>
+        </div>
+        <div class="form-actions"><button class="btn btn-ink" type="submit">Войти</button></div>
+        <p class="demo-note">Учебный вход: без пароля, данные хранятся только в этом браузере.</p>
+      </form>
+    </section>
+
+    <!-- кабинет -->
+    <div id="acc" hidden>
+      <div class="acc-head">
+        <div>
+          <h1 id="acc-hello">Кабинет</h1>
+          <p class="sub" id="acc-email"></p>
+        </div>
+        <button class="btn btn-ghost" type="button" id="logout">Выйти</button>
+      </div>
+
+      <div class="banner ok" id="acc-saved" role="status" hidden><span><b>Профиль сохранён.</b> Следующие проверки учтут новые ответы.</span></div>
+
+      <div class="acc-grid">
+        <div class="acc-col">
+          <!-- тариф -->
+          <section class="cbox sub-card" aria-labelledby="sub-h">
+            <div class="sub-top">
+              <h2 id="sub-h">Тариф</h2>
+              <span class="sub-name" id="sub-name">Start</span>
+            </div>
+            <p class="sub-left"><b id="sub-left">10</b> <span id="sub-of">из 10 проверок осталось</span></p>
+            <div class="quota" aria-hidden="true"><i id="sub-bar"></i></div>
+            <p class="sub-until" id="sub-until"></p>
+            <div class="banner bad" id="sub-empty" hidden><span><b>Проверки закончились.</b> Подключите Pro или Max, чтобы продолжить.</span></div>
+            <a class="btn btn-ink" href="#plan" id="sub-change">Сменить тариф</a>
+          </section>
+
+          <!-- профиль бренда -->
+          <section class="cbox" aria-labelledby="pf-h">
+            <div class="sub-top">
+              <h2 id="pf-h">Профиль бренда</h2>
+              <button class="btn btn-ghost sm-btn" type="button" id="pf-edit">Изменить</button>
+            </div>
+            <dl class="pf-list" id="pf-view"></dl>
+            <p class="muted" id="pf-none" hidden>Профиль не заполнен. С ним бот учитывает аудиторию, тон и темы, которых бренд избегает.</p>
+
+            <form class="pf-form" id="pf-form" novalidate hidden>
+              <div class="field" id="f-name">
+                <label for="name">Название бренда</label>
+                <input id="name" name="name" type="text" autocomplete="organization" maxlength="40" placeholder="Например, tkan.studio">
+                <span class="msg-err">Напишите название.</span>
+              </div>
+              <fieldset class="field" id="f-age">
+                <legend>Возраст аудитории</legend>
+                <div class="pills">
+                  <label class="pill"><input type="radio" name="age" value="18–24"><span>18–24</span></label>
+                  <label class="pill"><input type="radio" name="age" value="22–35"><span>22–35</span></label>
+                  <label class="pill"><input type="radio" name="age" value="30–45"><span>30–45</span></label>
+                  <label class="pill"><input type="radio" name="age" value="45+"><span>45+</span></label>
+                </div>
+                <span class="msg-err">Выберите возраст аудитории.</span>
+              </fieldset>
+              <fieldset class="field" id="f-tone">
+                <legend>Тон бренда</legend>
+                <div class="pills">
+                  <label class="pill"><input type="radio" name="tone" value="спокойный"><span>Спокойный</span></label>
+                  <label class="pill"><input type="radio" name="tone" value="дружелюбный"><span>Дружелюбный</span></label>
+                  <label class="pill"><input type="radio" name="tone" value="дерзкий"><span>Дерзкий</span></label>
+                  <label class="pill"><input type="radio" name="tone" value="премиальный"><span>Премиальный</span></label>
+                </div>
+                <span class="msg-err">Выберите тон.</span>
+              </fieldset>
+              <fieldset class="field">
+                <legend>Каких тем избегаете?</legend>
+                <div class="pills">
+                  <label class="pill"><input type="checkbox" name="avoid" value="body"><span>Тело и размер</span></label>
+                  <label class="pill"><input type="checkbox" name="avoid" value="ai"><span>Нейросети</span></label>
+                  <label class="pill"><input type="checkbox" name="avoid" value="news"><span>Трагедии и новости</span></label>
+                  <label class="pill"><input type="checkbox" name="avoid" value="gender"><span>Шутки про пол</span></label>
+                </div>
+              </fieldset>
+              <div class="form-actions">
+                <button class="btn btn-ink" type="submit">Сохранить</button>
+                <button class="btn btn-ghost" type="button" id="pf-cancel">Отмена</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- установка на домашний экран -->
+          <section class="cbox install-box" id="install" aria-labelledby="inst-h">
+            <img src="img/icons/icon-192.png" alt="" width="56" height="56">
+            <div>
+              <h2 id="inst-h">Think Twice на экране телефона</h2>
+              <p id="inst-text">Откроется с домашнего экрана как приложение. База кейсов и история проверок работают даже без интернета.</p>
+              <button class="btn btn-ink" type="button" id="inst-btn" hidden>Установить</button>
+              <p class="muted" id="inst-ios" hidden>В Safari нажмите «Поделиться», затем «На экран „Домой“».</p>
+              <p class="muted" id="inst-other" hidden>Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».</p>
+              <p class="muted" id="inst-done" hidden>Приложение уже установлено. Открывайте его с домашнего экрана.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- история -->
+        <section class="cbox acc-hist" aria-labelledby="h-h">
+          <div class="sub-top">
+            <h2 id="h-h">История проверок</h2>
+            <button class="btn btn-ghost sm-btn" type="button" id="h-clear" hidden>Очистить</button>
+          </div>
+          <div class="hist-list one" id="h-list"></div>
+          <div class="state flat" id="h-empty" hidden>
+            <h2>Проверок пока нет</h2>
+            <p>Вставьте текст поста, и разбор сохранится здесь.</p>
+            <a class="btn btn-ink" href="check.html">Проверить пост</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- тарифы -->
+      <section class="acc-plans" id="plan" aria-labelledby="plan-h">
+        <div class="row-head">
+          <div><h2 id="plan-h">Сменить тариф</h2><p>Оплата на сайте. Сейчас работает тестовый режим: деньги не списываются.</p></div>
+          <a class="more" href="plans.html">Сравнить подробно</a>
+        </div>
+        <div class="plans plans-3" id="acc-plans">
+          <a class="plan" data-plan="start" href="plans.html?plan=start"><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price">0 <small>рублей за 7 дней</small></p><ul><li>10 проверок на весь период</li><li>1 профиль бренда</li></ul><span class="plan-go">Начать бесплатно</span></a>
+          <a class="plan" data-plan="pro" href="checkout.html?plan=pro"><h3>Pro</h3><p class="for">Для SMM-специалиста бренда</p><p class="price">1&nbsp;990 <small>рублей в месяц</small></p><ul><li>100 проверок в месяц</li><li>Свой тон бренда</li><li>История проверок без срока</li></ul><span class="plan-go">Перейти к оплате</span></a>
+          <a class="plan" data-plan="max" href="checkout.html?plan=max"><h3>Max</h3><p class="for">Для команды и агентства</p><p class="price">4&nbsp;990 <small>рублей в месяц</small></p><ul><li>300 проверок в месяц</li><li>До 5 профилей бренда</li><li>Команда до 5 человек</li></ul><span class="plan-go">Перейти к оплате</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot foot-plain">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
+      <p class="foot-copy">© 2026 Think Twice</p>
+      <p class="foot-note">Сервис и бот в Telegram, которые проверяют посты модных брендов до публикации.</p>
+    </div>
+    <nav class="foot-col" aria-label="Сервис">
+      <p class="foot-h">Сервис</p>
+      <a href="check.html">Проверить пост</a>
+      <a href="cases.html">База кейсов</a>
+      <a href="account.html">Кабинет</a>
+      <a href="plans.html">Тарифы</a>
+    </nav>
+    <nav class="foot-col" aria-label="Бот">
+      <p class="foot-h">Бот</p>
+      <a href="#" data-bot>Бот в Telegram</a>
+    </nav>
+    <nav class="foot-col" aria-label="Документы">
+      <p class="foot-h">Документы</p>
+      <a href="oferta.html">Публичная оферта</a>
+      <a href="politika.html">Обработка данных</a>
+    </nav>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Меню">
+  <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Главная</span></a>
+  <a href="cases.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>База</span></a>
+  <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
+  <a href="account.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
+</nav>
+<script src="assets/app.js?v=29"></script>
+</body>
+</html>

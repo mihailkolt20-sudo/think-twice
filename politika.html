@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Обработка данных. Think Twice</title>
+<meta name="apple-mobile-web-app-title" content="Think Twice">
+<meta name="theme-color" content="#F4F4F2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/style.css?v=42">
+</head>
+<body data-page="doc">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="cases.html">База кейсов</a>
+      <a href="account.html">Кабинет</a>
+    </nav>
+    <a class="btn btn-ink top-cta" href="check.html">Проверить пост</a>
+  </div>
+</header>
+<main class="flow">
+  <div class="wrap">
+    <a class="crumb" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>На главную</a>
+    <h1>Обработка данных</h1>
+    <div class="form" style="gap:16px">
+      <p><b>Что хранит сайт.</b> Профиль бренда и текст поста, которые вы ввели на этом сайте, хранятся только в вашем браузере. На сервер они не отправляются.</p>
+      <p><b>Оплата.</b> Email и ник в Telegram нужны, чтобы прислать чек и подключить тариф в боте. Они передаются платёжному сервису вместе с суммой. Данные карты вводятся на странице платёжного сервиса, сайт их не получает. Это требование закона о персональных данных (152-ФЗ).</p>
+      <p><b>Как удалить.</b> Очистите данные сайта в настройках браузера или нажмите кнопку ниже.</p>
+      <p><b>Бот в Telegram.</b> Условия работы бота будут опубликованы вместе с его запуском.</p>
+      <div class="form-actions"><button class="btn btn-ghost" type="button" id="wipe">Удалить мои данные с этого устройства</button></div>
+      <p class="note" id="wiped" hidden role="status">Готово, данные удалены.</p>
+    </div>
+  </div>
+</main>
+<script>
+document.getElementById('wipe').addEventListener('click', () => {
+  try { ['tt_profile','tt_post','tt_plan','tt_buyer','tt_paid'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  window.name = '';
+  document.getElementById('wiped').hidden = false;
+});
+</script>
+</body>
+</html>
