@@ -1,7 +1,7 @@
 // Think Twice: работа без сети.
 // Страницы, скрипт, стили и база кейсов: сначала сеть, без сети — сохранённая копия.
 // Шрифты и картинки: сначала сохранённая копия, они не меняются.
-const VERSION = 'tt-v1';
+const VERSION = 'tt-v2';
 const CORE = [
   './', 'index.html', 'cases.html', 'case.html', 'check.html', 'result.html',
   'account.html', 'plans.html', 'checkout.html', 'oferta.html', 'politika.html', '404.html',
@@ -42,8 +42,9 @@ self.addEventListener('fetch', e => {
     return;
   }
 
+  // no-cache: браузер обязательно спрашивает сервер, изменился ли файл, и не показывает старую версию
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
       if (res.ok) {
         const copy = res.clone();
         caches.open(VERSION).then(c => c.put(url.origin + url.pathname, copy));

@@ -27,7 +27,7 @@ const store = {
    База кейсов: данные из Google Таблицы, скопированные в data/cases.json
    (tools/sync_cases.py). Посетитель обращается только к нашему сайту.
    ===================================================================== */
-const TOPIC_COLORS = ['var(--red)', 'var(--sky)', 'var(--wine)', 'var(--risk-mid)', 'var(--lime-dark)', 'var(--ink)', 'var(--risk-low)', 'var(--red-dark)', 'var(--muted)'];
+const TOPIC_COLORS = ['var(--red)']; // у цвета одна задача: красный — бренд и главное действие
 const RISK_CLASS = { 'высокий': 'high', 'средний': 'mid', 'низкий': 'low' };
 const plural = (n, one, few, many) => {
   const a = n % 10, b = n % 100;
@@ -205,21 +205,33 @@ if (page === 'home'){
   if (scene){
     const scan = $('.scan', scene), hl = $('.hl', scene);
     const set = s => { scene.className = 'scene ' + s; };
-    if (reduce){ hl.classList.add('on'); set('c a'); }
+    /* шаги слева и подпись над сценой показывают, какой сейчас этап: понятно, с какого места ни начни смотреть */
+    const steps = $$('#how-steps li'), label = $('#how-label');
+    const LABELS = ['Черновик', 'Разбор', 'Правка'];
+    const step = (n, ms) => {
+      steps.forEach((li, k) => {
+        li.classList.toggle('on', k === n - 1); li.classList.toggle('done', k < n - 1);
+        const bar = $('.bar i', li); bar.style.animation = 'none'; void bar.offsetWidth;
+        bar.style.animation = k === n - 1 && ms ? `fillbar ${ms}ms linear forwards` : '';
+      });
+      if (label) label.innerHTML = `<span>Шаг ${n} из 3</span>${LABELS[n - 1]}`;
+    };
+    if (reduce){ hl.classList.add('on'); set('c a'); step(2); }
     else {
       let run = 0, active = false;
       const loop = async id => {
         const ok = () => active && id === run;
         while (ok()){
-          set('p'); hl.classList.remove('on'); scan.classList.remove('go'); await wait(900); if (!ok()) return;
-          void scan.offsetWidth; scan.classList.add('go'); await wait(1300); if (!ok()) return;
-          hl.classList.add('on'); await wait(900); if (!ok()) return;
-          set('p press'); await wait(350); if (!ok()) return;
-          set('i'); await wait(1800); if (!ok()) return;
-          set('c q'); await wait(1200); if (!ok()) return;
-          set('c t'); await wait(1500); if (!ok()) return;
-          set('c a'); await wait(4200); if (!ok()) return;
-          set('p fixed'); await wait(3200);
+          step(1, 4200);
+          set('p'); hl.classList.remove('on'); scan.classList.remove('go'); await wait(1000); if (!ok()) return;
+          void scan.offsetWidth; scan.classList.add('go'); await wait(1600); if (!ok()) return;
+          hl.classList.add('on'); await wait(1600); if (!ok()) return;
+          step(2, 8200);
+          set('c q'); await wait(1400); if (!ok()) return;
+          set('c t'); await wait(1600); if (!ok()) return;
+          set('c a'); await wait(5200); if (!ok()) return;
+          step(3, 4400);
+          set('p fixed'); await wait(4400);
         }
       };
       whenSeen(scene, () => { if (!active){ active = true; loop(++run); } }, () => { active = false; run++; }, .3);
@@ -230,14 +242,16 @@ if (page === 'home'){
   const igc = $('#igc-list');
   if (igc){
     const C = [
-      ['anna.kovaleva', 'Это вы так про девушек с размером L?', '1 мин', 'a1', 48],
-      ['olga_s', 'Отписываюсь. Неприятно читать такое от бренда, который любила', '2 мин', 'a2', 31],
-      ['max.petrov', 'Скрин сохранил, интересно, сколько провисит', '3 мин', 'a3', 22],
-      ['katya.m', 'Удалите это, пожалуйста', '4 мин', 'a4', 17],
-      ['masha_v', 'Больше у вас не покупаю', '5 мин', 'a5', 12],
-      ['ilya_k', 'Жена спрашивает: а размеры больше M у вас для кого тогда?', '6 мин', 'a6', 9],
-      ['sveta.look', 'Отметила подругу, пусть тоже посмотрит', '7 мин', 'a7', 6],
-      ['nastya', 'Ну и пост', '8 мин', 'a8', 4]
+      ['anna.kovaleva', 'Это вы так про девушек с размером L?! 😡', '1 мин', 'a1', 248],
+      ['olga_s', 'Отписываюсь. Не ожидала такого от бренда, который любила 👎', '1 мин', 'a2', 131],
+      ['max.petrov', 'Скрин сохранил 📸 Посмотрим, сколько провисит', '2 мин', 'a3', 96],
+      ['katya.m', 'Удалите это немедленно!!! 🤬', '2 мин', 'a4', 87],
+      ['masha_v', 'Больше у вас ничего не покупаю. Никогда 😤', '3 мин', 'a5', 64],
+      ['ilya_k', 'А размеры больше M у вас для кого тогда? 🙄', '3 мин', 'a6', 52],
+      ['sveta.look', '@lena_ok смотри, что они пишут 😱', '4 мин', 'a7', 41],
+      ['nastya', 'Позор!!! 🤮🤮', '4 мин', 'a8', 38],
+      ['den.kurt', 'SMM-щика уволить 😠', '5 мин', 'a3', 27],
+      ['lera_m', 'Жду извинений. Публичных!! 😡', '5 мин', 'a2', 19]
     ];
     /* Фото комментаторов: положите a1.jpg … a8.jpg в img/ava и перечислите их здесь. Пока список пуст, показывается серый силуэт, как в Instagram. */
     const AVA = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8'];
@@ -245,16 +259,19 @@ if (page === 'home'){
     const heart = '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.4-9.1C1.3 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.7 3.7 4.4 6.9-1.9 4.5-9.4 9.1-9.4 9.1z"/></svg>';
     const add = c => {
       const el = document.createElement('div'); el.className = 'cm';
-      el.innerHTML = `<img src="${AVA.includes(c[3]) ? `img/ava/${c[3]}.jpg` : "img/ava/none.svg"}" alt="" width="36" height="36" loading="lazy"><p><span class="u"></span><span class="x"></span> <span class="t"></span><span class="reply">Ответить</span></p><span>${heart}<span class="l">${c[4]}</span></span>`;
+      el.innerHTML = `<img src="${AVA.includes(c[3]) ? `img/ava/${c[3]}.jpg` : "img/ava/none.svg"}" alt="" width="40" height="40" loading="lazy"><p><span class="u"></span><span class="x"></span> <span class="t"></span><span class="reply">Ответить</span></p><span>${heart}<span class="l">${c[4]}</span></span>`;
       const img = el.querySelector('img'); img.onerror = () => { img.onerror = null; img.src = 'img/ava/none.svg'; };
       el.querySelector('.u').textContent = c[0]; el.querySelector('.x').textContent = c[1]; el.querySelector('.t').textContent = c[2];
-      track.append(el); while (track.children.length > 7) track.firstChild.remove();
+      track.append(el); while (track.children.length > 6) track.firstChild.remove();
     };
+    /* счётчик комментариев растёт вместе с лентой */
+    const cnt = $('#igc-count'); let total = 248;
+    const bump = () => { if (cnt){ total += 3 + Math.floor(Math.random() * 9); cnt.textContent = total; } };
     let i = 0, timer = null;
     if (reduce){ C.slice(0, 5).forEach(add); $$('.cm', track).forEach(c => c.style.animation = 'none'); }
     else {
-      C.slice(0, 3).forEach(add); i = 3;
-      whenSeen(igc, () => { if (!timer) timer = setInterval(() => add(C[i++ % C.length]), 1500); }, () => { clearInterval(timer); timer = null; });
+      C.slice(0, 5).forEach(add); i = 5;
+      whenSeen(igc, () => { if (!timer) timer = setInterval(() => { add(C[i++ % C.length]); bump(); }, 2300); }, () => { clearInterval(timer); timer = null; });
     }
   }
 
@@ -316,6 +333,9 @@ if (page === 'home'){
   }
 
   /* 5. Ленты с типами ошибок едут вместе с прокруткой, в разные стороны */
+  /* бегущая строка на первом экране: идёт всегда, копия ленты нужна, чтобы шов не был виден */
+  $$('.run-track').forEach(t => { t.innerHTML += t.innerHTML; });
+
   const belts = $$('.belt-row');
   if (belts.length && !reduce){
     let raf = 0;
@@ -871,10 +891,28 @@ if (page === 'home'){
     $('#home-history').hidden = false;
   }
 
-  loadCases().then(d => {
-    const tb = $('#home-topics');
-    d.topics.forEach(t => tb.append(h('a', { href: 'cases.html?topic=' + encodeURIComponent(t.name), style: '--c:' + d.color[t.name] }, [h('i'), t.name])));
-  }).catch(() => {});
+  /* «База пополняется»: сверху по очереди появляются кейсы из базы, начиная с самых новых */
+  const feed = $('#base-feed');
+  if (feed) loadCases().then(d => {
+    const list = d.cases.slice().sort((a, b) => b.year - a.year);
+    const row = (c, fresh) => h('li', { class: fresh ? 'fresh' : null }, [h('a', { href: 'case.html?id=' + encodeURIComponent(c.id) }, [
+      h('span', { class: 'bf-top' }, [h('b', { text: c.brand }), h('span', { text: String(c.year) }), fresh ? h('em', { text: 'добавлен' }) : null]),
+      h('span', { class: 'bf-title', text: c.title })
+    ])]);
+    list.slice(0, 3).reverse().forEach(c => feed.prepend(row(c)));
+    if (reduce || list.length < 4) return;
+    let k = 3, timer = null;
+    const push = () => {
+      $$('.fresh', feed).forEach(x => x.classList.remove('fresh'));
+      feed.prepend(row(list[k++ % list.length], true));
+      while (feed.children.length > 3) feed.lastChild.remove();
+    };
+    const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting && !timer) timer = setInterval(push, 3200);
+      if (!en.isIntersecting){ clearInterval(timer); timer = null; }
+    }));
+    io ? io.observe(feed) : (timer = setInterval(push, 3200));
+  }).catch(() => { feed.closest('.base-card').classList.add('no-feed'); });
 }
 
 /* =====================================================================
