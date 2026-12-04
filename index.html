@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=44">
+<link rel="stylesheet" href="assets/style.css?v=45">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="home">
@@ -95,7 +95,7 @@
   </section>
 
   <!-- 3. Цена ошибки: коротко, без красного фона -->
-  <section class="sec-s pain" aria-labelledby="pain-title">
+  <section class="slab slab-wine pain" aria-labelledby="pain-title">
     <div class="wrap pain-grid">
       <div>
         <h2 id="pain-title">Пост выходит за минуту. Скандал живёт годами</h2>
@@ -109,7 +109,7 @@
   </section>
 
   <!-- 4. Как это работает: шаги идут вместе с анимацией, понятно с любого места -->
-  <section class="sec-s how" id="how" aria-labelledby="how-title">
+  <section class="slab slab-lime how" id="how" aria-labelledby="how-title">
     <div class="wrap">
       <h2 id="how-title">Как это работает</h2>
       <div class="how-grid">
@@ -151,10 +151,38 @@
     </div>
   </section>
 
-  <!-- 5. Что можно проверить -->
+  <!-- 5. Что умеет: крупные живые карточки, одна короткая подпись -->
+  <section class="sec-s" aria-labelledby="bento-title">
+    <div class="wrap">
+      <h2 class="h-big" id="bento-title">Что умеет Think Twice</h2>
+      <div class="bento bento-v2">
+        <article class="bcard wide">
+          <div class="btext"><h3>Правка в одну фразу</h3><p>Бот меняет только то, что опасно.</p></div>
+          <div class="bdemo demo-fix" aria-hidden="true">
+            <p class="fx-text">Скидка 20% для тех, кто <span class="fx-bad">наконец влез в джинсы</span><span class="fx-new" data-text="ищет джинсы на осень"></span>.</p>
+            <span class="risk high fx-r1"><i></i>Высокий риск</span><span class="risk low fx-r2"><i></i>Низкий риск</span>
+          </div>
+        </article>
+        <article class="bcard">
+          <div class="btext"><h3>Свой тон бренда</h3><p>Что можно дерзкому, нельзя строгому.</p></div>
+          <div class="bdemo" id="demo-tone" aria-hidden="true">
+            <p class="tone-post">«Свитер, в котором не стыдно проспать будильник»</p>
+            <div class="tone-scale"><i class="tone-track"><b class="tone-knob"></b></i><span>Строгий</span><span>Средний</span><span>Дерзкий</span></div>
+            <p class="tone-out"><span class="risk low"><i></i>Низкий риск</span><span class="tone-why"></span></p>
+          </div>
+        </article>
+        <article class="bcard">
+          <div class="btext"><h3>Все проверки в кабинете</h3><p>Можно вернуться к любому разбору.</p></div>
+          <div class="bdemo"><div class="demo-list" id="demo-list" aria-hidden="true"></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Что можно проверить -->
   <section class="sec-s" aria-labelledby="kinds-title">
     <div class="wrap">
-      <h2 id="kinds-title">Проверяйте всё, что выходит от имени бренда</h2>
+      <h2 class="h-big" id="kinds-title">Проверяйте всё, что выходит от имени бренда</h2>
       <div class="kinds">
         <div class="kinds-list" id="kinds">
           <div class="kind is-active" data-k="0">
@@ -234,7 +262,7 @@
   <section class="sec-s" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
       <div class="row-head">
-        <div><h2 id="plans-title">Тарифы</h2><p>Удалённый пост обходится дороже месяца подписки.</p></div>
+        <div><h2 class="h-big" id="plans-title">Тарифы</h2><p>Удалённый пост обходится дороже месяца подписки.</p></div>
       </div>
       <div class="plans plans-3">
         <a class="plan" data-plan="start" href="check.html"><span class="plan-tag">7 дней бесплатно</span><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price"><b>0</b> <small>рублей за 7 дней</small></p><ul><li>10 проверок</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Тон: сбалансированный</li></ul><span class="plan-go">Начать бесплатно</span></a>
@@ -248,7 +276,7 @@
   <!-- 7. Вопросы: всё дополнительное открывается по нажатию -->
   <section class="sec-s" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
-      <h2 id="faq-title">Вопросы</h2>
+      <h2 class="h-big" id="faq-title">Вопросы</h2>
       <div class="faq">
         <details><summary>Что делать с уровнем риска?</summary><div class="ans"><div class="rules-mini"><p><span class="risk low"><i></i>Низкий</span>Публикуем.</p><p><span class="risk mid"><i></i>Средний</span>Публикуем после согласования с собственником бренда.</p><p><span class="risk high"><i></i>Высокий</span>Переделываем и проверяем снова.</p></div></div></details>
         <details><summary>Чем это отличается от обычной нейросети?</summary><div class="ans">Обычная нейросеть отвечает общими словами. Think Twice сверяет пост с базой реальных кейсов и профилем вашего бренда и всегда отвечает по одной шкале: низкий, средний или высокий риск.</div></details>
@@ -259,9 +287,21 @@
       </div>
     </div>
   </section>
+
+  <!-- 9. Финал -->
+  <section class="slab slab-wine final" aria-labelledby="final-title">
+    <div class="wrap">
+      <h2 id="final-title">Следующий пост проверьте до публикации</h2>
+      <p>Займёт меньше, чем потом объяснять подписчикам, что вы имели в виду.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="check.html">Проверить пост бесплатно</a>
+        <p class="note"><span class="lime-tag">7 дней бесплатно</span> без карты</p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="foot foot-plain">
+<footer class="foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
@@ -294,6 +334,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=30"></script>
+<script src="assets/app.js?v=31"></script>
 </body>
 </html>

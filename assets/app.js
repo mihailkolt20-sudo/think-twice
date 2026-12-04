@@ -385,7 +385,7 @@ if (page === 'home'){
       risk.className = 'risk ' + c; risk.innerHTML = `<i></i>${name}`; why.textContent = text;
     };
     set(reduce ? 2 : 0);
-    if (!reduce) whenSeen(tone, () => { if (!timer) timer = setInterval(() => set((s + 1) % 3), 2200); }, () => { clearInterval(timer); timer = null; });
+    if (!reduce) whenSeen(tone, () => { if (!timer) timer = setInterval(() => set((s + 1) % 3), 3000); }, () => { clearInterval(timer); timer = null; });
   }
 
   // история проверок: новые строки появляются сверху
@@ -400,7 +400,7 @@ if (page === 'home'){
       list.prepend(row); while (list.children.length > 5) list.lastChild.remove();
     };
     for (let j = 0; j < 4; j++) push();
-    if (!reduce) whenSeen(list, () => { if (!timer) timer = setInterval(push, 1800); }, () => { clearInterval(timer); timer = null; });
+    if (!reduce) whenSeen(list, () => { if (!timer) timer = setInterval(push, 2600); }, () => { clearInterval(timer); timer = null; });
   }
   // отчёт: полосы растут при появлении
   const bars = $('.demo-bars');

@@ -1297,3 +1297,77 @@ fieldset.field{border:0;margin:0;padding:0}
 .offer{display:flex;flex-wrap:nowrap;width:fit-content;max-width:100%;border-radius:var(--r-m)}
 .offer span{flex:1 1 auto}
 @media (max-width:760px){.offer{flex-wrap:wrap}}
+
+/* =====================================================================
+   Версия 3: возвращаем выразительность лендинга
+   Салатовый вернулся вторым цветом — только подложки и плашки.
+   Кнопки остаются красными: за главное действие с красным никто не спорит.
+   ===================================================================== */
+:root{--lime:#C8F23A;--lime-dark:#AEDB1C}
+.sub-name{background:var(--lime);color:var(--ink)}
+.cbox.lesson{background:var(--lime)}
+.lime-tag{display:inline-block;padding:4px 10px;border-radius:var(--r-pill);background:var(--lime);color:var(--ink);font-weight:700}
+
+/* крупные заголовки разделов */
+.h-big,.pain h2,.how h2{font:800 clamp(32px,4.6vw,60px)/1.04 var(--display);letter-spacing:-.035em;color:var(--ink)}
+.slab .h-big,.slab.pain h2{color:#fff}
+.slab-lime.how h2{color:var(--ink)}
+
+/* первый экран: мягкие пятна салатового и красного, как на лендинге */
+.hx::before{content:"";position:absolute;inset:-30% -10% auto;height:720px;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 50% at 8% 30%,rgba(200,242,58,.42),transparent 70%),radial-gradient(38% 50% at 94% 18%,rgba(229,55,43,.16),transparent 70%)}
+.offer{box-shadow:none;background:var(--ink)}
+.offer b{background:var(--lime);color:var(--ink)}
+.offer span{color:#fff}
+.base-live{align-self:start;justify-self:start;padding:6px 12px;border-radius:var(--r-pill);background:var(--lime)}
+.base-live i{background:var(--ink);animation:none;box-shadow:none}
+.base-live i{animation:blink 1.4s steps(1) infinite}
+@keyframes blink{50%{opacity:.2}}
+.base-feed a:hover{background:var(--lime)}
+.bf-top em{background:var(--lime);color:var(--ink)}
+.plan[data-plan="start"] .plan-tag{background:var(--lime);color:var(--ink)}
+.chip.lime{background:var(--lime)}
+
+/* цена ошибки: винная полоса вместо красной */
+.slab.pain{padding-bottom:calc(var(--s9) + 56px)}
+.slab.pain .pain-sub{color:rgba(255,255,255,.82)}
+.slab.pain .igc{border:0;box-shadow:0 40px 70px -40px rgba(0,0,0,.6)}
+.slab.pain .pain-grid{align-items:center}
+
+/* как это работает: салатовая полоса, внутри винная сцена */
+.slab-lime.how .how-steps li{background:#fff}
+.slab-lime.how .how-steps li.on{border-color:var(--ink)}
+.slab-lime.how .how-steps li.on .n{background:var(--red)}
+.slab-lime.how .how-steps .bar{background:rgba(0,0,0,.08)}
+.slab-lime.how .how-stage{box-shadow:0 40px 70px -40px rgba(61,13,16,.7)}
+.slab-lime.how .more-info{background:rgba(255,255,255,.7)}
+.slab-lime.how .more-info summary::after{background:var(--surface)}
+
+/* что умеет: крупные карточки, читаются с телефона */
+.bento-v2{margin-top:var(--s6)}
+.bento-v2 .bcard{min-height:380px;gap:var(--s5)}
+.bento-v2 .btext h3{font-size:clamp(24px,2.4vw,32px)}
+.bento-v2 .btext p{font-size:18px;color:var(--text)}
+.bento-v2 .bcard.wide{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s7);min-height:300px}
+.bento-v2 .bcard.wide .btext p{color:rgba(255,255,255,.8)}
+.bento-v2 .bcard.wide .bdemo{background:#fff;min-height:200px;display:flex;flex-direction:column;justify-content:center}
+.bento-v2 .fx-text{font-size:clamp(20px,2vw,26px);padding-bottom:48px}
+.bento-v2 .tone-post{font-size:18px}
+.bento-v2 .tone-track{background:linear-gradient(90deg,var(--lime-dark),var(--red))}
+.bento-v2 .tone-scale{margin-top:var(--s5);font-size:14px}
+.bento-v2 .tone-out{margin-top:var(--s4);font-size:15px}
+.bento-v2 .lrow{font-size:15px}
+.bento-v2 .demo-list{height:244px}
+
+/* финал */
+.slab.final h2{font:800 clamp(32px,4.6vw,60px)/1.04 var(--display);letter-spacing:-.035em}
+.slab.final .note{color:rgba(255,255,255,.85)}
+
+@media (max-width:960px){
+  .bento-v2{grid-template-columns:1fr}
+  .bento-v2 .bcard.wide{grid-template-columns:1fr;gap:var(--s5)}
+}
+@media (max-width:760px){
+  .bento-v2 .bcard{min-height:0;padding:var(--s5)}
+  .offer span{font-size:14px}
+}
