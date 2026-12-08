@@ -52,10 +52,15 @@ async function loadCases(){
   d.topics.forEach((t, i) => { d.color[t.name] = TOPIC_COLORS[i % TOPIC_COLORS.length]; });
   return (casesData = d);
 }
+/* типовая ситуация собрана из многих похожих историй: вместо года пишем «Типовая ситуация», в списках она идёт после реальных */
+const isTypical = c => c.kind === 'typical';
+const caseYear = c => isTypical(c) ? 'Типовая ситуация' : String(c.year);
+const caseRef = c => isTypical(c) ? 'типовая ситуация' : c.year;
+const byNew = (a, b) => isTypical(a) - isTypical(b) || b.year - a.year;
 const riskBadge = (risk, cls = 'risk sm') => h('span', { class: cls + ' ' + (RISK_CLASS[norm(risk)] || 'mid') }, [h('i'), h('span', { text: (risk || 'Средний') + ' риск' })]);
 function caseCard(c, d){
   return h('a', { class: 'ccard', href: 'case.html?id=' + encodeURIComponent(c.id) }, [
-    h('div', { class: 'ccard-top' }, [h('span', { class: 'tag', style: '--c:' + d.color[c.topic] }, [h('i'), c.topic]), h('span', { text: String(c.year) })]),
+    h('div', { class: 'ccard-top' }, [h('span', { class: 'tag', style: '--c:' + d.color[c.topic] }, [h('i'), c.topic]), h('span', { class: isTypical(c) ? 'typ' : null, text: caseYear(c) })]),
     h('h3', { text: c.title }),
     h('p', { class: 'brand', text: c.brand }),
     h('div', { class: 'meta' }, [h('span', { text: [c.format, c.country].filter(Boolean).join(' · ') }), riskBadge(c.risk)])
@@ -573,7 +578,7 @@ function analyze(text, profile, base){
       const kws = c.keywords.filter(w => { const n = stem(w); if (n.length < 4 || !low.includes(n) || seen.has(n)) return false; seen.add(n); return true; });
       return { c, kws, score: kws.length * 10 + (topics.has(c.topic) ? 5 : 0) };
     }).filter(x => x.kws.length >= 2 || (hits.length && (x.kws.length || topics.has(x.c.topic))))
-      .sort((a, b) => b.score - a.score || b.c.year - a.c.year)
+      .sort((a, b) => b.score - a.score || byNew(a.c, b.c))
       .slice(0, 2);
     const strong = cases.find(x => x.kws.length >= 2);
     if (strong){
@@ -581,7 +586,7 @@ function analyze(text, profile, base){
       ranges.push(...f.ranges);
       if (!hits.length) hits.push({
         id: 'base', type: 'Похоже на историю из базы', found: f.first, level: 2, avoided: false,
-        note: `Слова ${strong.kws.map(w => '«' + w + '»').join(', ')} уже звучали в похожей истории из базы (${strong.c.brand.toLowerCase()}, ${strong.c.year}). Подписчики могут прочитать пост так же.`,
+        note: `Слова ${strong.kws.map(w => '«' + w + '»').join(', ')} уже звучали в похожей истории из базы (${strong.c.brand.toLowerCase()}, ${caseRef(strong.c)}). Подписчики могут прочитать пост так же.`,
         fix: strong.c.lesson
       });
     }
@@ -654,7 +659,7 @@ if (page === 'result'){
     let n = 1;
     const caseFindings = () => {
       if (!res.cases.length){ list.append(finding(n++, 'Похожие кейсы', 'Похожих историй в базе нет')); return; }
-      res.cases.forEach(x => list.append(finding(n++, 'Похожий кейс из базы', `${x.c.brand}, ${x.c.year}: ${x.c.title}`, x.c.consequences, 'case.html?id=' + encodeURIComponent(x.c.id))));
+      res.cases.forEach(x => list.append(finding(n++, 'Похожий кейс из базы', `${x.c.brand}, ${caseRef(x.c)}: ${x.c.title}`, x.c.consequences, 'case.html?id=' + encodeURIComponent(x.c.id))));
     };
     if (!res.hits.length){
       list.append(finding(n++, 'Текст', 'Опасных фраз не найдено'));
@@ -727,9 +732,9 @@ if (page === 'cases'){
       const hay = norm([c.brand, c.title, c.what, c.topic, c.country, c.format, c.channel, c.keywords.join(' ')].join(' '));
       return words.every(w => hay.includes(w));
     });
-    list = list.slice().sort((a, b) => state.sort === 'old' ? a.year - b.year
-      : state.sort === 'ru' ? ((b.country === 'Россия') - (a.country === 'Россия')) || b.year - a.year
-      : b.year - a.year);
+    list = list.slice().sort((a, b) => state.sort === 'old' ? isTypical(a) - isTypical(b) || a.year - b.year
+      : state.sort === 'ru' ? ((b.country === 'Россия') - (a.country === 'Россия')) || byNew(a, b)
+      : byNew(a, b));
     grid.textContent = '';
     grid.removeAttribute('aria-busy');
     list.forEach(c => grid.append(caseCard(c, d)));
@@ -755,7 +760,7 @@ if (page === 'cases'){
       if (state.topic && !d.topics.some(x => x.name === state.topic)) state.topic = '';
       pills(d); render();
       const dt = new Date(d.updated);
-      if (!isNaN(dt)) $('#updated').textContent = 'База обновлена ' + dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+      if (!isNaN(dt)){ $('#updated span').textContent = 'База обновлена ' + dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); $('#updated').hidden = false; }
     } catch (e) {
       grid.hidden = true; $('#error').hidden = false; $('#found').textContent = ' ';
     }
@@ -787,14 +792,14 @@ if (page === 'case'){
     topic.append(h('i'), c.topic);
     $('#c-title').textContent = c.title;
     $('#c-brand').textContent = c.brand;
-    $('#c-meta').textContent = [c.year, c.country, c.format, c.channel].filter(Boolean).join(' · ');
+    $('#c-meta').textContent = [caseYear(c), c.country, c.format, c.channel].filter(Boolean).join(' · ');
     $('#c-risk').replaceWith(riskBadge(c.risk));
     ['what', 'reaction', 'consequences', 'lesson'].forEach(k => { $('#c-' + k).textContent = c[k]; });
     const sig = $('#c-signals');
     c.keywords.forEach(w => sig.append(h('span', { text: w })));
     $('#signals-box').hidden = !c.keywords.length;
     $('#c-check').href = 'check.html?case=' + encodeURIComponent(c.id);
-    $('#c-source').textContent = 'Пересказ Think Twice без названий: в базе важна ситуация, а не бренд.';
+    $('#c-source').textContent = isTypical(c) ? 'Типовая ситуация: собрана из многих похожих историй малых брендов, а не из одного случая.' : 'Пересказ Think Twice без названий: в базе важна ситуация, а не бренд.';
 
     /* похожие: сначала та же тема, потом общие слова-сигналы, потом свежие */
     const kw = new Set(c.keywords.map(norm));
@@ -937,9 +942,9 @@ if (page === 'home'){
   /* «База пополняется»: сверху по очереди появляются кейсы из базы, начиная с самых новых */
   const feed = $('#base-feed');
   if (feed) loadCases().then(d => {
-    const list = d.cases.slice().sort((a, b) => b.year - a.year);
+    const list = d.cases.slice().sort(byNew);
     const row = (c, fresh) => h('li', { class: fresh ? 'fresh' : null }, [h('a', { href: 'case.html?id=' + encodeURIComponent(c.id) }, [
-      h('span', { class: 'bf-top' }, [h('b', { text: c.brand }), h('span', { text: String(c.year) }), fresh ? h('em', { text: 'добавлен' }) : null]),
+      h('span', { class: 'bf-top' }, [h('b', { text: c.brand }), h('span', { text: caseYear(c) }), fresh ? h('em', { text: 'добавлен' }) : null]),
       h('span', { class: 'bf-title', text: c.title })
     ])]);
     list.slice(0, 3).reverse().forEach(c => feed.prepend(row(c)));
