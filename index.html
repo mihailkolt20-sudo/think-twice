@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=47">
+<link rel="stylesheet" href="assets/style.css?v=52">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="home">
@@ -37,15 +37,43 @@
 </header>
 
 <main>
-  <!-- 1. Первый экран: проверка сразу + живая база кейсов -->
-  <section class="hx" aria-labelledby="hero-title">
+  <!-- 1. Первый экран: как на лендинге, главный герой — база 100+ кейсов -->
+  <section class="hz" aria-labelledby="hero-title">
+    <div class="wrap hz-head">
+      <h1 id="hero-title">Вы придумали пост. <span class="accent">Think Twice</span> подумает дважды</h1>
+      <p class="lead">Сервис проверяет пост до публикации по базе реальных скандалов и профилю вашего бренда.</p>
+    </div>
+
+    <div class="wrap hz-base">
+      <p class="base-live"><i></i>База пополняется</p>
+      <p class="hz-num" aria-hidden="true">100+</p>
+      <h2 class="hz-sub">реальных историй, когда пост бренда обернулся скандалом</h2>
+      <p class="hz-note">Без названий брендов: важна ситуация, а не кто ошибся</p>
+    </div>
+
+    <!-- бегущая строка: идёт всегда, на наведении останавливается -->
+    <div class="run" aria-hidden="true">
+      <div class="run-row"><div class="run-track">
+        <span class="chip"><i class="d-high"></i>шутка про размер</span><span class="chip lime"><i class="d-mid"></i>ИИ-модель без пометки</span><span class="chip"><i class="d-mid"></i>чужой принт</span><span class="chip"><i class="d-high"></i>акция на фоне новостей</span><span class="chip lime"><i class="d-high"></i>«лишние килограммы»</span><span class="chip"><i class="d-mid"></i>сгенерированный отзыв</span><span class="chip"><i class="d-high"></i>шутка про пол</span><span class="chip lime"><i class="d-mid"></i>«авторский» дизайн</span>
+      </div></div>
+      <div class="run-row rev"><div class="run-track">
+        <span class="chip"><i class="d-mid"></i>«новое лицо бренда»</span><span class="chip"><i class="d-high"></i>траур и скидки</span><span class="chip lime"><i class="d-high"></i>«до и после»</span><span class="chip"><i class="d-mid"></i>чужая съёмка</span><span class="chip"><i class="d-mid"></i>шутка про блондинок</span><span class="chip lime"><i class="d-high"></i>«для тех, кто следит за собой»</span><span class="chip"><i class="d-mid"></i>фейковый отзыв</span><span class="chip"><i class="d-high"></i>символы трагедий</span>
+      </div></div>
+    </div>
+
+
+    <div class="wrap hz-cta">
+      <a class="btn btn-lime" href="check.html">Проверить пост бесплатно<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <p class="hz-offer"><span class="lime-tag">7 дней бесплатно</span> 10 проверок без карты, потом <a href="#plans">от 1&nbsp;990&nbsp;рублей в месяц</a></p>
+    </div>
+  </section>
+
+  <!-- 1б. Быстрая проверка и свежие кейсы из базы -->
+  <section class="hx try" id="try" aria-labelledby="try-title">
     <div class="wrap hx-grid">
       <div class="hx-left">
-        <h1 id="hero-title">Вы придумали пост. <span class="accent">Think Twice</span> подумает дважды</h1>
-        <p class="lead">Сверим текст с базой реальных скандалов и профилем бренда. Покажем риск и правку до публикации.</p>
-
-        <p class="offer"><b>7 дней бесплатно</b><span>10 проверок без карты. Дальше от 1&nbsp;990&nbsp;рублей в месяц</span></p>
-
+        <h2 class="h-big" id="try-title">Вставьте пост прямо сюда</h2>
+        <p class="lead">Бот сверит текст с базой и покажет риск и правку. Регистрация не нужна.</p>
         <form class="quick" id="quick-form" novalidate>
           <div class="field" id="f-quick">
             <label class="sr" for="quick-text">Текст поста</label>
@@ -64,22 +92,11 @@
       </div>
 
       <div class="base-card" aria-labelledby="base-h">
-        <p class="base-live"><i></i>База пополняется</p>
-        <h2 class="base-num" id="base-h">100+</h2>
-        <p class="base-sub">реальных историй, когда пост бренда обернулся скандалом</p>
+        <p class="base-live"><i></i>Только что в базе</p>
+        <h2 class="base-h" id="base-h">Ситуации, на которых сверяем пост</h2>
         <ol class="base-feed" id="base-feed" aria-label="Последние кейсы в базе"></ol>
         <a class="more" href="cases.html">Открыть базу кейсов</a>
       </div>
-    </div>
-
-    <!-- бегущая строка: идёт всегда, на наведении останавливается -->
-    <div class="run" aria-hidden="true">
-      <div class="run-row"><div class="run-track">
-        <span class="chip"><i class="d-high"></i>шутка про размер</span><span class="chip"><i class="d-mid"></i>ИИ-модель без пометки</span><span class="chip"><i class="d-mid"></i>чужой принт</span><span class="chip"><i class="d-high"></i>акция на фоне новостей</span><span class="chip"><i class="d-high"></i>«лишние килограммы»</span><span class="chip"><i class="d-mid"></i>сгенерированный отзыв</span><span class="chip"><i class="d-high"></i>шутка про пол</span><span class="chip"><i class="d-mid"></i>«авторский» дизайн</span>
-      </div></div>
-      <div class="run-row rev"><div class="run-track">
-        <span class="chip"><i class="d-mid"></i>«новое лицо бренда»</span><span class="chip"><i class="d-high"></i>траур и скидки</span><span class="chip"><i class="d-high"></i>«до и после»</span><span class="chip"><i class="d-mid"></i>чужая съёмка</span><span class="chip"><i class="d-mid"></i>шутка про блондинок</span><span class="chip"><i class="d-high"></i>«для тех, кто следит за собой»</span><span class="chip"><i class="d-mid"></i>фейковый отзыв</span><span class="chip"><i class="d-high"></i>символы трагедий</span>
-      </div></div>
     </div>
   </section>
 
@@ -133,7 +150,7 @@
               <div class="cp-msg me">Новая коллекция для тех, кто следит за собой. Размеры XS–M.</div>
               <div class="cp-row cp-wait"><span class="cp-ava"><img src="img/logo.svg" alt="" width="40" height="40"></span><div class="cp-typing"><i></i><i></i><i></i></div></div>
               <div class="cp-row cp-ans"><span class="cp-ava"><img src="img/logo.svg" alt="" width="40" height="40"></span>
-                <div class="cp-msg bot"><span class="risk high"><i></i>Высокий риск</span><p>«Следит за собой» прочитают как упрёк тем, у кого размер больше M.</p><p><b>Похожий кейс:</b> Lululemon, 2013.</p><p class="cp-fix"><b>Правка:</b> Новая коллекция уже на сайте.</p></div>
+                <div class="cp-msg bot"><span class="risk high"><i></i>Высокий риск</span><p>«Следит за собой» прочитают как упрёк тем, у кого размер больше M.</p><p><b>Похожий кейс:</b> бренд спортивной одежды, 2013.</p><p class="cp-fix"><b>Правка:</b> Новая коллекция уже на сайте.</p></div>
               </div>
             </div>
           </div>
@@ -334,6 +351,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=31"></script>
+<script src="assets/app.js?v=33"></script>
 </body>
 </html>

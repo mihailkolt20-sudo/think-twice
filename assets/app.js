@@ -56,8 +56,8 @@ const riskBadge = (risk, cls = 'risk sm') => h('span', { class: cls + ' ' + (RIS
 function caseCard(c, d){
   return h('a', { class: 'ccard', href: 'case.html?id=' + encodeURIComponent(c.id) }, [
     h('div', { class: 'ccard-top' }, [h('span', { class: 'tag', style: '--c:' + d.color[c.topic] }, [h('i'), c.topic]), h('span', { text: String(c.year) })]),
-    h('p', { class: 'brand', text: c.brand }),
     h('h3', { text: c.title }),
+    h('p', { class: 'brand', text: c.brand }),
     h('div', { class: 'meta' }, [h('span', { text: [c.format, c.country].filter(Boolean).join(' · ') }), riskBadge(c.risk)])
   ]);
 }
@@ -538,7 +538,7 @@ function analyze(text, profile, base){
       ranges.push(...f.ranges);
       if (!hits.length) hits.push({
         id: 'base', type: 'Похоже на историю из базы', found: f.first, level: 2, avoided: false,
-        note: `Слова ${strong.kws.map(w => '«' + w + '»').join(', ')} уже звучали в истории ${strong.c.brand}. Подписчики могут прочитать пост так же.`,
+        note: `Слова ${strong.kws.map(w => '«' + w + '»').join(', ')} уже звучали в похожей истории из базы (${strong.c.brand.toLowerCase()}, ${strong.c.year}). Подписчики могут прочитать пост так же.`,
         fix: strong.c.lesson
       });
     }
@@ -737,7 +737,7 @@ if (page === 'case'){
     const c = d.cases.find(x => x.id === id);
     if (!c){ $('#notfound').hidden = false; document.title = 'Кейс не найден. Think Twice'; return; }
 
-    document.title = `${c.brand}: ${c.title}. Think Twice`;
+    document.title = `${c.title}. Think Twice`;
     const topic = $('#c-topic');
     topic.style.setProperty('--c', d.color[c.topic]);
     topic.href = 'cases.html?topic=' + encodeURIComponent(c.topic);
@@ -751,9 +751,7 @@ if (page === 'case'){
     c.keywords.forEach(w => sig.append(h('span', { text: w })));
     $('#signals-box').hidden = !c.keywords.length;
     $('#c-check').href = 'check.html?case=' + encodeURIComponent(c.id);
-    if (c.source_url){
-      $('#c-source').append('Источник: ', h('a', { href: c.source_url, target: '_blank', rel: 'noopener noreferrer', text: c.source_name || 'публикация СМИ' }), '. Пересказ Think Twice.');
-    }
+    $('#c-source').textContent = 'Пересказ Think Twice без названий: в базе важна ситуация, а не бренд.';
 
     /* похожие: сначала та же тема, потом общие слова-сигналы, потом свежие */
     const kw = new Set(c.keywords.map(norm));
@@ -799,7 +797,7 @@ if (page === 'check'){
   if (caseId){
     loadCases().then(d => {
       const c = d.cases.find(x => x.id === caseId); if (!c) return;
-      $('#fc-name').textContent = c.brand;
+      $('#fc-name').textContent = c.title.replace(/^«|»$/g, '');
       $('#fc-link').href = 'case.html?id=' + encodeURIComponent(c.id);
       $('#from-case').hidden = false;
     }).catch(() => {});
