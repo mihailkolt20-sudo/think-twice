@@ -6,7 +6,7 @@
 <title>Оплата. Think Twice</title>
 <meta name="description" content="Оплата тарифа Think Twice картой или через СБП.">
 <meta property="og:title" content="Think Twice. Проверка постов до публикации">
-<meta property="og:image" content="og.png">
+<meta property="og:image" content="https://mihailkolt20-sudo.github.io/think-twice/og.png">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Think Twice">
 <meta name="theme-color" content="#F4F4F2">
@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=64">
+<link rel="stylesheet" href="assets/style.css?v=67">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="checkout">
@@ -59,15 +59,9 @@
 
       <form class="form" id="co-form" novalidate>
         <div class="field" id="f-email">
-          <label for="email">Email для чека и кода активации</label>
+          <label for="email">Email для чека</label>
           <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.ru" aria-describedby="email-err">
-          <span class="msg-err" id="email-err">Напишите email, например name@example.ru. Туда придут чек и код для бота.</span>
-        </div>
-
-        <div class="field" id="f-tg">
-          <label for="tg">Ник в Telegram <span class="opt">необязательно</span></label>
-          <input id="tg" name="tg" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@vash_nik" aria-describedby="tg-err">
-          <span class="msg-err" id="tg-err">Ник пишется латиницей, от 5 символов, например @vash_nik.</span>
+          <span class="msg-err" id="email-err">Напишите email, например name@example.ru. Туда придёт чек.</span>
         </div>
 
         <fieldset class="field" id="f-method">
@@ -84,7 +78,7 @@
         </div>
 
         <div class="form-actions">
-          <button class="btn btn-lime pay-btn" type="submit" id="co-btn"><span class="pay-label">Оплатить 1&nbsp;990&nbsp;рублей</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#C8F23A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <button class="btn btn-lime pay-btn" type="submit" id="co-btn"><span class="pay-label">Оплатить 1&nbsp;990&nbsp;рублей</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         </div>
         <p class="secure"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Данные карты вводятся на странице платёжного сервиса. Мы их не видим и не храним.</p>
       </form>
@@ -96,13 +90,12 @@
       <h1 id="done-title">Оплата прошла</h1>
       <p class="sub" id="done-text"></p>
       <div class="code-box">
-        <small>Код активации</small>
+        <small>Номер оплаты</small>
         <b id="co-code">TT-0000-0000</b>
         <button class="btn btn-ghost sm-plain" type="button" id="co-copy">Скопировать</button>
       </div>
       <div class="form-actions" style="margin-top:24px;flex-direction:column">
-        <a class="btn btn-lime" data-bot href="#">Открыть бота и активировать<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#C8F23A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn btn-ink" href="account.html">Перейти в кабинет</a>
+        <a class="btn btn-lime" href="account.html">Перейти в личный кабинет<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <a class="btn btn-ghost" href="check.html">Проверить пост на сайте</a>
       </div>
       <p class="demo-note" id="done-note" style="margin-top:24px"></p>
@@ -115,6 +108,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=38"></script>
+<script src="assets/app.js?v=39"></script>
 </body>
 </html>
