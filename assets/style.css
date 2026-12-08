@@ -1546,3 +1546,12 @@ fieldset.field{border:0;margin:0;padding:0}
 @media (max-width:560px){
   .bc-pair{grid-template-columns:1fr}
 }
+
+/* живые фото одежды вместо однотонных заглушек (Unsplash, бесплатная лицензия) */
+.fabric-denim,.fabric-sage,.fabric-camel,.fabric-blush{color:#fff;background-color:#8a7a6a;background-size:cover;background-position:center}
+.fabric-denim{background-image:linear-gradient(180deg,rgba(20,14,10,.25),rgba(20,14,10,.05) 40%,rgba(20,14,10,.55)),url(../img/photos/sweaters.jpg)}
+.fabric-sage{background-image:linear-gradient(180deg,rgba(20,14,10,.2),rgba(20,14,10,0) 40%,rgba(20,14,10,.55)),url(../img/photos/rack1.jpg);background-position:70% center}
+.fabric-camel{background-image:linear-gradient(180deg,rgba(20,14,10,.35),rgba(20,14,10,.05) 35%,rgba(20,14,10,.6)),url(../img/photos/coat.jpg);background-position:center 30%}
+.fabric-blush{background-image:linear-gradient(90deg,rgba(20,14,10,.55),rgba(20,14,10,.1)),url(../img/photos/rack2.jpg)}
+.fabric-denim::after,.fabric-sage::after,.fabric-camel::after,.fabric-blush::after{display:none}
+.fabric-denim .ig-poster,.fabric-sage .ig-poster,.fabric-camel p,.fabric-blush span{text-shadow:0 2px 14px rgba(0,0,0,.35)}
