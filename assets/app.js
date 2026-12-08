@@ -222,10 +222,12 @@ if (page === 'home'){
       const loop = async id => {
         const ok = () => active && id === run;
         while (ok()){
-          step(1, 4200);
+          step(1, 6400);
           set('p'); hl.classList.remove('on'); scan.classList.remove('go'); await wait(1000); if (!ok()) return;
           void scan.offsetWidth; scan.classList.add('go'); await wait(1600); if (!ok()) return;
           hl.classList.add('on'); await wait(1600); if (!ok()) return;
+          /* заставка: пост ушёл на проверку */
+          set('i'); await wait(2200); if (!ok()) return;
           step(2, 8200);
           set('c q'); await wait(1400); if (!ok()) return;
           set('c t'); await wait(1600); if (!ok()) return;
