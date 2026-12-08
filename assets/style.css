@@ -1555,3 +1555,63 @@ fieldset.field{border:0;margin:0;padding:0}
 .fabric-blush{background-image:linear-gradient(90deg,rgba(20,14,10,.55),rgba(20,14,10,.1)),url(../img/photos/rack2.jpg)}
 .fabric-denim::after,.fabric-sage::after,.fabric-camel::after,.fabric-blush::after{display:none}
 .fabric-denim .ig-poster,.fabric-sage .ig-poster,.fabric-camel p,.fabric-blush span{text-shadow:0 2px 14px rgba(0,0,0,.35)}
+
+/* =====================================================================
+   Версия 7: разбор вместо переписки, логотипы брендов, окно регистрации
+   ===================================================================== */
+/* «Как это работает»: разбор поста, как в редакторе текста */
+.js .scene .sc-chat > .rv{display:grid}
+.rv{gap:14px;width:100%;text-align:left;font-family:var(--sans);color:var(--ink)}
+.rv-head{display:flex;align-items:center;gap:10px}
+.rv-head img{display:block;border-radius:8px}
+.rv-head b{font:700 16px/1.2 var(--display);letter-spacing:-.01em}
+.rv-risk{margin:0 0 0 auto;font-size:13px;padding:5px 10px;opacity:0;transform:scale(.85);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.rv-post{padding:14px 16px;border-radius:14px;background:var(--bg);font-size:17px;line-height:1.55}
+.rv-bad{text-decoration:underline wavy transparent;text-decoration-thickness:1.5px;text-underline-offset:5px;border-radius:4px;transition:text-decoration-color .5s var(--ease),background-color .5s var(--ease)}
+.scene.t .rv-bad,.scene.a .rv-bad{text-decoration-color:var(--red);background-color:rgba(229,55,43,.08)}
+.rv-scan{font-size:14px;color:var(--muted);opacity:0;transition:opacity .3s}
+.scene.t .rv-scan{opacity:1}
+.scene.a .rv-scan{display:none}
+.rv-body{display:grid;gap:10px}
+.rv-body > *{opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.scene.a .rv-body > *{opacity:1;transform:none}
+.scene.a .rv-body > :nth-child(2){transition-delay:.3s}
+.scene.a .rv-body > :nth-child(3){transition-delay:.6s}
+.scene.a .rv-risk{opacity:1;transform:none}
+.rv-why,.rv-fix{font-size:15px;line-height:1.5;color:var(--text)}
+.rv-why b,.rv-fix b{color:var(--ink)}
+.rv-fix s{color:var(--muted);text-decoration-color:var(--red)}
+.rv-fix ins{text-decoration:none;padding:1px 6px;border-radius:6px;background:#E2F3E8;color:#1D6B3F;font-weight:600}
+.rv-case{padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+/* логотипы брендов в карточке «Учитывает ваш бренд» */
+.bc-logo{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px}
+.bc-logo.tkan{background:var(--red);color:#fff;font:800 13px/1 var(--display);letter-spacing:-.02em}
+.bc-logo.nord{border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);font:400 22px/1 Georgia,"Times New Roman",serif;letter-spacing:.02em}
+.bc-name small{line-height:1.45}
+
+/* заметка как в приложении «Заметки» */
+.memo-date{margin:0 0 6px !important;text-align:center;font-size:12px !important;color:#8E8E8E}
+
+/* окно «Начните бесплатно» */
+.signup{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);padding:var(--s6) var(--s5) var(--s5);border:0;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+.signup::backdrop{background:rgba(20,16,16,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.signup[open]{animation:suIn .35s var(--ease)}
+@keyframes suIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.signup h2{font:800 26px/1.15 var(--display);letter-spacing:-.02em;padding-right:40px}
+.su-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.su-close svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.su-gift{display:flex;align-items:center;gap:var(--s4);margin:var(--s5) 0 var(--s4);padding:var(--s4) var(--s5);border-radius:16px;background:var(--red-soft)}
+.su-gift b{display:block;font:800 19px/1.2 var(--display);letter-spacing:-.01em}
+.su-gift p{margin-top:6px;font-size:14px;line-height:1.45;color:var(--text)}
+.su-gift-ico{flex:none;width:64px;height:64px}
+.su-btn{display:flex;align-items:center;gap:var(--s3);min-height:60px;margin-top:var(--s3);padding:0 var(--s4);border-radius:16px;border:1.5px solid var(--line);font-weight:600;font-size:16px;color:var(--ink);text-decoration:none;transition:border-color .2s,background .2s}
+.su-btn:hover{border-color:var(--ink);background:var(--bg)}
+.su-arr{margin-left:auto;font-size:20px}
+.su-ico{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font:800 15px/1 var(--sans);color:#fff}
+.su-ico.ya{background:#FC3F1D}
+.su-ico.vk{border-radius:9px;background:#0077FF;font-size:12px}
+.su-ico.em{border-radius:9px;background:var(--bg)}
+.su-ico.em svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.su-legal{margin-top:var(--s5);font-size:13px;line-height:1.45;color:var(--muted)}
+.su-legal a{color:inherit}

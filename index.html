@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=62">
+<link rel="stylesheet" href="assets/style.css?v=64">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="home">
@@ -30,9 +30,9 @@
     <nav class="nav" aria-label="Разделы">
       <a href="index.html" aria-current="page">Главная</a>
       <a href="cases.html">База кейсов</a>
-      <a href="account.html">Кабинет</a>
+      <a href="account.html">Личный кабинет</a>
     </nav>
-    <a class="btn btn-ink top-cta" href="check.html">Проверить пост</a>
+    <a class="btn btn-ink top-cta" href="account.html?signup=1" data-signup>Попробовать бесплатно</a>
   </div>
 </header>
 
@@ -61,8 +61,8 @@
 
 
     <div class="wrap hz-cta">
-      <a class="btn btn-lime" href="plans.html?plan=start">Попробовать 7 дней бесплатно<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <p class="hz-offer">затем от 1&nbsp;990&nbsp;рублей в месяц</p>
+      <a class="btn btn-lime" href="account.html?signup=1" data-signup>Попробовать 7 дней бесплатно<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <p class="hz-offer">затем <a href="#plans">от 1&nbsp;990&nbsp;рублей в месяц</a></p>
     </div>
   </section>
 
@@ -117,11 +117,16 @@
               <p>Проверка<br>в Think Twice</p>
             </div>
             <div class="sc sc-chat">
-              <div class="cp-msg me">Новая коллекция для тех, кто следит за собой. Размеры XS–M.</div>
-              <div class="cp-row cp-wait"><span class="cp-ava"><img src="img/logo.svg" alt="" width="40" height="40"></span><div class="cp-typing"><i></i><i></i><i></i></div></div>
-              <div class="cp-row cp-ans"><span class="cp-ava"><img src="img/logo.svg" alt="" width="40" height="40"></span>
-                <div class="cp-msg bot"><span class="risk high"><i></i>Высокий риск</span><p>«Следит за собой» прочитают как упрёк тем, у кого размер больше M.</p><p><b>Похожий кейс:</b> бренд спортивной одежды, 2013.</p><p class="cp-fix"><b>Правка:</b> Новая коллекция уже на сайте.</p></div>
-              </div>
+              <article class="rv">
+                <header class="rv-head"><img src="img/logo.svg" alt="" width="28" height="28"><b>Разбор поста</b><span class="risk high rv-risk"><i></i>Высокий риск</span></header>
+                <p class="rv-post">Новая коллекция для тех, кто <span class="rv-bad">следит за собой</span>. Размеры XS–M.</p>
+                <p class="rv-scan">Сверяем с базой и профилем бренда…</p>
+                <div class="rv-body">
+                  <p class="rv-why"><b>Почему риск.</b> Фразу прочитают как упрёк тем, у кого размер больше M.</p>
+                  <p class="rv-fix"><b>Правка.</b> <s>для тех, кто следит за собой</s> <ins>уже на сайте</ins></p>
+                  <p class="rv-case">Похожий случай в базе: бренд спортивной одежды, 2013</p>
+                </div>
+              </article>
             </div>
           </div>
           <p class="sr">Пример: черновик «Новая коллекция для тех, кто следит за собой» получает высокий риск и правку «Новая коллекция уже на сайте», после правки риск низкий.</p>
@@ -156,12 +161,12 @@
             <p class="bc-post">«Свитер, в котором не стыдно проспать будильник»</p>
             <div class="bc-pair">
               <div class="bc-brand">
-                <p class="bc-name"><span class="bc-ava">t</span><span><b>tkan.studio</b><small>дерзкий тон · 18–25 лет</small></span></p>
+                <p class="bc-name"><span class="bc-logo tkan" aria-hidden="true">tkan</span><span><b>tkan.studio</b><small>Тон: дерзкий</small><small>Аудитория: 18–25 лет</small></span></p>
                 <span class="risk low"><i></i>Низкий риск</span>
                 <p class="bc-why">Шутка в духе бренда, аудитория её ждёт.</p>
               </div>
               <div class="bc-brand">
-                <p class="bc-name"><span class="bc-ava dark">N</span><span><b>Nord Atelier</b><small>строгий тон · 35–50 лет</small></span></p>
+                <p class="bc-name"><span class="bc-logo nord" aria-hidden="true">N</span><span><b>Nord Atelier</b><small>Тон: строгий</small><small>Аудитория: 35–50 лет</small></span></p>
                 <span class="risk high"><i></i>Высокий риск</span>
                 <p class="bc-why">Для премиальной марки звучит несерьёзно.</p>
               </div>
@@ -227,7 +232,7 @@
               <div class="mail-top"><span class="ig-ava">t</span><div><b>tkan.studio</b><small>кому: вам</small></div><small class="mail-time">10:02</small></div>
               <p class="mail-subj">Повод порадовать себя: −20% до воскресенья</p>
               <div class="mail-banner fabric-blush"><span>−20%</span></div>
-              <p class="mail-text">Собрали тёплые вещи на холодную неделю. Скидка на всё, кроме новой капсулы.</p>
+              <p class="mail-text">Собрали тёплые вещи на холодную неделю. Скидка на всё, кроме новой коллекции.</p>
               <span class="mail-btn">Выбрать</span>
             </div>
             <span class="kverdict"><span class="risk low"><i></i>Низкий риск</span><small>публикуем</small></span>
@@ -235,9 +240,9 @@
           <!-- 4. идея съёмки для сторис -->
           <div class="kshot">
             <div class="memo">
+              <p class="memo-date">14 октября 2026 г. в 10:32</p>
               <p class="memo-h">Идея для сторис</p>
               <p>Модель встаёт на весы в старых джинсах, потом в наших. Подпись: «до и после».</p>
-              <p class="memo-meta">заметки · съёмка 14 октября</p>
             </div>
             <span class="kverdict"><span class="risk high"><i></i>Высокий риск</span><small>тело как повод для шутки</small></span>
           </div>
@@ -258,7 +263,7 @@
         <div><h2 class="h-big" id="plans-title">Тарифы</h2><p>Удалённый пост обходится дороже месяца подписки.</p></div>
       </div>
       <div class="plans plans-3">
-        <a class="plan" data-plan="start" href="plans.html?plan=start"><span class="plan-tag">7 дней бесплатно</span><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price"><b>0</b> <small>рублей за 7 дней</small></p><ul><li>10 проверок</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Тон: сбалансированный</li></ul><span class="plan-go">Начать бесплатно</span></a>
+        <a class="plan" data-plan="start" href="account.html?signup=1" data-signup><span class="plan-tag">7 дней бесплатно</span><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price"><b>0</b> <small>рублей за 7 дней</small></p><ul><li>10 проверок</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Тон: сбалансированный</li></ul><span class="plan-go">Начать бесплатно</span></a>
         <a class="plan best" data-plan="pro" href="plans.html?plan=pro"><span class="plan-tag">Популярный</span><h3>Pro</h3><p class="for">Для SMM-специалиста бренда</p><p class="price"><b>1&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>100 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Свой тон: строгий, сбалансированный или дерзкий</li></ul><span class="plan-go">Выбрать Pro</span></a>
         <a class="plan" data-plan="max" href="plans.html?plan=max"><span class="plan-tag">Для команды</span><h3>Max</h3><p class="for">Для агентства и нескольких брендов</p><p class="price"><b>4&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>300 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>До 5 профилей бренда</li><li>Команда до 5 человек и отчёт собственнику</li></ul><span class="plan-go">Выбрать Max</span></a>
       </div>
@@ -286,7 +291,7 @@
       <h2 id="final-title">Следующий пост проверьте до публикации</h2>
       <p>Займёт меньше, чем потом объяснять подписчикам, что вы имели в виду.</p>
       <div class="actions">
-        <a class="btn btn-main" href="check.html">Проверить пост бесплатно</a>
+        <a class="btn btn-main" href="account.html?signup=1" data-signup>Попробовать 7 дней бесплатно</a>
       </div>
     </div>
   </section>
@@ -298,13 +303,13 @@
       <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
       <p class="foot-copy">© 2026 Think Twice</p>
       <p class="foot-note">Сервис и бот в Telegram, которые проверяют посты модных брендов до публикации.</p>
-      <p class="foot-note">Кейсы пересказаны по публикациям СМИ, ссылка на источник есть в каждой карточке.</p>
+      <p class="foot-note">Кейсы пересказаны по публикациям СМИ, без названий брендов.</p>
     </div>
     <nav class="foot-col" aria-label="Сервис">
       <p class="foot-h">Сервис</p>
       <a href="check.html">Проверить пост</a>
       <a href="cases.html">База кейсов</a>
-      <a href="account.html">Кабинет</a>
+      <a href="account.html">Личный кабинет</a>
       <a href="plans.html">Тарифы</a>
     </nav>
     <nav class="foot-col" aria-label="Бот">
@@ -325,6 +330,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=36"></script>
+<script src="assets/app.js?v=38"></script>
 </body>
 </html>
