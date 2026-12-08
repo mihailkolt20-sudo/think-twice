@@ -1503,3 +1503,46 @@ fieldset.field{border:0;margin:0;padding:0}
 .how-stage .sc-intro p{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.spark-logo{animation:none}}
 .how-stage .sc-intro{background:#fff;z-index:2}
+
+/* =====================================================================
+   Версия 6: счётчик «100+», карточка «Учитывает ваш бренд»,
+   светлые и бордовые блоки чередуются
+   ===================================================================== */
+.hz-num{display:flex;justify-content:center;margin-inline:auto;margin-top:0}
+.hz-plus{transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.hz-num.counting .hz-plus{opacity:0;transform:scale(.6)}
+.hz-base{margin-top:var(--s6)}
+
+/* «Что умеет» на бордовом: широкая карточка правки становится белой */
+.feats .h-big{color:#fff}
+.feats .bcard{background:#fff}
+.feats .bcard.wide{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.feats .bento-v2 .bcard{min-height:0}
+
+/* одна фраза — два бренда */
+.brand-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s7);align-items:center;color:var(--ink)}
+.brand-card .btext p{color:var(--text)}
+.bc-demo{display:grid;gap:var(--s4)}
+.bc-post{padding:var(--s4) var(--s5);border-radius:var(--r-m);background:var(--bg);font-size:clamp(18px,1.6vw,21px);line-height:1.35;color:var(--ink)}
+.bc-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.bc-brand{display:grid;gap:var(--s3);align-content:start;padding:var(--s4);border-radius:var(--r-m);border:1.5px solid var(--line)}
+.bc-name{display:flex;align-items:center;gap:var(--s3)}
+.bc-name b{display:block;font-size:15px;color:var(--ink)}
+.bc-name small{display:block;font-size:13px;color:var(--muted)}
+.bc-ava{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--red-soft);color:var(--red-dark);font:800 15px/1 var(--display)}
+.bc-ava.dark{background:var(--ink);color:#fff}
+.bc-brand .risk{justify-self:start;margin:0;font-size:14px;padding:6px 12px}
+.bc-why{font-size:15px;line-height:1.4;color:var(--text)}
+
+/* тарифы на бордовом */
+.plans-sec .row-head h2,.plans-sec .row-head p{color:#fff}
+.plans-sec .row-head p{color:rgba(255,255,255,.78)}
+.plans-sec .plans-3 .plan{border-color:transparent}
+.plans-sec .plans-3 .plan.best{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+
+@media (max-width:960px){
+  .brand-card{grid-template-columns:1fr;gap:var(--s5)}
+}
+@media (max-width:560px){
+  .bc-pair{grid-template-columns:1fr}
+}

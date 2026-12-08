@@ -201,6 +201,21 @@ if (page === 'home'){
   }
 
   /* Одна сцена, как у ChatPlace: черновик → кнопка «Проверить» → заставка → разговор с ботом → исправленный пост */
+  /* «100+»: цифра досчитывает от 0 до 100, «+» появляется последним */
+  const num = $('#hz-num');
+  if (num && !reduce){
+    const n = $('.hz-n', num);
+    num.style.width = num.offsetWidth + 'px';
+    num.classList.add('counting'); n.textContent = '0';
+    const t0 = performance.now(), dur = 1600;
+    const tick = t => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      n.textContent = String(Math.round(e * 100));
+      if (k < 1) requestAnimationFrame(tick); else num.classList.remove('counting');
+    };
+    requestAnimationFrame(tick);
+  }
+
   const scene = $('#scene');
   if (scene){
     const scan = $('.scan', scene), hl = $('.hl', scene);

@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=60">
+<link rel="stylesheet" href="assets/style.css?v=61">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="home">
@@ -45,9 +45,8 @@
     </div>
 
     <div class="wrap hz-base">
-      <p class="base-live"><i></i>База пополняется</p>
-      <p class="hz-num" aria-hidden="true">100+</p>
-      <h2 class="hz-sub">реальных историй, когда пост бренда обернулся скандалом</h2>
+      <p class="hz-num" id="hz-num" aria-hidden="true"><span class="hz-n">100</span><span class="hz-plus">+</span></p>
+      <h2 class="hz-sub"><span class="sr">Более 100 </span>реальных историй, когда пост бренда обернулся скандалом</h2>
     </div>
 
     <!-- бегущая строка: идёт всегда, на наведении останавливается -->
@@ -62,7 +61,7 @@
 
 
     <div class="wrap hz-cta">
-      <a class="btn btn-lime" href="plans.html">Попробовать 7 дней бесплатно<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="btn btn-lime" href="plans.html?plan=start">Попробовать 7 дней бесплатно<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <p class="hz-offer">затем от 1&nbsp;990&nbsp;рублей в месяц</p>
     </div>
   </section>
@@ -140,7 +139,7 @@
   </section>
 
   <!-- 5. Что умеет: крупные живые карточки, одна короткая подпись -->
-  <section class="sec-s" aria-labelledby="bento-title">
+  <section class="slab slab-wine feats" aria-labelledby="bento-title">
     <div class="wrap">
       <h2 class="h-big" id="bento-title">Что умеет Think Twice</h2>
       <div class="bento bento-v2">
@@ -151,17 +150,23 @@
             <span class="risk high fx-r1"><i></i>Высокий риск</span><span class="risk low fx-r2"><i></i>Низкий риск</span>
           </div>
         </article>
-        <article class="bcard">
-          <div class="btext"><h3>Свой тон бренда</h3><p>Что можно дерзкому, нельзя строгому. Переключите тон.</p></div>
-          <div class="bdemo" id="demo-tone">
-            <p class="tone-post">«Свитер, в котором не стыдно проспать будильник»</p>
-            <div class="seg" role="group" aria-label="Тон бренда"><button type="button">Строгий</button><button type="button">Средний</button><button type="button">Дерзкий</button></div>
-            <p class="tone-out" aria-live="polite"><span class="risk high"><i></i>Высокий риск</span><span class="tone-why"></span></p>
+        <article class="bcard brand-card">
+          <div class="btext"><h3>Учитывает ваш бренд</h3><p>Одна и та же фраза одному бренду подходит, а другому навредит. Бот смотрит на аудиторию и тон из профиля.</p></div>
+          <div class="bc-demo">
+            <p class="bc-post">«Свитер, в котором не стыдно проспать будильник»</p>
+            <div class="bc-pair">
+              <div class="bc-brand">
+                <p class="bc-name"><span class="bc-ava">t</span><span><b>tkan.studio</b><small>дерзкий тон · 18–25 лет</small></span></p>
+                <span class="risk low"><i></i>Низкий риск</span>
+                <p class="bc-why">Шутка в духе бренда, аудитория её ждёт.</p>
+              </div>
+              <div class="bc-brand">
+                <p class="bc-name"><span class="bc-ava dark">N</span><span><b>Nord Atelier</b><small>строгий тон · 35–50 лет</small></span></p>
+                <span class="risk high"><i></i>Высокий риск</span>
+                <p class="bc-why">Для премиальной марки звучит несерьёзно.</p>
+              </div>
+            </div>
           </div>
-        </article>
-        <article class="bcard">
-          <div class="btext"><h3>Все проверки в кабинете</h3><p>Можно вернуться к любому разбору.</p></div>
-          <div class="bdemo"><div class="demo-list" id="demo-list" aria-hidden="true"></div></div>
         </article>
       </div>
     </div>
@@ -247,17 +252,16 @@
   </section>
 
   <!-- 6. Тарифы -->
-  <section class="sec-s" id="plans" aria-labelledby="plans-title">
+  <section class="slab slab-wine plans-sec" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
       <div class="row-head">
         <div><h2 class="h-big" id="plans-title">Тарифы</h2><p>Удалённый пост обходится дороже месяца подписки.</p></div>
       </div>
       <div class="plans plans-3">
-        <a class="plan" data-plan="start" href="check.html"><span class="plan-tag">7 дней бесплатно</span><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price"><b>0</b> <small>рублей за 7 дней</small></p><ul><li>10 проверок</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Тон: сбалансированный</li></ul><span class="plan-go">Начать бесплатно</span></a>
+        <a class="plan" data-plan="start" href="plans.html?plan=start"><span class="plan-tag">7 дней бесплатно</span><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price"><b>0</b> <small>рублей за 7 дней</small></p><ul><li>10 проверок</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Тон: сбалансированный</li></ul><span class="plan-go">Начать бесплатно</span></a>
         <a class="plan best" data-plan="pro" href="plans.html?plan=pro"><span class="plan-tag">Популярный</span><h3>Pro</h3><p class="for">Для SMM-специалиста бренда</p><p class="price"><b>1&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>100 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Свой тон: строгий, сбалансированный или дерзкий</li></ul><span class="plan-go">Выбрать Pro</span></a>
         <a class="plan" data-plan="max" href="plans.html?plan=max"><span class="plan-tag">Для команды</span><h3>Max</h3><p class="for">Для агентства и нескольких брендов</p><p class="price"><b>4&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>300 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>До 5 профилей бренда</li><li>Команда до 5 человек и отчёт собственнику</li></ul><span class="plan-go">Выбрать Max</span></a>
       </div>
-      <p class="plans-note">Закончились проверки? Пакет из 30 проверок стоит 590&nbsp;рублей</p>
     </div>
   </section>
 
@@ -321,6 +325,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=35"></script>
+<script src="assets/app.js?v=36"></script>
 </body>
 </html>
