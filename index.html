@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=52">
+<link rel="stylesheet" href="assets/style.css?v=55">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="home">
@@ -48,55 +48,22 @@
       <p class="base-live"><i></i>База пополняется</p>
       <p class="hz-num" aria-hidden="true">100+</p>
       <h2 class="hz-sub">реальных историй, когда пост бренда обернулся скандалом</h2>
-      <p class="hz-note">Без названий брендов: важна ситуация, а не кто ошибся</p>
     </div>
 
     <!-- бегущая строка: идёт всегда, на наведении останавливается -->
     <div class="run" aria-hidden="true">
       <div class="run-row"><div class="run-track">
-        <span class="chip"><i class="d-high"></i>шутка про размер</span><span class="chip lime"><i class="d-mid"></i>ИИ-модель без пометки</span><span class="chip"><i class="d-mid"></i>чужой принт</span><span class="chip"><i class="d-high"></i>акция на фоне новостей</span><span class="chip lime"><i class="d-high"></i>«лишние килограммы»</span><span class="chip"><i class="d-mid"></i>сгенерированный отзыв</span><span class="chip"><i class="d-high"></i>шутка про пол</span><span class="chip lime"><i class="d-mid"></i>«авторский» дизайн</span>
+        <span class="chip"><i class="d-high"></i>шутка про размер</span><span class="chip"><i class="d-mid"></i>ИИ-модель без пометки</span><span class="chip"><i class="d-mid"></i>чужой принт</span><span class="chip"><i class="d-high"></i>акция на фоне новостей</span><span class="chip"><i class="d-high"></i>«лишние килограммы»</span><span class="chip"><i class="d-mid"></i>сгенерированный отзыв</span><span class="chip"><i class="d-high"></i>шутка про пол</span><span class="chip"><i class="d-mid"></i>«авторский» дизайн</span>
       </div></div>
       <div class="run-row rev"><div class="run-track">
-        <span class="chip"><i class="d-mid"></i>«новое лицо бренда»</span><span class="chip"><i class="d-high"></i>траур и скидки</span><span class="chip lime"><i class="d-high"></i>«до и после»</span><span class="chip"><i class="d-mid"></i>чужая съёмка</span><span class="chip"><i class="d-mid"></i>шутка про блондинок</span><span class="chip lime"><i class="d-high"></i>«для тех, кто следит за собой»</span><span class="chip"><i class="d-mid"></i>фейковый отзыв</span><span class="chip"><i class="d-high"></i>символы трагедий</span>
+        <span class="chip"><i class="d-mid"></i>«новое лицо бренда»</span><span class="chip"><i class="d-high"></i>траур и скидки</span><span class="chip"><i class="d-high"></i>«до и после»</span><span class="chip"><i class="d-mid"></i>чужая съёмка</span><span class="chip"><i class="d-mid"></i>шутка про блондинок</span><span class="chip"><i class="d-high"></i>«для тех, кто следит за собой»</span><span class="chip"><i class="d-mid"></i>фейковый отзыв</span><span class="chip"><i class="d-high"></i>символы трагедий</span>
       </div></div>
     </div>
 
 
     <div class="wrap hz-cta">
       <a class="btn btn-lime" href="check.html">Проверить пост бесплатно<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <p class="hz-offer"><span class="lime-tag">7 дней бесплатно</span> 10 проверок без карты, потом <a href="#plans">от 1&nbsp;990&nbsp;рублей в месяц</a></p>
-    </div>
-  </section>
-
-  <!-- 1б. Быстрая проверка и свежие кейсы из базы -->
-  <section class="hx try" id="try" aria-labelledby="try-title">
-    <div class="wrap hx-grid">
-      <div class="hx-left">
-        <h2 class="h-big" id="try-title">Вставьте пост прямо сюда</h2>
-        <p class="lead">Бот сверит текст с базой и покажет риск и правку. Регистрация не нужна.</p>
-        <form class="quick" id="quick-form" novalidate>
-          <div class="field" id="f-quick">
-            <label class="sr" for="quick-text">Текст поста</label>
-            <textarea id="quick-text" name="text" maxlength="2000" rows="3" placeholder="Вставьте текст поста, рекламы или акции" aria-describedby="quick-err"></textarea>
-            <span class="msg-err" id="quick-err">Вставьте текст поста.</span>
-          </div>
-          <div class="examples">
-            <span class="hint">Или возьмите пример:</span>
-            <button type="button" data-ex="0">Новая коллекция</button>
-            <button type="button" data-ex="1">Лицо бренда</button>
-            <button type="button" data-ex="3">После марафона</button>
-          </div>
-          <button class="btn btn-main" type="submit">Проверить пост</button>
-          <p class="note" id="quick-note">Без регистрации. Профиль бренда спросим на следующем шаге.</p>
-        </form>
-      </div>
-
-      <div class="base-card" aria-labelledby="base-h">
-        <p class="base-live"><i></i>Только что в базе</p>
-        <h2 class="base-h" id="base-h">Ситуации, на которых сверяем пост</h2>
-        <ol class="base-feed" id="base-feed" aria-label="Последние кейсы в базе"></ol>
-        <a class="more" href="cases.html">Открыть базу кейсов</a>
-      </div>
+      <p class="hz-offer"><a class="trial" href="check.html"><span>Попробовать 7 дней бесплатно</span></a> затем <a href="#plans">от 1&nbsp;990&nbsp;рублей в месяц</a></p>
     </div>
   </section>
 
@@ -126,7 +93,7 @@
   </section>
 
   <!-- 4. Как это работает: шаги идут вместе с анимацией, понятно с любого места -->
-  <section class="slab slab-lime how" id="how" aria-labelledby="how-title">
+  <section class="slab slab-plain how" id="how" aria-labelledby="how-title">
     <div class="wrap">
       <h2 id="how-title">Как это работает</h2>
       <div class="how-grid">
@@ -181,11 +148,11 @@
           </div>
         </article>
         <article class="bcard">
-          <div class="btext"><h3>Свой тон бренда</h3><p>Что можно дерзкому, нельзя строгому.</p></div>
-          <div class="bdemo" id="demo-tone" aria-hidden="true">
+          <div class="btext"><h3>Свой тон бренда</h3><p>Что можно дерзкому, нельзя строгому. Переключите тон.</p></div>
+          <div class="bdemo" id="demo-tone">
             <p class="tone-post">«Свитер, в котором не стыдно проспать будильник»</p>
-            <div class="tone-scale"><i class="tone-track"><b class="tone-knob"></b></i><span>Строгий</span><span>Средний</span><span>Дерзкий</span></div>
-            <p class="tone-out"><span class="risk low"><i></i>Низкий риск</span><span class="tone-why"></span></p>
+            <div class="seg" role="group" aria-label="Тон бренда"><button type="button">Строгий</button><button type="button">Средний</button><button type="button">Дерзкий</button></div>
+            <p class="tone-out" aria-live="polite"><span class="risk high"><i></i>Высокий риск</span><span class="tone-why"></span></p>
           </div>
         </article>
         <article class="bcard">
@@ -312,7 +279,6 @@
       <p>Займёт меньше, чем потом объяснять подписчикам, что вы имели в виду.</p>
       <div class="actions">
         <a class="btn btn-main" href="check.html">Проверить пост бесплатно</a>
-        <p class="note"><span class="lime-tag">7 дней бесплатно</span> без карты</p>
       </div>
     </div>
   </section>
@@ -351,6 +317,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=33"></script>
+<script src="assets/app.js?v=34"></script>
 </body>
 </html>

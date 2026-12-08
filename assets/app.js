@@ -241,7 +241,8 @@ if (page === 'home'){
   /* 1. Комментарии под неудачным постом: появляются снизу, как в Instagram */
   const igc = $('#igc-list');
   if (igc){
-    const C = [
+    /* у каждого комментатора своё лицо: a1.jpg … a15.jpg в img/ava */
+    const ALL = [
       ['anna.kovaleva', 'Это вы так про девушек с размером L?! 😡', '1 мин', 'a1', 248],
       ['olga_s', 'Отписываюсь. Не ожидала такого от бренда, который любила 👎', '1 мин', 'a2', 131],
       ['max.petrov', 'Скрин сохранил 📸 Посмотрим, сколько провисит', '2 мин', 'a3', 96],
@@ -250,16 +251,22 @@ if (page === 'home'){
       ['ilya_k', 'А размеры больше M у вас для кого тогда? 🙄', '3 мин', 'a6', 52],
       ['sveta.look', '@lena_ok смотри, что они пишут 😱', '4 мин', 'a7', 41],
       ['nastya', 'Позор!!! 🤮🤮', '4 мин', 'a8', 38],
-      ['den.kurt', 'SMM-щика уволить 😠', '5 мин', 'a3', 27],
-      ['lera_m', 'Жду извинений. Публичных!! 😡', '5 мин', 'a2', 19]
+      ['den.kurt', 'SMM-щика уволить 😠', '5 мин', 'a9', 27],
+      ['lera_m', 'Жду извинений. Публичных!! 😡', '5 мин', 'a10', 19],
+      ['vika.style', 'Это вообще кто-то читал перед публикацией? 🤦‍♀️', '6 мин', 'a11', 17],
+      ['artem_92', 'Ребята, вы серьёзно? В 2026 году? 😬', '6 мин', 'a12', 15],
+      ['julia.k', 'Минус подписчик. И подруг предупрежу 😒', '7 мин', 'a13', 12],
+      ['sasha.f', 'Отправила в чат, все в шоке 😳', '7 мин', 'a14', 9],
+      ['polina_r', 'Верните прошлого SMM-щика 😩', '8 мин', 'a15', 6]
     ];
-    /* Фото комментаторов: положите a1.jpg … a8.jpg в img/ava и перечислите их здесь. Пока список пуст, показывается серый силуэт, как в Instagram. */
+    /* фото, которые уже лежат в img/ava; без фото комментарий не показываем, чтобы лица не повторялись */
     const AVA = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8'];
+    const C = ALL.filter(c => AVA.includes(c[3]));
     const track = document.createElement('div'); track.className = 'igc-track'; igc.append(track);
     const heart = '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.4-9.1C1.3 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.7 3.7 4.4 6.9-1.9 4.5-9.4 9.1-9.4 9.1z"/></svg>';
     const add = c => {
       const el = document.createElement('div'); el.className = 'cm';
-      el.innerHTML = `<img src="${AVA.includes(c[3]) ? `img/ava/${c[3]}.jpg` : "img/ava/none.svg"}" alt="" width="40" height="40" loading="lazy"><p><span class="u"></span><span class="x"></span> <span class="t"></span><span class="reply">Ответить</span></p><span>${heart}<span class="l">${c[4]}</span></span>`;
+      el.innerHTML = `<img src="img/ava/${c[3]}.jpg" alt="" width="40" height="40" loading="lazy"><p><span class="u"></span><span class="x"></span> <span class="t"></span><span class="reply">Ответить</span></p><span>${heart}<span class="l">${c[4]}</span></span>`;
       const img = el.querySelector('img'); img.onerror = () => { img.onerror = null; img.src = 'img/ava/none.svg'; };
       el.querySelector('.u').textContent = c[0]; el.querySelector('.x').textContent = c[1]; el.querySelector('.t').textContent = c[2];
       track.append(el); while (track.children.length > 6) track.firstChild.remove();
@@ -368,39 +375,35 @@ if (page === 'home'){
     if (reduce){ bad.classList.add('cut', 'gone'); nw.textContent = nw.dataset.text; fix.classList.add('fixed'); }
     else whenSeen(fix, () => { if (!alive){ alive = true; loop(++id); } }, () => { alive = false; id++; });
   }
-  // тон бренда: ползунок едет от строгого к дерзкому, вердикт меняется
+  // тон бренда: переключатель как в настройках, меняется только по нажатию
   const tone = $('#demo-tone');
   if (tone){
-    const knob = $('.tone-knob', tone), labels = $$('.tone-scale span', tone), risk = $('.tone-out .risk', tone), why = $('.tone-why', tone);
+    const btns = $$('.seg button', tone), risk = $('.tone-out .risk', tone), why = $('.tone-why', tone);
     const STATES = [
       ['high', 'Высокий риск', 'для строгого тона слишком напористо'],
       ['mid', 'Средний риск', 'напористо, лучше согласовать'],
       ['low', 'Низкий риск', 'в рамках дерзкого тона бренда']
     ];
-    let s = 2, timer = null;
     const set = n => {
-      s = n; knob.style.left = (n * 50) + '%';
-      labels.forEach((l, k) => l.classList.toggle('on', k === n));
+      btns.forEach((x, k) => x.setAttribute('aria-pressed', String(k === n)));
       const [c, name, text] = STATES[n];
       risk.className = 'risk ' + c; risk.innerHTML = `<i></i>${name}`; why.textContent = text;
     };
-    set(reduce ? 2 : 0);
-    if (!reduce) whenSeen(tone, () => { if (!timer) timer = setInterval(() => set((s + 1) % 3), 3000); }, () => { clearInterval(timer); timer = null; });
+    btns.forEach((x, k) => x.addEventListener('click', () => set(k)));
+    set(0);
   }
 
-  // история проверок: новые строки появляются сверху
+  // история проверок: обычный список, как в кабинете
   const list = $('#demo-list');
   if (list){
-    const ROWS = [['Новая коллекция уже на сайте', 'low', 'Низкий'], ['Знакомьтесь, новое лицо бренда', 'mid', 'Средний'], ['Скидка для тех, кто влез в джинсы', 'high', 'Высокий'],
-                  ['Базовые футболки снова в наличии', 'low', 'Низкий'], ['Авторский принт, придумали сами', 'mid', 'Средний'], ['Распродажа на фоне новостей', 'high', 'Высокий']];
-    let k = 0, timer = null;
-    const push = () => {
-      const [t, c, n] = ROWS[k++ % ROWS.length], row = document.createElement('div');
-      row.className = 'lrow'; row.innerHTML = `<span></span><span class="risk ${c}"><i></i>${n}</span>`; row.firstChild.textContent = t;
-      list.prepend(row); while (list.children.length > 5) list.lastChild.remove();
-    };
-    for (let j = 0; j < 4; j++) push();
-    if (!reduce) whenSeen(list, () => { if (!timer) timer = setInterval(push, 2600); }, () => { clearInterval(timer); timer = null; });
+    const ROWS = [['Сегодня', 'Новая коллекция уже на сайте', 'low', 'Низкий'], ['Сегодня', 'Скидка для тех, кто влез в джинсы', 'high', 'Высокий'],
+                  ['Вчера', 'Знакомьтесь, новое лицо бренда', 'mid', 'Средний'], ['3 дек', 'Базовые футболки снова в наличии', 'low', 'Низкий']];
+    ROWS.forEach(([d, t, c, n]) => {
+      const row = document.createElement('div');
+      row.className = 'lrow'; row.innerHTML = `<small></small><span></span><span class="risk ${c}"><i></i>${n}</span>`;
+      row.children[0].textContent = d; row.children[1].textContent = t;
+      list.append(row);
+    });
   }
   // отчёт: полосы растут при появлении
   const bars = $('.demo-bars');
@@ -867,21 +870,23 @@ function historyCard(x){
 
 if (page === 'home'){
   const form = $('#quick-form'), ta = $('#quick-text'), box = $('#f-quick'), err = $('#quick-err');
-  const profile = store.get('tt_profile');
-  if (profile) $('#quick-note').textContent = `Проверим с учётом профиля ${profile.name}. Изменить его можно в кабинете.`;
-  $$('[data-ex]', form).forEach(b => b.addEventListener('click', () => { ta.value = EXAMPLES[+b.dataset.ex].text; box.classList.remove('err'); ta.focus(); }));
-  ta.addEventListener('input', () => { if (ta.value.trim().length >= 15) box.classList.remove('err'); });
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const t = ta.value.trim();
-    if (t.length < 15){
-      err.textContent = t ? 'Слишком коротко. Добавьте хотя бы одно полное предложение.' : 'Вставьте текст поста.';
-      box.classList.add('err'); ta.focus(); return;
-    }
-    store.set('tt_post', { text: t, at: Date.now() });
-    /* профиль уже есть — сразу разбор, иначе сначала профиль бренда */
-    location.href = profile ? 'result.html' : 'check.html';
-  });
+  if (form){
+    const profile = store.get('tt_profile');
+    if (profile) $('#quick-note').textContent = `Проверим с учётом профиля ${profile.name}. Изменить его можно в кабинете.`;
+    $$('[data-ex]', form).forEach(b => b.addEventListener('click', () => { ta.value = EXAMPLES[+b.dataset.ex].text; box.classList.remove('err'); ta.focus(); }));
+    ta.addEventListener('input', () => { if (ta.value.trim().length >= 15) box.classList.remove('err'); });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const t = ta.value.trim();
+      if (t.length < 15){
+        err.textContent = t ? 'Слишком коротко. Добавьте хотя бы одно полное предложение.' : 'Вставьте текст поста.';
+        box.classList.add('err'); ta.focus(); return;
+      }
+      store.set('tt_post', { text: t, at: Date.now() });
+      /* профиль уже есть — сразу разбор, иначе сначала профиль бренда */
+      location.href = profile ? 'result.html' : 'check.html';
+    });
+  }
 
   const hist = store.get('tt_history') || [];
   if (hist.length){
