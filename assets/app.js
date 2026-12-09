@@ -240,7 +240,7 @@ if (page === 'home'){
     const set = s => { scene.className = 'scene ' + s; };
     /* шаги слева и подпись над сценой показывают, какой сейчас этап: понятно, с какого места ни начни смотреть */
     const steps = $$('#how-steps li'), label = $('#how-label');
-    const LABELS = ['Черновик', 'Разбор', 'Правка'];
+    const LABELS = ['Черновик', 'Разбор', 'Публикация'];
     const step = (n, ms) => {
       steps.forEach((li, k) => {
         li.classList.toggle('on', k === n - 1); li.classList.toggle('done', k < n - 1);
@@ -258,20 +258,25 @@ if (page === 'home'){
         let n = start;
         while (ok()){
           if (n === 1){
-            step(1, 6400);
+            step(1, 4200);
             set('p'); hl.classList.remove('on'); scan.classList.remove('go'); await wait(1000); if (!ok()) return;
             void scan.offsetWidth; scan.classList.add('go'); await wait(1600); if (!ok()) return;
             hl.classList.add('on'); await wait(1600); if (!ok()) return;
-            /* заставка: пост ушёл на проверку */
-            set('i'); await wait(2200); if (!ok()) return;
           } else if (n === 2){
-            hl.classList.add('on'); step(2, 8200);
+            /* заставка: пост ушёл на проверку */
+            hl.classList.add('on'); step(2, 10400);
+            set('i'); await wait(2200); if (!ok()) return;
             set('c q'); await wait(1400); if (!ok()) return;
             set('c t'); await wait(1600); if (!ok()) return;
             set('c a'); await wait(5200); if (!ok()) return;
           } else {
-            step(3, 4400);
-            set('p fixed'); await wait(4400); if (!ok()) return;
+            /* правка → галочка «исправлено» → нажали «Опубликовать» */
+            hl.classList.add('on'); step(3, 7400);
+            set('p'); await wait(900); if (!ok()) return;
+            set('p fixed'); await wait(900); if (!ok()) return;
+            set('p fixed ok'); await wait(1900); if (!ok()) return;
+            set('p fixed ok press'); await wait(250); if (!ok()) return;
+            set('p fixed ok done'); await wait(3450); if (!ok()) return;
           }
           n = n % 3 + 1;
         }
@@ -281,7 +286,7 @@ if (page === 'home'){
       steps.forEach((li, k) => {
         li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-label', `Показать шаг ${k + 1}: ${LABELS[k]}`);
         const go = () => { if (active) loop(++run, k + 1); else from = k + 1; };
-        li.addEventListener('click', go);
+        li.addEventListener('click', e => { if (e.detail) li.blur(); go(); });
         li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
       });
     }
