@@ -1715,3 +1715,13 @@ form{min-width:0}
 .sup-list li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--red)}
 @media (max-width:700px){.sup-card{grid-template-columns:1fr}.sup-btn{grid-column:1;width:100%}}
 .sup-sec h2,.sup-card h2{-webkit-hyphens:none;hyphens:none}
+/* шапка на главной: кнопка спрятана, пока видна главная красная кнопка */
+.top-cta{transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
+.js .top-cta.is-off{opacity:0;visibility:hidden;transform:translateY(-6px);pointer-events:none}
+/* главная кнопка: раз в несколько секунд по ней проходит светлая полоса, как при сканировании */
+.hz-cta .btn-lime{position:relative;overflow:hidden;isolation:isolate}
+.hz-cta .btn-lime::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.08) 30%,rgba(255,255,255,.38) 50%,rgba(255,255,255,.08) 70%,transparent 100%);
+  transform:translateX(-120%) skewX(-12deg);animation:ctaScan 4.8s cubic-bezier(.45,0,.25,1) 1.6s infinite}
+@keyframes ctaScan{0%{transform:translateX(-120%) skewX(-12deg)}26%,100%{transform:translateX(320%) skewX(-12deg)}}
+@media (prefers-reduced-motion:reduce){.hz-cta .btn-lime::after{animation:none;display:none}}

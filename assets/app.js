@@ -213,6 +213,12 @@ if (page === 'home'){
   }
 
   /* Одна сцена, как у ChatPlace: черновик → кнопка «Проверить» → заставка → разговор с ботом → исправленный пост */
+  /* кнопка в шапке не спорит с главной: появляется, когда красная кнопка ушла с экрана */
+  const topCta = $('.top-cta'), heroCta = $('#hz-cta .btn');
+  if (topCta && heroCta && 'IntersectionObserver' in window){
+    new IntersectionObserver(([en]) => topCta.classList.toggle('is-off', en.isIntersecting || en.boundingClientRect.top > 0)).observe(heroCta);
+  } else if (topCta) topCta.classList.remove('is-off');
+
   /* «100+»: цифра досчитывает от 0 до 100, «+» появляется последним */
   const num = $('#hz-num');
   if (num && !reduce){
