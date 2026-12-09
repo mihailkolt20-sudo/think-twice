@@ -1,7 +1,7 @@
 // Think Twice: работа без сети.
 // Страницы, скрипт, стили и база кейсов: сначала сеть, без сети — сохранённая копия.
 // Шрифты и картинки: сначала сохранённая копия, они не меняются.
-const VERSION = 'tt-v12';
+const VERSION = 'tt-v13';
 const CORE = [
   './', 'index.html', 'cases.html', 'case.html', 'check.html', 'result.html',
   'account.html', 'plans.html', 'checkout.html', 'oferta.html', 'politika.html', 'support.html', '404.html',

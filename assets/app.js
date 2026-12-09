@@ -1117,12 +1117,12 @@ if (page === 'account'){
   const msg = (t, ok) => { const m = $('#auth-msg'); m.hidden = !t; m.textContent = t || ''; m.classList.toggle('ok', !!ok); };
   const TITLES = {
     login: ['Вход в личный кабинет', 'Здесь история ваших проверок, профиль бренда и тариф.', 'Войти'],
-    reg: ['Регистрация', '7 дней бесплатно и 10 проверок с полным разбором. Карта не нужна.', 'Зарегистрироваться'],
+    reg: ['Регистрация', '', 'Зарегистрироваться'],
     reset: ['Восстановление пароля', 'Укажите телефон или почту, на которые зарегистрирован аккаунт. Пришлём ссылку для нового пароля.', 'Отправить ссылку']
   };
   const setMode = m => {
     lf.dataset.mode = m; msg('');
-    $('#login-h').textContent = TITLES[m][0]; $('#login-sub').textContent = TITLES[m][1]; $('#auth-btn').textContent = TITLES[m][2];
+    $('#login-h').textContent = TITLES[m][0]; $('#login-sub').textContent = TITLES[m][1]; $('#login-sub').hidden = !TITLES[m][1]; $('#auth-btn').textContent = TITLES[m][2];
     lf.upass.autocomplete = m === 'reg' ? 'new-password' : 'current-password';
     $$('.field', lf).forEach(f => f.classList.remove('err'));
   };
