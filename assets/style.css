@@ -1772,7 +1772,7 @@ form{min-width:0}
 .how-steps li[role="button"]{cursor:pointer;transition:box-shadow .2s var(--ease),background-color .2s var(--ease)}
 .how-steps li[role="button"]:not(.on):hover{box-shadow:inset 0 0 0 1.5px rgba(15,15,15,.25)}
 .how-steps li[role="button"]:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-/* шаг 3: правка подсвечивается, на фото появляется галочка, кнопка «Опубликовать» нажимается */
+/* шаг 3: правка подсвечивается, на фото появляется галочка, снизу «можно публиковать» */
 .scene.fixed .cap-new{animation:fixFlash 1.4s var(--ease) both;border-radius:4px}
 @keyframes fixFlash{0%{background:rgba(23,128,63,.22)}100%{background:transparent}}
 .scene.fixed:not(.ok) .sc-ok{display:none}
@@ -1784,14 +1784,4 @@ form{min-width:0}
 .scene.ok .ok-stamp{background:rgba(255,255,255,.28)}
 .scene.ok .ok-stamp svg{opacity:1;transform:none}
 .scene.ok .ok-stamp circle,.scene.ok .ok-stamp path{stroke-dashoffset:0}
-.sc-ok{gap:12px}
-.pub{position:relative;display:inline-grid}
-.pub>span{grid-area:1/1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 16px;border-radius:999px;font:700 14px/1 var(--sans);transition:opacity .3s var(--ease),transform .2s var(--ease)}
-.pub-go{background:#24182C;color:#fff}
-.pub-done{background:#E3F4E6;color:#17602A;opacity:0}
-.pub-done svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.scene.press .pub-go{transform:scale(.92)}
-.scene.done .pub-go{opacity:0}
-.scene.done .pub-done{opacity:1;animation:pop .4s var(--ease) both}
 @media (prefers-reduced-motion:reduce){.ok-stamp svg,.ok-stamp circle,.ok-stamp path{transition:none}}
-.scene.done .ig-mini .ig-name small{font-size:0}.scene.done .ig-mini .ig-name small::after{content:"только что";font-size:11px}

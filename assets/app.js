@@ -270,13 +270,11 @@ if (page === 'home'){
             set('c t'); await wait(1600); if (!ok()) return;
             set('c a'); await wait(5200); if (!ok()) return;
           } else {
-            /* правка → галочка «исправлено» → нажали «Опубликовать» */
+            /* правка → галочка «исправлено» и «можно публиковать» */
             hl.classList.add('on'); step(3, 7400);
             set('p'); await wait(900); if (!ok()) return;
             set('p fixed'); await wait(900); if (!ok()) return;
-            set('p fixed ok'); await wait(1900); if (!ok()) return;
-            set('p fixed ok press'); await wait(250); if (!ok()) return;
-            set('p fixed ok done'); await wait(3450); if (!ok()) return;
+            set('p fixed ok'); await wait(5600); if (!ok()) return;
           }
           n = n % 3 + 1;
         }
