@@ -1648,3 +1648,7 @@ fieldset.field{border:0;margin:0;padding:0}
 @media (max-width:760px){.ccard.cc2 h3{font-size:17px}}
 .method .pay-logos{display:flex;min-height:20px;padding:0;border-radius:0;background:none;box-shadow:none}
 .method input:checked + span .pay-logos{background:none;box-shadow:none}
+
+/* логотипы платёжных систем: белый фон картинок растворяется в подложке */
+.pay-logos img.pl{height:18px;width:auto;mix-blend-mode:multiply}
+.pay-logos{gap:10px}
