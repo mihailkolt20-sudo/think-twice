@@ -1652,3 +1652,14 @@ fieldset.field{border:0;margin:0;padding:0}
 /* логотипы платёжных систем: белый фон картинок растворяется в подложке */
 .pay-logos img.pl{height:18px;width:auto;mix-blend-mode:multiply}
 .pay-logos{gap:10px}
+/* галочка согласия: общий стиль полей (высота 52px) опускал её ниже текста */
+.field .check input{width:22px;height:22px;min-height:0;padding:0;margin:0;border:0;background:none}
+.check{align-items:center}
+/* форма оплаты на телефоне вылезала вправо на 13px: колонка не должна быть шире экрана */
+form{min-width:0}
+#co-form,.co-form{grid-template-columns:minmax(0,1fr)}
+.method input{width:1px;height:1px;min-height:0}
+/* кнопка оплаты на телефоне: надпись выталкивала стрелку за край */
+.pay-btn .pay-label{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
+.pay-btn .arr{flex:none}
+@media (max-width:420px){.pay-btn{padding-left:20px}.pay-btn .pay-label{font-size:15px}}
