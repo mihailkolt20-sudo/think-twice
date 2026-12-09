@@ -1189,8 +1189,6 @@ if (page === 'account'){
   if ((signupVia === 'yandex' || signupVia === 'vk') && !store.get('tt_user')){
     store.set('tt_user', { name: '', email: signupVia === 'vk' ? 'Вход через VK ID' : 'Вход через Яндекс ID', via: signupVia, at: Date.now() });
   }
-  const buyer = store.get('tt_buyer');
-  if (buyer && buyer.email){ lf.via.value = 'email'; setVia(); lf.ulogin.value = buyer.email; }
 
   /* профиль бренда */
   const pf = $('#pf-form');
@@ -1371,8 +1369,10 @@ if (page === 'checkout'){
     if (!PAY_ENDPOINT) $('#co-test').hidden = false;
     if (params.get('status') === 'fail') $('#co-fail').hidden = false;
 
-    const saved = store.get('tt_buyer');
-    if (saved) form.email.value = saved.email || '';
+    /* почту подставляем только из аккаунта или при повторе неудачной оплаты, а не из любой прошлой попытки */
+    const me = store.get('tt_user'), saved = store.get('tt_buyer');
+    if (me && /@/.test(me.email || '')) form.email.value = me.email;
+    else if (params.get('status') === 'fail' && saved) form.email.value = saved.email || '';
 
     const checks = {
       email: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim()),

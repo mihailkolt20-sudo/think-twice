@@ -1688,3 +1688,5 @@ form{min-width:0}
 .auth-msg.ok{background:#E8F5EA;color:#17602A}
 .auth .su-legal{margin-top:0}
 .auth .field.err .hint{display:none}
+/* кнопки «Войти» и «Зарегистрироваться» — красные, как главная кнопка сайта */
+.auth .auth-btn.btn-lime{padding:0 var(--s5);justify-content:center}
