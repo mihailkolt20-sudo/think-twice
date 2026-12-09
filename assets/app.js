@@ -1200,7 +1200,7 @@ if (page === 'account'){
   }
   $('#h-clear').addEventListener('click', () => {
     if (!confirm('Удалить всю историю проверок из этого браузера?')) return;
-    store.set('tt_history', []); renderHistory();
+    store.set('tt_history', []); renderHistory(); renderSub();
   });
 
   function show(){
