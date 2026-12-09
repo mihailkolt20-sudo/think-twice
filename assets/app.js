@@ -525,6 +525,9 @@ const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е');
 /* темы базы, к которым относятся правила проверки: по ним подбираются похожие кейсы */
 const RULE_TOPIC = { body: 'Тело', exclude: 'Тело', fake: 'Честность', copy: 'Честность', tragedy: 'Трагедии и память', gender: 'Тон и провокация', race: 'Раса и внешность', faith: 'Религия и символы' };
 
+/* слишком общие слова: встречаются почти в каждом посте, по ним похожую историю не ищем (тест 09.12) */
+const GENERIC = ['скид', 'распрод', 'акци', 'промокод', 'праздн', 'стори', 'надпис', 'футбол', 'принт', 'товар', 'пост', 'фото', 'съемк', 'съёмк', 'описани', 'назван', 'модел', 'коллекц', 'размер', 'истори', 'отзыв'];
+
 /* основа слова: «выжили» ловит «выжил» и «выжить», «марафон» ловит «марафоне» */
 const stem = w => { const n = norm(w).trim(); return n.length > 4 ? n.slice(0, Math.max(4, n.length - 2)) : n; };
 
@@ -575,9 +578,9 @@ function analyze(text, profile, base){
     const topics = new Set(hits.map(h => RULE_TOPIC[h.id]).filter(Boolean));
     cases = base.cases.map(c => {
       const seen = new Set();
-      const kws = c.keywords.filter(w => { const n = stem(w); if (n.length < 4 || !low.includes(n) || seen.has(n)) return false; seen.add(n); return true; });
+      const kws = c.keywords.filter(w => { const n = stem(w); if (n.length < 4 || GENERIC.some(g => n.startsWith(g)) || !low.includes(n) || seen.has(n)) return false; seen.add(n); return true; });
       return { c, kws, score: kws.length * 10 + (topics.has(c.topic) ? 5 : 0) };
-    }).filter(x => x.kws.length >= 2 || (hits.length && (x.kws.length || topics.has(x.c.topic))))
+    }).filter(x => x.kws.length >= 2 || (hits.length && topics.has(x.c.topic)))
       .sort((a, b) => b.score - a.score || byNew(a.c, b.c))
       .slice(0, 2);
     const strong = cases.find(x => x.kws.length >= 2);
@@ -618,7 +621,7 @@ if (page === 'result'){
       $('#analyzing').hidden = true; render(res, post.text, profile);
       saveHistory(res);
     };
-    if (reduce){ steps.forEach(s => s.classList.add('done')); finish(); }
+    if (reduce || !isNew){ steps.forEach(s => s.classList.add('done')); finish(); }
     else {
       steps.forEach((s, i) => {
         setTimeout(() => s.classList.add('on'), i * 650);
@@ -659,7 +662,7 @@ if (page === 'result'){
     let n = 1;
     const caseFindings = () => {
       if (!res.cases.length){ list.append(finding(n++, 'Похожие кейсы', 'Похожих историй в базе нет')); return; }
-      res.cases.forEach(x => list.append(finding(n++, 'Похожий кейс из базы', `${x.c.brand}, ${caseRef(x.c)}: ${x.c.title}`, x.c.consequences, 'case.html?id=' + encodeURIComponent(x.c.id))));
+      res.cases.forEach(x => list.append(finding(n++, 'Похожий кейс из базы', `${x.c.brand}, ${caseRef(x.c)}: ${x.c.title}`, x.c.consequences, 'case.html?from=result&id=' + encodeURIComponent(x.c.id))));
     };
     if (!res.hits.length){
       list.append(finding(n++, 'Текст', 'Опасных фраз не найдено'));
@@ -772,7 +775,9 @@ if (page === 'cases'){
 if (page === 'case'){
   const id = params.get('id');
   /* вернуться к тому же фильтру, с которого пришли */
-  try {
+  if (params.get('from') === 'result' && store.get('tt_post')){
+    const back = $('#back'); back.href = 'result.html'; back.lastChild.textContent = 'Вернуться к разбору';
+  } else try {
     const ref = new URL(document.referrer);
     if (ref.origin === location.origin && /cases\.html$/.test(ref.pathname)) $('#back').href = 'cases.html' + ref.search;
   } catch (e) {}
@@ -857,7 +862,15 @@ if (page === 'check'){
   const upd = () => { count.textContent = `${ta.value.length} из 2000`; };
   upd();
   ta.addEventListener('input', () => { upd(); if (ta.value.trim().length >= 15) tbox.classList.remove('err'); });
+  /* тест 09.12: пример стирал написанный текст. Теперь свой текст можно вернуть одной кнопкой */
+  let mine = '';
+  const undo = h('button', { type: 'button', class: 'ex-undo', hidden: true, text: 'Вернуть мой текст' });
+  const exBox = $('[data-ex]') && $('[data-ex]').parentElement;
+  if (exBox) exBox.after(undo);
+  undo.addEventListener('click', () => { ta.value = mine; mine = ''; undo.hidden = true; upd(); ta.focus(); });
   $$('[data-ex]').forEach(b => b.addEventListener('click', () => {
+    const cur = ta.value.trim();
+    if (cur && !EXAMPLES.some(e => e.text === cur)){ mine = ta.value; undo.hidden = false; }
     ta.value = EXAMPLES[+b.dataset.ex].text; upd(); tbox.classList.remove('err'); ta.focus();
   }));
 
@@ -1143,6 +1156,8 @@ if (page === 'plans'){
   const label = () => { go.textContent = !chosen ? 'Продолжить' : chosen === 'start' ? 'Начать бесплатно' : `Перейти к оплате, ${PLANS[chosen].sum}`; };
   label();
   cards.forEach(c => c.addEventListener('click', label));
+  /* тест 09.12: люди нажимали «Выбрать» на карточке и ждали перехода, а кнопка была внизу. Теперь карточка ведёт дальше сама */
+  cards.forEach(c => c.addEventListener('click', () => go.click()));
   go.addEventListener('click', () => {
     if (!chosen){ err.hidden = false; err.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); return; }
     store.set('tt_plan', chosen);
@@ -1197,7 +1212,7 @@ if (page === 'checkout'){
       if (!cur || cur.plan !== plan || params.get('status') !== 'success') store.set('tt_sub', { plan, since: Date.now() });
       $('#co-pay').hidden = true; $('#co-done').hidden = false;
       $('#co-code').textContent = code;
-      $('#done-text').textContent = `Тариф ${P.name} активен до ${until.toLocaleDateString('ru-RU')}. Он уже подключён в личном кабинете.`;
+      $('#done-text').textContent = `Тариф ${P.name} активен до ${until.toLocaleDateString('ru-RU')}. Остаток проверок виден в личном кабинете, на карточке «Тариф».`;
       $('#done-note').textContent = PAY_ENDPOINT ? 'Чек и код отправили на email.' : 'Тестовый режим: деньги не списаны, письмо не отправляется.';
       scrollTo(0, 0);
     };
