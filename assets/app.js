@@ -251,25 +251,39 @@ if (page === 'home'){
     };
     if (reduce){ hl.classList.add('on'); set('c a'); step(2); }
     else {
-      let run = 0, active = false;
-      const loop = async id => {
+      let run = 0, active = false, from = 1;
+      /* цикл можно начать с любого шага: так работает клик по шагу слева */
+      const loop = async (id, start = 1) => {
         const ok = () => active && id === run;
+        let n = start;
         while (ok()){
-          step(1, 6400);
-          set('p'); hl.classList.remove('on'); scan.classList.remove('go'); await wait(1000); if (!ok()) return;
-          void scan.offsetWidth; scan.classList.add('go'); await wait(1600); if (!ok()) return;
-          hl.classList.add('on'); await wait(1600); if (!ok()) return;
-          /* заставка: пост ушёл на проверку */
-          set('i'); await wait(2200); if (!ok()) return;
-          step(2, 8200);
-          set('c q'); await wait(1400); if (!ok()) return;
-          set('c t'); await wait(1600); if (!ok()) return;
-          set('c a'); await wait(5200); if (!ok()) return;
-          step(3, 4400);
-          set('p fixed'); await wait(4400);
+          if (n === 1){
+            step(1, 6400);
+            set('p'); hl.classList.remove('on'); scan.classList.remove('go'); await wait(1000); if (!ok()) return;
+            void scan.offsetWidth; scan.classList.add('go'); await wait(1600); if (!ok()) return;
+            hl.classList.add('on'); await wait(1600); if (!ok()) return;
+            /* заставка: пост ушёл на проверку */
+            set('i'); await wait(2200); if (!ok()) return;
+          } else if (n === 2){
+            hl.classList.add('on'); step(2, 8200);
+            set('c q'); await wait(1400); if (!ok()) return;
+            set('c t'); await wait(1600); if (!ok()) return;
+            set('c a'); await wait(5200); if (!ok()) return;
+          } else {
+            step(3, 4400);
+            set('p fixed'); await wait(4400); if (!ok()) return;
+          }
+          n = n % 3 + 1;
         }
       };
-      whenSeen(scene, () => { if (!active){ active = true; loop(++run); } }, () => { active = false; run++; }, .3);
+      whenSeen(scene, () => { if (!active){ active = true; loop(++run, from); from = 1; } }, () => { active = false; run++; }, .3);
+      /* шаги кликабельны: показываем выбранный этап, дальше анимация идёт сама по порядку */
+      steps.forEach((li, k) => {
+        li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-label', `Показать шаг ${k + 1}: ${LABELS[k]}`);
+        const go = () => { if (active) loop(++run, k + 1); else from = k + 1; };
+        li.addEventListener('click', go);
+        li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+      });
     }
   }
 
