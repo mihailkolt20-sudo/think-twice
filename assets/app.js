@@ -1095,38 +1095,102 @@ if (page === 'account'){
   const AGE_TONE = p => [p.age && 'аудитория ' + p.age, p.tone && 'тон ' + p.tone].filter(Boolean).join(', ');
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
-  /* вход */
+  /* вход и регистрация: телефон или почта + пароль.
+     Аккаунты лежат в этом браузере, пароль хранится только в виде хеша SHA-256. */
   const lf = $('#login-form');
-  const buyer = store.get('tt_buyer');
-  if (buyer && buyer.email) lf.uemail.value = buyer.email;
+  const digits = v => v.replace(/\D/g, '');
+  const phoneMask = v => {
+    let d = digits(v); if (d[0] === '8' || d[0] === '7') d = d.slice(1); d = d.slice(0, 10);
+    const p = [d.slice(0, 3), d.slice(3, 6), d.slice(6, 8), d.slice(8, 10)];
+    let out = '+7'; if (d.length) out += ' (' + p[0]; if (d.length >= 3) out += ')';
+    if (p[1]) out += ' ' + p[1]; if (p[2]) out += '-' + p[2]; if (p[3]) out += '-' + p[3];
+    return out;
+  };
+  const via = () => lf.via.value;
+  const loginKey = () => via() === 'phone' ? '+7' + digits(lf.ulogin.value).slice(-10) : lf.ulogin.value.trim().toLowerCase();
+  const hash = async t => {
+    if (!(window.crypto && crypto.subtle)) return btoa(unescape(encodeURIComponent(t)));
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
+  };
+  const accounts = () => store.get('tt_accounts') || {};
+  const msg = (t, ok) => { const m = $('#auth-msg'); m.hidden = !t; m.textContent = t || ''; m.classList.toggle('ok', !!ok); };
+  const TITLES = {
+    login: ['Вход в личный кабинет', 'Здесь история ваших проверок, профиль бренда и тариф.', 'Войти'],
+    reg: ['Регистрация', '7 дней бесплатно и 10 проверок с полным разбором. Карта не нужна.', 'Зарегистрироваться'],
+    reset: ['Восстановление пароля', 'Укажите телефон или почту, на которые зарегистрирован аккаунт. Пришлём ссылку для нового пароля.', 'Отправить ссылку']
+  };
+  const setMode = m => {
+    lf.dataset.mode = m; msg('');
+    $('#login-h').textContent = TITLES[m][0]; $('#login-sub').textContent = TITLES[m][1]; $('#auth-btn').textContent = TITLES[m][2];
+    lf.upass.autocomplete = m === 'reg' ? 'new-password' : 'current-password';
+    $$('.field', lf).forEach(f => f.classList.remove('err'));
+  };
+  const setVia = () => {
+    const ph = via() === 'phone', inp = lf.ulogin;
+    $('#ulogin-l').firstChild.textContent = ph ? 'Телефон ' : 'Почта ';
+    inp.type = ph ? 'tel' : 'email'; inp.inputMode = ph ? 'tel' : 'email'; inp.autocomplete = ph ? 'tel' : 'email';
+    inp.placeholder = ph ? '+7 (___) ___-__-__' : 'name@brand.ru'; inp.value = '';
+    $('#ulogin-err').textContent = ph ? 'Введите номер полностью: 10 цифр после +7.' : 'Проверьте почту: в ней должны быть @ и домен.';
+    $('#f-ulogin').classList.remove('err');
+  };
+  $$('input[name="via"]', lf).forEach(r => r.addEventListener('change', () => { setVia(); lf.ulogin.focus(); }));
+  lf.ulogin.addEventListener('input', () => { if (via() === 'phone') lf.ulogin.value = phoneMask(lf.ulogin.value); });
+  lf.ulogin.addEventListener('focus', () => { if (via() === 'phone' && !lf.ulogin.value) lf.ulogin.value = '+7 ('; });
+  $$('[data-go]', lf).forEach(a => a.addEventListener('click', e => { e.preventDefault(); setMode(a.dataset.go); }));
+  $$('[data-eye]', lf).forEach(b => b.addEventListener('click', () => {
+    const i = b.previousElementSibling, on = i.type === 'password';
+    i.type = on ? 'text' : 'password'; b.classList.toggle('on', on); b.setAttribute('aria-label', on ? 'Скрыть пароль' : 'Показать пароль');
+  }));
   const lchecks = {
-    uname: () => lf.uname.value.trim().length > 0,
-    uemail: () => emailOk(lf.uemail.value.trim()),
-    uagree: () => lf.uagree.checked
+    uname: () => lf.dataset.mode !== 'reg' || lf.uname.value.trim().length > 0,
+    ulogin: () => via() === 'phone' ? digits(lf.ulogin.value).length === 11 : emailOk(lf.ulogin.value.trim()),
+    upass: () => {
+      const v = lf.upass.value, m = lf.dataset.mode;
+      if (m === 'reset') return true;
+      if (m === 'login'){ $('#upass-err').textContent = 'Введите пароль.'; return v.length > 0; }
+      $('#upass-err').textContent = 'Пароль слишком простой: нужно 8 символов, хотя бы одна буква и одна цифра.';
+      return v.length >= 8 && /\d/.test(v) && /[a-zа-яё]/i.test(v);
+    }
   };
   const lclear = e => { const k = e.target.name; if (lchecks[k] && lchecks[k]()) $('#f-' + k).classList.remove('err'); };
-  lf.addEventListener('input', lclear); lf.addEventListener('change', lclear);
-  lf.addEventListener('submit', e => {
-    e.preventDefault();
+  lf.addEventListener('input', lclear);
+  lf.addEventListener('submit', async e => {
+    e.preventDefault(); msg('');
     let first = null;
     Object.keys(lchecks).forEach(k => { const ok = lchecks[k](); $('#f-' + k).classList.toggle('err', !ok); if (!ok && !first) first = k; });
-    if (first){ (first === 'uagree' ? lf.uagree : lf[first]).focus(); return; }
-    store.set('tt_user', { name: lf.uname.value.trim(), email: lf.uemail.value.trim(), at: Date.now() });
-    show(); scrollTo(0, 0);
+    if (first){ lf[first].focus(); return; }
+    const m = lf.dataset.mode, key = loginKey(), all = accounts(), acc = all[key];
+    const shown = via() === 'phone' ? lf.ulogin.value : key;
+    if (m === 'reset'){
+      msg(via() === 'phone'
+        ? `Если аккаунт с номером ${shown} есть, мы отправим на него СМС со ссылкой.`
+        : `Если аккаунт ${shown} есть, мы отправим письмо со ссылкой. Проверьте и папку «Спам».`, true);
+      return;
+    }
+    const ph = await hash(key + ':' + lf.upass.value);
+    if (m === 'reg'){
+      if (acc){ msg('Аккаунт с такими данными уже есть. Войдите или восстановите пароль.'); return; }
+      all[key] = { name: lf.uname.value.trim(), pass: ph, at: Date.now() };
+      store.set('tt_accounts', all);
+      store.set('tt_user', { name: all[key].name, email: shown, at: Date.now() });
+    } else {
+      if (!acc){ msg('Аккаунт не найден. Проверьте данные или зарегистрируйтесь.'); return; }
+      if (acc.pass !== ph){ $('#f-upass').classList.add('err'); $('#upass-err').textContent = 'Неверный пароль.'; lf.upass.focus(); return; }
+      store.set('tt_user', { name: acc.name, email: shown, at: Date.now() });
+    }
+    lf.reset(); setVia(); show(); scrollTo(0, 0);
   });
-  $('#logout').addEventListener('click', () => { store.set('tt_user', null); show(); scrollTo(0, 0); });
+  $('#logout').addEventListener('click', () => { store.set('tt_user', null); setMode('login'); show(); scrollTo(0, 0); });
 
   /* пришли из окна «Начните бесплатно» */
-  const via = params.get('signup');
-  if (via && !store.get('tt_user')){
-    if (via === 'yandex' || via === 'vk'){
-      /* учебный режим: настоящий вход через Яндекс ID и VK ID подключается на сервере */
-      store.set('tt_user', { name: '', email: via === 'vk' ? 'Вход через VK ID' : 'Вход через Яндекс ID', via, at: Date.now() });
-    } else {
-      $('#login-h').textContent = 'Регистрация';
-      $('.form-actions .btn', lf).textContent = 'Зарегистрироваться';
-    }
+  const signupVia = params.get('signup');
+  setMode(signupVia && !store.get('tt_user') && signupVia !== 'yandex' && signupVia !== 'vk' ? 'reg' : 'login');
+  if ((signupVia === 'yandex' || signupVia === 'vk') && !store.get('tt_user')){
+    store.set('tt_user', { name: '', email: signupVia === 'vk' ? 'Вход через VK ID' : 'Вход через Яндекс ID', via: signupVia, at: Date.now() });
   }
+  const buyer = store.get('tt_buyer');
+  if (buyer && buyer.email){ lf.via.value = 'email'; setVia(); lf.ulogin.value = buyer.email; }
 
   /* профиль бренда */
   const pf = $('#pf-form');
@@ -1233,8 +1297,8 @@ function openSignup(){
       </div>
       <a class="su-btn" href="account.html?signup=yandex"><span class="su-ico ya">Я</span>Войти с Яндекс ID<span class="su-arr" aria-hidden="true">→</span></a>
       <a class="su-btn" href="account.html?signup=vk"><span class="su-ico vk">VK</span>Войти через VK ID<span class="su-arr" aria-hidden="true">→</span></a>
-      <a class="su-btn" href="account.html?signup=email"><span class="su-ico em"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>Регистрация через почту<span class="su-arr" aria-hidden="true">→</span></a>
-      <p class="su-legal">Нажимая на кнопку, вы принимаете <a href="oferta.html">оферту</a> и соглашаетесь на <a href="politika.html">обработку персональных данных</a>.</p>`;
+      <a class="su-btn" href="account.html?signup=email"><span class="su-ico em"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>Телефон или почта<span class="su-arr" aria-hidden="true">→</span></a>
+      <p class="su-legal">Продолжая, вы соглашаетесь на обработку ваших <a href="politika.html">персональных данных</a> и принимаете <a href="oferta.html">пользовательское соглашение</a> и <a href="politika.html">политику конфиденциальности</a>.</p>`;
     document.body.append(signupDlg);
     $('.su-close', signupDlg).addEventListener('click', () => signupDlg.close());
     signupDlg.addEventListener('click', e => { if (e.target === signupDlg) signupDlg.close(); });

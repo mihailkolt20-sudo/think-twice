@@ -1663,3 +1663,28 @@ form{min-width:0}
 .pay-btn .pay-label{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}
 .pay-btn .arr{flex:none}
 @media (max-width:420px){.pay-btn{padding-left:20px}.pay-btn .pay-label{font-size:15px}}
+/* цена под кнопкой: «затем» и ссылка одной строкой, без разрыва */
+.hz-offer{display:block;text-align:center}
+.hz-offer a{margin:0;padding:0}
+/* ===== Вход и регистрация ===== */
+.auth{gap:var(--s4)}
+.auth[data-mode="login"] .only-reg,.auth[data-mode="reg"] .only-login,
+.auth[data-mode="reset"] .only-login,.auth[data-mode="reset"] .only-auth,.auth[data-mode="reset"] .only-reg:not(.only-reset){display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:var(--r-s);background:var(--bg)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:grid;place-items:center;min-height:44px;border-radius:9px;font:600 15px/1 var(--sans);color:var(--muted);cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
+.seg input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.req{font-style:normal;color:var(--red)}
+.pw{position:relative}
+.pw input{padding-right:56px}
+.pw-eye{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:10px;background:none;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.pw-eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.pw-eye.on{color:var(--ink)}
+.auth-btn{width:100%;justify-content:center}
+.auth-links{display:flex;justify-content:space-between;gap:var(--s3);font-size:15px;color:var(--muted)}
+.auth-links a{color:var(--ink);text-underline-offset:3px}
+.auth-msg{padding:var(--s3) var(--s4);border-radius:var(--r-s);background:var(--high-bg);color:var(--risk-high);font-size:15px}
+.auth-msg.ok{background:#E8F5EA;color:#17602A}
+.auth .su-legal{margin-top:0}
+.auth .field.err .hint{display:none}

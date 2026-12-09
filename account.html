@@ -14,7 +14,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=75">
+<link rel="stylesheet" href="assets/style.css?v=76">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="account">
@@ -33,27 +33,41 @@
 <main class="flow wide">
   <div class="wrap">
 
-    <!-- вход: учебный, без пароля -->
+    <!-- вход и регистрация: телефон или почта + пароль -->
     <section class="acc-login" id="login" hidden aria-labelledby="login-h">
       <h1 id="login-h">Вход в личный кабинет</h1>
-      <p class="sub">Здесь история ваших проверок, профиль бренда и тариф.</p>
-      <form class="form" id="login-form" novalidate>
-        <div class="field" id="f-uname">
-          <label for="uname">Как к вам обращаться</label>
-          <input id="uname" name="uname" type="text" autocomplete="given-name" maxlength="40" placeholder="Например, Анна">
-          <span class="msg-err">Напишите имя.</span>
+      <p class="sub" id="login-sub">Здесь история ваших проверок, профиль бренда и тариф.</p>
+      <form class="form auth" id="login-form" novalidate data-mode="login">
+        <div class="seg" role="radiogroup" aria-label="Способ входа">
+          <label><input type="radio" name="via" value="phone" checked><span>Телефон</span></label>
+          <label><input type="radio" name="via" value="email"><span>Почта</span></label>
         </div>
-        <div class="field" id="f-uemail">
-          <label for="uemail">Email</label>
-          <input id="uemail" name="uemail" type="email" autocomplete="email" inputmode="email" placeholder="name@brand.ru">
-          <span class="msg-err" id="uemail-err">Проверьте email: в нём должны быть @ и домен.</span>
+        <div class="field only-reg" id="f-uname">
+          <label for="uname">Имя <i class="req" aria-hidden="true">*</i></label>
+          <input id="uname" name="uname" type="text" autocomplete="given-name" maxlength="40" placeholder="Анна">
+          <span class="msg-err">Напишите, как к вам обращаться.</span>
         </div>
-        <div class="field" id="f-uagree">
-          <label class="check"><input type="checkbox" name="uagree"><span>Согласен на <a href="politika.html">обработку данных</a></span></label>
-          <span class="msg-err">Без согласия войти не получится.</span>
+        <div class="field" id="f-ulogin">
+          <label for="ulogin" id="ulogin-l">Телефон <i class="req" aria-hidden="true">*</i></label>
+          <input id="ulogin" name="ulogin" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__">
+          <span class="msg-err" id="ulogin-err">Введите номер полностью: 10 цифр после +7.</span>
         </div>
-        <div class="form-actions"><button class="btn btn-ink" type="submit">Войти</button></div>
-        <p class="demo-note">Учебный вход: без пароля, данные хранятся только в этом браузере.</p>
+        <div class="field only-auth" id="f-upass">
+          <label for="upass">Пароль <i class="req" aria-hidden="true">*</i></label>
+          <div class="pw"><input id="upass" name="upass" type="password" autocomplete="current-password" minlength="8"><button class="pw-eye" type="button" aria-label="Показать пароль" data-eye><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <span class="hint only-reg">Не меньше 8 символов, буквы и цифры.</span>
+          <span class="msg-err" id="upass-err">Введите пароль.</span>
+        </div>
+        <p class="auth-msg" id="auth-msg" role="status" hidden></p>
+        <button class="btn btn-ink auth-btn" type="submit" id="auth-btn">Войти</button>
+        <p class="su-legal only-reg">Нажимая на кнопку «Зарегистрироваться», вы соглашаетесь на обработку ваших <a href="politika.html">персональных данных</a> и принимаете <a href="oferta.html">пользовательское соглашение</a> и <a href="politika.html">политику конфиденциальности</a>.</p>
+        <div class="auth-links only-login">
+          <a href="#" data-go="reset">Забыли пароль?</a>
+          <a href="#" data-go="reg">Регистрация</a>
+        </div>
+        <div class="auth-links only-reg only-reset">
+          <span>Уже есть аккаунт? <a href="#" data-go="login">Войти</a></span>
+        </div>
       </form>
     </section>
 
@@ -213,6 +227,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=46"></script>
+<script src="assets/app.js?v=47"></script>
 </body>
 </html>
