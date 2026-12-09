@@ -87,6 +87,13 @@ if (homeCases){
 }
 
 /* ---------- тариф и остаток проверок: сервис помнит, сколько проверок потрачено ---------- */
+/* тарифы: одно описание для страницы тарифов и страницы оплаты */
+const PLANS = {
+  start: { name: 'Start', sum: '0 рублей', what: '10 проверок за 7 дней' },
+  pro: { name: 'Pro', sum: '1\u00a0990 рублей', what: '100 проверок в месяц, свой тон бренда' },
+  max: { name: 'Max', sum: '4\u00a0990 рублей', what: '300 проверок в месяц, 5 брендов, команда до 5 человек' }
+};
+
 const LIMITS = {
   start: { name: 'Start', n: 10, days: 7 },
   pro: { name: 'Pro', n: 100, days: 30 },
@@ -100,6 +107,25 @@ function getSub(){
   const expired = Date.now() > until;
   const used = (store.get('tt_history') || []).filter(x => x.at >= s.since).length;
   return { ...s, ...L, until, used, expired, left: expired ? 0 : Math.max(0, L.n - used) };
+}
+
+/* ---------- карточки тарифов: одна логика для главной, тарифов и кабинета ----------
+   Без аккаунта: Start → регистрация (она и есть пробный период), Pro и Max → регистрация, потом оплата.
+   С аккаунтом: Pro и Max → оплата, Start — «Ваш тариф» или «Пробный период использован». */
+function paintPlans(cards){
+  const u = store.get('tt_user'), s = u ? getSub() : null;
+  cards.forEach(c => {
+    const p = c.dataset.plan, go = c.querySelector('.plan-go'), cur = !!(s && s.plan === p);
+    let href, txt;
+    if (cur){ href = null; txt = 'Ваш тариф'; }
+    else if (p === 'start'){ href = u ? null : 'account.html?signup=1'; txt = u ? 'Пробный период использован' : 'Начать бесплатно'; }
+    else { href = u ? `checkout.html?plan=${p}` : `account.html?signup=email&plan=${p}`; txt = u ? 'Перейти к оплате' : 'Выбрать'; }
+    if (go) go.textContent = txt;
+    if (href) c.setAttribute('href', href); else c.removeAttribute('href');
+    c.toggleAttribute('aria-current', cur);
+    c.classList.toggle('is-off', !href && !cur);
+    c.toggleAttribute('data-signup', p === 'start' && !u);
+  });
 }
 
 /* ---------- шапка ---------- */
@@ -1062,6 +1088,7 @@ function historyCard(x){
 }
 
 if (page === 'home'){
+  paintPlans($$('#plans .plan'));
   const form = $('#quick-form'), ta = $('#quick-text'), box = $('#f-quick'), err = $('#quick-err');
   if (form){
     const profile = store.get('tt_profile');
@@ -1197,20 +1224,33 @@ if (page === 'account'){
       all[key] = { name: lf.uname.value.trim(), pass: ph, at: Date.now() };
       store.set('tt_accounts', all);
       store.set('tt_user', { name: all[key].name, email: shown, at: Date.now() });
+      /* регистрация и есть пробный период Start */
+      store.set('tt_sub', { plan: 'start', since: Date.now() }); store.set('tt_welcome', 1);
     } else {
       if (!acc){ msg('Аккаунт не найден. Проверьте данные или зарегистрируйтесь.'); return; }
       if (acc.pass !== ph){ $('#f-upass').classList.add('err'); $('#upass-err').textContent = 'Неверный пароль.'; lf.upass.focus(); return; }
       store.set('tt_user', { name: acc.name, email: shown, at: Date.now() });
     }
+    if (payPlan){ location.href = `checkout.html?plan=${payPlan}`; return; }
     lf.reset(); setVia(); show(); scrollTo(0, 0);
   });
   $('#logout').addEventListener('click', () => { store.set('tt_user', null); setMode('login'); show(); scrollTo(0, 0); });
+
+  /* пришли выбрать Pro или Max: сначала аккаунт, потом оплата */
+  const payPlan = ['pro', 'max'].includes(params.get('plan')) ? params.get('plan') : null;
+  if (payPlan){
+    if (store.get('tt_user')){ location.replace(`checkout.html?plan=${payPlan}`); return; }
+    const P = PLANS[payPlan], note = $('#auth-plan');
+    note.innerHTML = `<b>Тариф ${P.name} · ${P.sum} в месяц.</b> После регистрации перейдём к оплате.`;
+    note.hidden = false;
+  }
 
   /* пришли из окна «Начните бесплатно» */
   const signupVia = params.get('signup');
   setMode(signupVia && !store.get('tt_user') && signupVia !== 'yandex' && signupVia !== 'vk' ? 'reg' : 'login');
   if ((signupVia === 'yandex' || signupVia === 'vk') && !store.get('tt_user')){
     store.set('tt_user', { name: '', email: signupVia === 'vk' ? 'Вход через VK ID' : 'Вход через Яндекс ID', via: signupVia, at: Date.now() });
+    store.set('tt_sub', { plan: 'start', since: Date.now() }); store.set('tt_welcome', 1);
   }
 
   /* профиль бренда */
@@ -1265,14 +1305,8 @@ if (page === 'account'){
     $('#sub-bar').style.width = (s.left / s.n * 100) + '%';
     $('#sub-until').textContent = s.expired ? 'Пробный период закончился' : (s.plan === 'start' ? 'Пробный период до ' : 'Оплачено до ') + new Date(s.until).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
     $('#sub-empty').hidden = s.left > 0;
-    $$('#acc-plans .plan').forEach(c => {
-      const cur = c.dataset.plan === s.plan;
-      c.classList.toggle('best', cur);
-      c.toggleAttribute('aria-current', cur);
-      const go = $('.plan-go', c);
-      go.textContent = cur ? 'Ваш тариф' : c.dataset.plan === 'start' ? 'Начать бесплатно' : 'Перейти к оплате';
-      if (cur) c.removeAttribute('href'); else c.setAttribute('href', c.dataset.plan === 'start' ? 'plans.html?plan=start' : 'checkout.html?plan=' + c.dataset.plan);
-    });
+    paintPlans($$('#acc-plans .plan'));
+    $$('#acc-plans .plan').forEach(c => c.classList.toggle('best', c.dataset.plan === s.plan));
   }
 
   /* история */
@@ -1294,6 +1328,7 @@ if (page === 'account'){
     if (!u) return;
     $('#acc-hello').textContent = u.name ? `Здравствуйте, ${u.name}` : 'Добро пожаловать';
     $('#acc-email').textContent = u.email;
+    $('#acc-welcome').hidden = !store.get('tt_welcome'); store.set('tt_welcome', null);
     renderSub(); renderProfile(); renderHistory();
   }
   show();
@@ -1332,40 +1367,13 @@ document.addEventListener('click', e => {
   e.preventDefault(); openSignup();
 });
 
-/* тарифы: одно описание для страницы тарифов и страницы оплаты */
-const PLANS = {
-  start: { name: 'Start', sum: '0 рублей', what: '10 проверок за 7 дней' },
-  pro: { name: 'Pro', sum: '1\u00a0990 рублей', what: '100 проверок в месяц, свой тон бренда' },
-  max: { name: 'Max', sum: '4\u00a0990 рублей', what: '300 проверок в месяц, 5 брендов, команда до 5 человек' }
-};
 
 /* =====================================================================
    Тариф
    ===================================================================== */
 if (page === 'plans'){
-  const cards = $$('.plan'), err = $('#plan-err');
-  const NAMES = PLANS;
-  let chosen = PLANS[params.get('plan')] ? params.get('plan') : null;
   if (params.get('from') === 'result') $('#plans-back').href = 'result.html';
-  const paint = () => cards.forEach(c => c.setAttribute('aria-checked', c.dataset.plan === chosen));
-  paint();
-  cards.forEach(c => c.addEventListener('click', () => { chosen = c.dataset.plan; err.hidden = true; paint(); }));
-  /* подпись кнопки зависит от тарифа: бесплатный подключается сразу, платный ведёт на оплату */
-  const go = $('#plan-go');
-  const label = () => { go.textContent = !chosen ? 'Продолжить' : chosen === 'start' ? 'Начать бесплатно' : `Перейти к оплате, ${PLANS[chosen].sum}`; };
-  label();
-  cards.forEach(c => c.addEventListener('click', label));
-  /* тест 09.12: люди нажимали «Выбрать» на карточке и ждали перехода, а кнопка была внизу. Теперь карточка ведёт дальше сама */
-  cards.forEach(c => c.addEventListener('click', () => go.click()));
-  go.addEventListener('click', () => {
-    if (!chosen){ err.hidden = false; err.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); return; }
-    store.set('tt_plan', chosen);
-    if (chosen !== 'start'){ location.href = `checkout.html?plan=${chosen}`; return; }
-    $('#choose').hidden = true; $('#done').hidden = false;
-    $('#done-title').textContent = 'Start подключён';
-    $('#done-text').textContent = 'У вас 7 дней и 10 бесплатных проверок. Проверьте первый пост: профиль бренда бот запомнит для следующих.';
-    scrollTo(0, 0);
-  });
+  paintPlans($$('.plan'));
 }
 
 /* =====================================================================
@@ -1379,6 +1387,7 @@ if (page === 'checkout'){
   const PAY_ENDPOINT = '';
   const plan = PLANS[params.get('plan')] && params.get('plan') !== 'start' ? params.get('plan') : null;
   if (!plan){ $('#co-pay').hidden = true; $('#co-empty').hidden = false; }
+  else if (!store.get('tt_user')) location.replace(`account.html?signup=email&plan=${plan}`);
   else {
     const P = PLANS[plan], form = $('#co-form'), btn = $('#co-btn');
     $('#co-back').href = `plans.html?plan=${plan}`;

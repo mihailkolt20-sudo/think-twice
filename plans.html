@@ -14,7 +14,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=84">
+<link rel="stylesheet" href="assets/style.css?v=85">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="plans">
@@ -36,31 +36,16 @@
     <a class="crumb" id="plans-back" href="index.html#plans"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Назад</a>
     <section id="choose">
       <h1>Выберите тариф</h1>
-      <p class="sub">Начните с тарифа Start: 7 дней и 10 бесплатных проверок. Подписку можно оформить раньше.</p>
 
-      <div class="banner bad" id="plan-err" hidden role="alert"><span><b>Тариф не выбран.</b> Нажмите на карточку тарифа, потом на кнопку.</span></div>
 
-      <div class="plans plans-3" role="radiogroup" aria-label="Тарифы">
-        <button class="plan" type="button" role="radio" aria-checked="false" data-plan="start"><span class="plan-tag">7 дней бесплатно</span><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price"><b>0</b> <small>рублей за 7 дней</small></p><ul><li>10 проверок</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Тон: сбалансированный</li></ul><span class="plan-go" aria-hidden="true">Выбрать</span></button>
-        <button class="plan best" type="button" role="radio" aria-checked="false" data-plan="pro"><span class="plan-tag">Популярный</span><h3>Pro</h3><p class="for">Для SMM-специалиста бренда</p><p class="price"><b>1&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>100 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Свой тон: строгий, сбалансированный или дерзкий</li></ul><span class="plan-go" aria-hidden="true">Выбрать</span></button>
-        <button class="plan" type="button" role="radio" aria-checked="false" data-plan="max"><span class="plan-tag">Для команды</span><h3>Max</h3><p class="for">Для агентства и нескольких брендов</p><p class="price"><b>4&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>300 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>До 5 профилей бренда</li><li>Команда до 5 человек и отчёт собственнику</li></ul><span class="plan-go" aria-hidden="true">Выбрать</span></button>
+      <div class="plans plans-3">
+        <a class="plan" data-plan="start"><span class="plan-tag">7 дней бесплатно</span><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price"><b>0</b> <small>рублей за 7 дней</small></p><ul><li>10 проверок</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Тон: сбалансированный</li></ul><span class="plan-go">Выбрать</span></a>
+        <a class="plan best" data-plan="pro"><span class="plan-tag">Популярный</span><h3>Pro</h3><p class="for">Для SMM-специалиста бренда</p><p class="price"><b>1&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>100 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Свой тон: строгий, сбалансированный или дерзкий</li></ul><span class="plan-go">Выбрать</span></a>
+        <a class="plan" data-plan="max"><span class="plan-tag">Для команды</span><h3>Max</h3><p class="for">Для агентства и нескольких брендов</p><p class="price"><b>4&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>300 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>До 5 профилей бренда</li><li>Команда до 5 человек и отчёт собственнику</li></ul><span class="plan-go">Выбрать</span></a>
       </div>
 
-      <div class="form-actions" style="margin-top:24px">
-        <button class="btn btn-ink" type="button" id="plan-go">Подключить</button>
-      </div>
     </section>
 
-    <!-- успех -->
-    <section id="done" class="center" hidden aria-live="polite">
-      <img class="done-ill" src="img/ill-profile.svg" alt="" width="160" height="160">
-      <h1 id="done-title">Готово</h1>
-      <p class="sub" id="done-text"></p>
-      <div class="form-actions" style="margin-top:32px;flex-direction:column">
-        <a class="btn btn-lime" href="check.html">Проверить первый пост<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn btn-ghost" href="account.html">Перейти в личный кабинет</a>
-      </div>
-    </section>
   </div>
 </main>
 <nav class="tabbar" aria-label="Меню">
@@ -69,6 +54,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=55"></script>
+<script src="assets/app.js?v=56"></script>
 </body>
 </html>

@@ -1785,3 +1785,11 @@ form{min-width:0}
 .scene.ok .ok-stamp svg{opacity:1;transform:none}
 .scene.ok .ok-stamp circle,.scene.ok .ok-stamp path{stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){.ok-stamp svg,.ok-stamp circle,.ok-stamp path{transition:none}}
+/* тарифы: недоступная карточка и подсказки входа */
+.plan.is-off{cursor:default}
+.plan.is-off .plan-go{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
+.plan.is-off:hover{transform:none}
+.auth-plan{display:block;margin-top:var(--s5);padding:var(--s4) var(--s5);border-radius:var(--r-m);background:var(--red-soft);color:var(--ink);font-size:16px;line-height:1.45}
+#acc-welcome{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)}
+#acc-welcome[hidden]{display:none}
+.welcome-btn{min-height:48px;padding:0 var(--s5);justify-content:center}
