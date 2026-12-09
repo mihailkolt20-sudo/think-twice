@@ -58,12 +58,19 @@ const caseYear = c => isTypical(c) ? 'Типовая ситуация' : String(
 const caseRef = c => isTypical(c) ? 'типовая ситуация' : c.year;
 const byNew = (a, b) => isTypical(a) - isTypical(b) || b.year - a.year;
 const riskBadge = (risk, cls = 'risk sm') => h('span', { class: cls + ' ' + (RISK_CLASS[norm(risk)] || 'mid') }, [h('i'), h('span', { text: (risk || 'Средний') + ' риск' })]);
+/* карточка похожа на сам пост в ленте: кто опубликовал, где, что и чем закончилось.
+   Тест 09.12: прежние карточки с крупным заголовком выглядели шаблонно */
 function caseCard(c, d){
-  return h('a', { class: 'ccard', href: 'case.html?id=' + encodeURIComponent(c.id) }, [
-    h('div', { class: 'ccard-top' }, [h('span', { class: 'tag', style: '--c:' + d.color[c.topic] }, [h('i'), c.topic]), h('span', { class: isTypical(c) ? 'typ' : null, text: caseYear(c) })]),
+  const ava = (c.brand || '?').replace(/^[«"]/, '').charAt(0).toUpperCase();
+  return h('a', { class: 'ccard cc2', href: 'case.html?id=' + encodeURIComponent(c.id) }, [
+    h('div', { class: 'cc-head' }, [
+      h('span', { class: 'cc-ava', 'aria-hidden': 'true', text: ava }),
+      h('span', { class: 'cc-who' }, [h('b', { text: c.brand }), h('small', { text: [c.format, c.channel].filter(Boolean).join(' · ') })]),
+      h('span', { class: 'cc-year' + (isTypical(c) ? ' typ' : ''), text: isTypical(c) ? 'типовая' : String(c.year) })
+    ]),
     h('h3', { text: c.title }),
-    h('p', { class: 'brand', text: c.brand }),
-    h('div', { class: 'meta' }, [h('span', { text: [c.format, c.country].filter(Boolean).join(' · ') }), riskBadge(c.risk)])
+    c.consequences ? h('p', { class: 'cc-end', text: c.consequences }) : null,
+    h('div', { class: 'cc-foot' }, [h('span', { class: 'cc-topic', text: '#' + c.topic.toLowerCase().replace(/\s+/g, '_') }), riskBadge(c.risk)])
   ]);
 }
 
@@ -475,6 +482,11 @@ const RULES = [
     note: 'Фраза оценивает тело или размер. Подписчики читают это как упрёк.',
     kase: ['Бренд женской одежды', 'После критики съёмки выложили ИИ-модель с ироничной подписью. Почти 900 комментариев.'],
     fix: 'Уберите оценку тела. Говорите о вещи: крой, ткань, размерный ряд.' },
+  /* упоминание нейросетей само по себе не ошибка: правило срабатывает, только если бренд отметил эту тему в «избегаем» */
+  { id: 'aitopic', avoid: 'ai', onlyAvoid: true, level: 1, type: 'Тема, которую бренд избегает',
+    words: ['нейросет', 'сгенерир', 'искусственный интеллект', 'midjourney', 'chatgpt', 'ии-модел', 'виртуальная модель', 'цифровая модель'],
+    note: 'В профиле бренда отмечено: избегаем темы нейросетей. Пост её затрагивает.',
+    fix: 'Уберите упоминание нейросетей или согласуйте пост с собственником бренда.' },
   { id: 'fake', avoid: 'ai', level: 2, type: 'Сгенерированное выдают за настоящее',
     words: ['лицо бренда', 'знакомьтесь', 'наша модель', 'наша новая модель', 'настоящая девушка', 'живой отзыв', 'живые отзывы'],
     note: 'Похоже, вы представляете модель или отзыв как настоящие. Если это нейросеть, подписчики это заметят.',
@@ -514,7 +526,10 @@ const RULES = [
 
 /* тон: если в профиле спокойный или премиальный тон, разговорные словечки — средний риск */
 const CASUAL = ['не стыдно', 'проспать', 'кайф', 'огонь', 'бомбическ', 'жиза', 'треш', 'зашквар', 'чилл', 'имба', 'топчик', '!!!'];
-const AVOID_NAME = { body: 'тело и размер', ai: 'нейросети', news: 'трагедии и новости', gender: 'шутки про пол' };
+const AVOID_NAME = { body: 'тело и размер', ai: 'нейросети', news: 'трагедии и новости', gender: 'шутки про пол', custom: 'ваши слова' };
+/* возрастов аудитории может быть несколько: храним строкой «18–24, 25–34», чтобы старые профили читались как раньше */
+const ageList = p => String((p && p.age) || '').split(', ').filter(Boolean);
+const customList = s => String(s || '').split(/[,;\n]/).map(w => w.trim()).filter(w => w.length > 1).slice(0, 20);
 const LEVEL = {
   1: { cls: 'low', name: 'Низкий риск', decision: 'Публикуем.', pos: 8 },
   2: { cls: 'mid', name: 'Средний риск', decision: 'Публикуем после согласования с собственником бренда.', pos: 50 },
@@ -523,7 +538,7 @@ const LEVEL = {
 
 const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е');
 /* темы базы, к которым относятся правила проверки: по ним подбираются похожие кейсы */
-const RULE_TOPIC = { body: 'Тело', exclude: 'Тело', fake: 'Честность', copy: 'Честность', tragedy: 'Трагедии и память', gender: 'Тон и провокация', race: 'Раса и внешность', faith: 'Религия и символы' };
+const RULE_TOPIC = { body: 'Тело', exclude: 'Тело', fake: 'Нейросети', aitopic: 'Нейросети', copy: 'Честность', tragedy: 'Трагедии и память', gender: 'Тон и провокация', race: 'Раса и внешность', faith: 'Религия и символы' };
 
 /* слишком общие слова: встречаются почти в каждом посте, по ним похожую историю не ищем (тест 09.12) */
 const GENERIC = ['скид', 'распрод', 'акци', 'промокод', 'праздн', 'стори', 'надпис', 'футбол', 'принт', 'товар', 'пост', 'фото', 'съемк', 'съёмк', 'описани', 'назван', 'модел', 'коллекц', 'размер', 'истори', 'отзыв'];
@@ -558,9 +573,22 @@ function analyze(text, profile, base){
     if (f.first){
       ranges.push(...f.ranges);
       const avoided = !!(profile && r.avoid && (profile.avoid || []).includes(r.avoid));
+      if (r.onlyAvoid && !avoided) return;
       hits.push({ ...r, found: f.first, avoided, level: avoided ? 3 : r.level });
     }
   });
+
+  /* свои слова из профиля: конкуренты, названия, всё, что бренд не упоминает (тест 09.12) */
+  const own = customList(profile && profile.custom);
+  if (own.length){
+    const f = findRanges(text, own.map(stem));
+    if (f.first){
+      ranges.push(...f.ranges);
+      hits.push({ id: 'custom', avoid: 'custom', type: 'Слово из вашего списка «избегаем»', found: f.first, level: 3, avoided: true,
+        note: `В профиле бренда вы указали, что не упоминаете «${f.first}».`,
+        fix: 'Уберите это слово из поста или согласуйте его с собственником бренда.' });
+    }
+  }
 
   if (profile && /спокойн|премиальн/.test(profile.tone || '')){
     const f = findRanges(text, CASUAL);
@@ -830,7 +858,8 @@ if (page === 'check'){
 
   const fillProfile = p => {
     form.name.value = p.name || '';
-    $$('input[name="age"]', form).forEach(r => r.checked = r.value === p.age);
+    $$('input[name="age"]', form).forEach(r => r.checked = ageList(p).includes(r.value));
+    form.custom.value = p.custom || '';
     $$('input[name="tone"]', form).forEach(r => r.checked = r.value === p.tone);
     $$('input[name="avoid"]', form).forEach(c => c.checked = (p.avoid || []).includes(c.value));
   };
@@ -903,7 +932,8 @@ if (page === 'check'){
     }
     if (editProfile) store.set('tt_profile', {
       name: form.name.value.trim(),
-      age: $('input[name="age"]:checked', form).value,
+      age: $$('input[name="age"]:checked', form).map(c => c.value).join(', '),
+      custom: customList(form.custom.value).join(', '),
       tone: $('input[name="tone"]:checked', form).value,
       avoid: $$('input[name="avoid"]:checked', form).map(c => c.value)
     });
@@ -1020,7 +1050,8 @@ if (page === 'account'){
   const pf = $('#pf-form');
   const fillPf = p => {
     pf.name.value = p.name || '';
-    $$('input[name="age"]', pf).forEach(r => r.checked = r.value === p.age);
+    $$('input[name="age"]', pf).forEach(r => r.checked = ageList(p).includes(r.value));
+    pf.custom.value = p.custom || '';
     $$('input[name="tone"]', pf).forEach(r => r.checked = r.value === p.tone);
     $$('input[name="avoid"]', pf).forEach(c => c.checked = (p.avoid || []).includes(c.value));
   };
@@ -1040,7 +1071,8 @@ if (page === 'account'){
     if (first){ (first === 'name' ? pf.name : $(`input[name="${first}"]`, pf)).focus(); return; }
     store.set('tt_profile', {
       name: pf.name.value.trim(),
-      age: $('input[name="age"]:checked', pf).value,
+      age: $$('input[name="age"]:checked', pf).map(c => c.value).join(', '),
+      custom: customList(pf.custom.value).join(', '),
       tone: $('input[name="tone"]:checked', pf).value,
       avoid: $$('input[name="avoid"]:checked', pf).map(c => c.value)
     });
@@ -1053,7 +1085,7 @@ if (page === 'account'){
     $('#pf-none').hidden = !!p;
     $('#pf-edit').textContent = p ? 'Изменить' : 'Заполнить';
     if (!p) return;
-    const rows = [['Бренд', p.name], ['Аудитория', p.age], ['Тон', p.tone], ['Избегаем', (p.avoid || []).map(a => AVOID_NAME[a]).join(', ') || 'ничего']];
+    const rows = [['Бренд', p.name], ['Аудитория', p.age], ['Тон', p.tone], ['Избегаем', (p.avoid || []).map(a => AVOID_NAME[a]).concat(customList(p.custom).map(w => '«' + w + '»')).join(', ') || 'ничего']];
     rows.forEach(([k, v]) => dl.append(h('div', {}, [h('dt', { text: k }), h('dd', { text: v || '—' })])));
   }
 

@@ -1620,3 +1620,31 @@ fieldset.field{border:0;margin:0;padding:0}
 .ex-undo{margin-top:var(--s3);padding:0;border:0;background:none;color:var(--red-dark);font:600 15px/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:var(--tap)}
 .ex-undo[hidden]{display:none}
 .s-note{margin-top:var(--s2);color:var(--muted);font-size:15px;line-height:1.45}
+
+/* тест 09.12: свои слова «избегаем» в профиле бренда */
+.own-words{margin-top:var(--s4);display:grid;gap:var(--s2)}
+.own-words label{font:600 15px/1.3 var(--sans);color:var(--text)}
+
+/* тест 09.12: значки платёжных систем, как на настоящей странице оплаты */
+.pay-logos{display:flex;align-items:center;gap:8px;margin-bottom:var(--s2);min-height:20px}
+.pay-logos .pl{display:block;flex:none}
+.pay-logos .sbp-w{display:inline;margin:0;font:800 15px/1 var(--sans);color:var(--ink);letter-spacing:.02em}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin-top:var(--s3)}
+.trust span{padding:4px 8px;border:1px solid var(--line);border-radius:6px;font:700 11px/1.2 var(--sans);letter-spacing:.02em;color:var(--muted);text-transform:uppercase}
+
+/* тест 09.12: карточка кейса в виде поста из ленты */
+.ccard.cc2{gap:var(--s3);min-height:0;padding:var(--s4) var(--s4) var(--s4);border-radius:var(--r-m);background:#fff;box-shadow:none;border:1px solid var(--line);transition:border-color .2s var(--ease)}
+.ccard.cc2:hover{transform:none;box-shadow:none;border-color:var(--ink)}
+.cc-head{display:flex;align-items:center;gap:var(--s3);min-width:0}
+.cc-ava{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--ink);font:700 15px/1 var(--sans);box-shadow:inset 0 0 0 1px var(--line)}
+.cc-who{display:grid;min-width:0;flex:1}
+.cc-who b{font:600 14px/1.25 var(--sans);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-who small{font:400 13px/1.3 var(--sans);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-year{flex:none;font:500 13px/1 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.ccard.cc2 h3{font:600 18px/1.35 var(--sans);letter-spacing:-.005em;color:var(--ink)}
+.cc-end{color:var(--text);font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-left:var(--s3);border-left:2px solid var(--line)}
+.cc-foot{margin-top:auto;padding-top:var(--s2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3)}
+.cc-topic{font:500 14px/1.2 var(--sans);color:var(--red-dark)}
+@media (max-width:760px){.ccard.cc2 h3{font-size:17px}}
+.method .pay-logos{display:flex;min-height:20px;padding:0;border-radius:0;background:none;box-shadow:none}
+.method input:checked + span .pay-logos{background:none;box-shadow:none}
