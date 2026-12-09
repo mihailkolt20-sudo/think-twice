@@ -1,10 +1,10 @@
 // Think Twice: работа без сети.
 // Страницы, скрипт, стили и база кейсов: сначала сеть, без сети — сохранённая копия.
 // Шрифты и картинки: сначала сохранённая копия, они не меняются.
-const VERSION = 'tt-v11';
+const VERSION = 'tt-v12';
 const CORE = [
   './', 'index.html', 'cases.html', 'case.html', 'check.html', 'result.html',
-  'account.html', 'plans.html', 'checkout.html', 'oferta.html', 'politika.html', '404.html',
+  'account.html', 'plans.html', 'checkout.html', 'oferta.html', 'politika.html', 'support.html', '404.html',
   'assets/app.js', 'assets/style.css', 'assets/fonts.css',
   'assets/fonts/inter-cyrillic.woff2', 'assets/fonts/inter-latin.woff2',
   'assets/fonts/unbounded-cyrillic.woff2', 'assets/fonts/unbounded-latin.woff2',
