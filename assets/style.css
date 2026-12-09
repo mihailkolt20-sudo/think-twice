@@ -1767,3 +1767,4 @@ form{min-width:0}
   .uf-steps li+li::before{content:"↓";left:50%;top:-20px;transform:translateX(-50%)}
 }
 @media (max-width:520px){.map-branches{grid-template-columns:1fr}}
+.proj-tag{margin-left:var(--s4);padding-left:var(--s4);border-left:1.5px solid var(--line);font-size:15px;color:var(--muted)}

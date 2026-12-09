@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Карта страниц и сценарии. Think Twice</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Карта страниц Think Twice и три пользовательских сценария: проверка поста, база кейсов, оплата тарифа.">
+<meta name="apple-mobile-web-app-title" content="Think Twice">
+<meta name="theme-color" content="#F4F4F2">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css?v=1">
+<link rel="stylesheet" href="../assets/style.css?v=81">
+</head>
+<body data-page="flow">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><img src="../img/logo.svg" alt="" width="34" height="34">Think Twice</a>
+    <p class="proj-tag">Материалы проекта</p>
+    <a class="btn btn-ink top-cta" href="../index.html">Открыть сервис</a>
+  </div>
+</header>
+<main class="flow wide">
+  <div class="wrap">
+    <h1>Карта страниц и сценарии</h1>
+    <p class="sub">Как устроен сайт и какими путями человек проходит три главные задачи. Каждый блок — ссылка на страницу.</p>
+
+    <!-- карта страниц -->
+    <section class="fl-sec" aria-labelledby="map-h">
+      <h2 id="map-h">Карта страниц</h2>
+      <div class="map">
+        <a class="m-node m-root" href="../index.html"><b>Главная</b><small>что делает сервис, пример разбора, тарифы, вопросы</small></a>
+        <div class="map-branches">
+          <div class="map-col">
+            <p class="m-h">Проверка</p>
+            <a class="m-node" href="../check.html"><b>Проверить пост</b><small>текст и профиль бренда</small></a>
+            <span class="m-down" aria-hidden="true"></span>
+            <a class="m-node" href="../result.html"><b>Разбор</b><small>риск, опасные слова, правка</small></a>
+            <span class="m-down" aria-hidden="true"></span>
+            <a class="m-node" href="../case.html"><b>Похожий кейс</b><small>возврат к разбору</small></a>
+          </div>
+          <div class="map-col">
+            <p class="m-h">База</p>
+            <a class="m-node" href="../cases.html"><b>База кейсов</b><small>100 историй, поиск и темы</small></a>
+            <span class="m-down" aria-hidden="true"></span>
+            <a class="m-node" href="../case.html"><b>Карточка кейса</b><small>история, как можно было иначе</small></a>
+          </div>
+          <div class="map-col">
+            <p class="m-h">Деньги</p>
+            <a class="m-node" href="../plans.html"><b>Тарифы</b><small>Start, Pro, Max</small></a>
+            <span class="m-down" aria-hidden="true"></span>
+            <a class="m-node" href="../checkout.html?plan=pro"><b>Оплата</b><small>почта для чека, карта или СБП</small></a>
+          </div>
+          <div class="map-col">
+            <p class="m-h">Аккаунт</p>
+            <a class="m-node" href="../account.html?signup=email"><b>Вход и регистрация</b><small>телефон или почта, пароль</small></a>
+            <span class="m-down" aria-hidden="true"></span>
+            <a class="m-node" href="../account.html"><b>Личный кабинет</b><small>тариф, профиль бренда, история</small></a>
+          </div>
+        </div>
+        <div class="map-foot">
+          <p class="m-h">Служебные</p>
+          <a href="../support.html">Поддержка</a><a href="../journal.html">Журнал итераций</a><a href="../oferta.html">Оферта</a><a href="../politika.html">Обработка данных</a><a href="../404.html">Страница 404</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- сценарии -->
+    <section class="fl-sec" aria-labelledby="flows-h">
+      <h2 id="flows-h">Три сценария</h2>
+
+      <article class="uf">
+        <header class="uf-head"><span class="uf-n">1</span><div><h3>Проверить пост перед публикацией</h3><p>SMM-специалист хочет понять, можно ли выпускать пост «Скидка 20% для тех, кто наконец влез в джинсы».</p></div></header>
+        <ol class="uf-steps">
+          <li><a href="../index.html"><small>Главная</small>Нажимает «Проверить пост»</a></li>
+          <li><a href="../check.html"><small>Проверить пост</small>Заполняет профиль бренда и вставляет текст</a></li>
+          <li><a href="../result.html"><small>Разбор</small>Видит высокий риск и подсвеченную фразу</a></li>
+          <li class="uf-fork"><a href="../case.html"><small>Кейс</small>Открывает похожую историю и возвращается к разбору</a></li>
+          <li class="uf-end"><a href="../result.html"><small>Итог</small>Берёт правку бота, риск становится низким</a></li>
+        </ol>
+        <p class="uf-alt"><b>Если бесплатные проверки кончились:</b> на разборе появляется предложение выбрать тариф, дальше сценарий 3.</p>
+      </article>
+
+      <article class="uf">
+        <header class="uf-head"><span class="uf-n">2</span><div><h3>Найти историю в базе кейсов</h3><p>Человек хочет узнать, чем закончилась история бренда, который использовал нейросеть в рекламе.</p></div></header>
+        <ol class="uf-steps">
+          <li><a href="../index.html"><small>Главная</small>Переходит в «Базу кейсов»</a></li>
+          <li><a href="../cases.html"><small>База кейсов</small>Выбирает тему «Нейросети» или ищет по слову</a></li>
+          <li><a href="../case.html"><small>Карточка кейса</small>Читает, как развивалась история</a></li>
+          <li class="uf-end"><a href="../check.html"><small>Действие</small>Нажимает «Проверить свой пост» или смотрит похожие кейсы</a></li>
+        </ol>
+      </article>
+
+      <article class="uf">
+        <header class="uf-head"><span class="uf-n">3</span><div><h3>Подключить тариф</h3><p>Человеку понравилось, он подключает Pro и проверяет, сколько проверок осталось.</p></div></header>
+        <ol class="uf-steps">
+          <li><a href="../plans.html"><small>Тарифы</small>Сравнивает Start, Pro и Max и выбирает Pro</a></li>
+          <li><a href="../checkout.html?plan=pro"><small>Оплата</small>Вводит почту для чека, выбирает карту или СБП, соглашается с офертой</a></li>
+          <li><a href="../checkout.html?plan=pro"><small>Готово</small>Видит экран «Оплата прошла»</a></li>
+          <li class="uf-end"><a href="../account.html"><small>Кабинет</small>Видит тариф Pro и остаток проверок</a></li>
+        </ol>
+        <p class="uf-alt"><b>Если человек ещё не вошёл:</b> «Попробовать бесплатно» → регистрация по телефону или почте → кабинет.</p>
+      </article>
+    </section>
+
+    <p class="fl-note">Все три сценария проверены на пяти людях не из группы. Что они нашли и что исправлено, записано в <a href="../journal.html">журнале итераций</a>.</p>
+  </div>
+</main>
+</body>
+</html>
