@@ -247,7 +247,8 @@ if (page === 'home'){
 
   /* «100+»: цифра досчитывает от 0 до 100, «+» появляется последним */
   const num = $('#hz-num');
-  if (num && !reduce){
+  if (num && !reduce) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    /* ширину меряем после загрузки шрифта, иначе цифра сдвигает вёрстку */
     const n = $('.hz-n', num);
     num.style.width = num.offsetWidth + 'px';
     num.classList.add('counting'); n.textContent = '0';
@@ -258,7 +259,7 @@ if (page === 'home'){
       if (k < 1) requestAnimationFrame(tick); else num.classList.remove('counting');
     };
     requestAnimationFrame(tick);
-  }
+  });
 
   const scene = $('#scene');
   if (scene){
@@ -308,7 +309,7 @@ if (page === 'home'){
       whenSeen(scene, () => { if (!active){ active = true; loop(++run, from); from = 1; } }, () => { active = false; run++; }, .3);
       /* шаги кликабельны: показываем выбранный этап, дальше анимация идёт сама по порядку */
       steps.forEach((li, k) => {
-        li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-label', `Показать шаг ${k + 1}: ${LABELS[k]}`);
+        li.tabIndex = 0; li.classList.add('is-click');
         const go = () => { if (active) loop(++run, k + 1); else from = k + 1; };
         li.addEventListener('click', e => { if (e.detail) li.blur(); go(); });
         li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });

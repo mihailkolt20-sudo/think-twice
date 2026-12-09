@@ -1769,9 +1769,9 @@ form{min-width:0}
 @media (max-width:520px){.map-branches{grid-template-columns:1fr}}
 .proj-tag{margin-left:var(--s4);padding-left:var(--s4);border-left:1.5px solid var(--line);font-size:15px;color:var(--muted)}
 /* «Как это работает»: шаги можно нажать */
-.how-steps li[role="button"]{cursor:pointer;transition:box-shadow .2s var(--ease),background-color .2s var(--ease)}
-.how-steps li[role="button"]:not(.on):hover{box-shadow:inset 0 0 0 1.5px rgba(15,15,15,.25)}
-.how-steps li[role="button"]:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.how-steps li.is-click{cursor:pointer;transition:box-shadow .2s var(--ease),background-color .2s var(--ease)}
+.how-steps li.is-click:not(.on):hover{box-shadow:inset 0 0 0 1.5px rgba(15,15,15,.25)}
+.how-steps li.is-click:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* шаг 3: правка подсвечивается, на фото появляется галочка, снизу «можно публиковать» */
 .scene.fixed .cap-new{animation:fixFlash 1.4s var(--ease) both;border-radius:4px}
 @keyframes fixFlash{0%{background:rgba(23,128,63,.22)}100%{background:transparent}}
