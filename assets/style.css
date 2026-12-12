@@ -2062,3 +2062,21 @@ form{min-width:0}
 @media (max-width:760px){.feats .bc-brand{padding:var(--s4) 0}.feats .bc-brand + .bc-brand{border-left:0;border-top:1px solid var(--line)}.feats.slab{padding-top:96px}}
 .risk.sm{font-size:11.5px;font-weight:800;padding:5px 8px}
 .nw{white-space:nowrap}
+/* вход и регистрация: Яндекс и VK сверху, дальше телефон или почта */
+.auth-soc{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.auth-soc .su-btn{margin-top:0;min-height:52px;justify-content:center}
+.auth-or{display:flex;align-items:center;gap:var(--s3);margin:var(--s2) 0;color:var(--muted);font-size:14px}
+.auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--line)}
+@media (max-width:420px){.auth-soc{grid-template-columns:1fr}}
+/* «Что умеет»: первый пример без белой карточки — фраза прямо на тёмном фоне, белая карточка в блоке одна */
+.feats .bento-v2 .bcard.wide .bdemo{background:transparent;box-shadow:none;border-radius:0;border-left:2px solid rgba(255,255,255,.25);padding:var(--s3) 0 var(--s3) var(--s5);min-height:150px}
+.feats .demo-fix .fx-text{color:#fff}
+.feats .demo-fix .fx-bad.cut{color:rgba(255,255,255,.5)}
+.feats .demo-fix .fx-bad{background-image:linear-gradient(#FF7A6E,#FF7A6E)}
+.feats .demo-fix .fx-new{color:#8EE0A6}
+.feats .demo-fix .risk.high{color:#FF8A7E}
+.feats .demo-fix .risk.low{color:#8EE0A6}
+.feats .demo-fix .risk{bottom:var(--s3)}
+/* светлый блок перед тёмным: запас снизу, чтобы скошенный край не наезжал на карточки */
+.sec-s:has(+ .slab){padding-bottom:calc(var(--s8) + 48px)}
+@media (max-width:760px){.sec-s:has(+ .slab){padding-bottom:96px}.feats .bento-v2 .bcard.wide .bdemo{min-height:150px;padding-left:var(--s4)}}

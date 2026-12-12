@@ -1287,6 +1287,9 @@ if (page === 'account'){
     note.hidden = false;
   }
 
+  /* Яндекс и VK на странице входа и регистрации: тот же путь, что в окне «Начните бесплатно» */
+  $$('[data-soc]').forEach(a => { a.href = `account.html?signup=${a.dataset.soc}${payPlan ? '&plan=' + payPlan : ''}`; });
+
   /* пришли из окна «Начните бесплатно» */
   const signupVia = params.get('signup');
   setMode(signupVia && !store.get('tt_user') && signupVia !== 'yandex' && signupVia !== 'vk' ? 'reg' : 'login');
