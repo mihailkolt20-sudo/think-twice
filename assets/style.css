@@ -2034,6 +2034,13 @@ form{min-width:0}
 @media (min-width:961px) and (max-width:1180px){.top .nav{gap:var(--s5)}.nav a{font-size:16px}.top .btn{padding:0 var(--s5);font-size:15px}}
 /* в ленте вместо точек — знак сервиса, приглушённый */
 .tk-item::before{width:16px;height:16px;border-radius:4px;background:url(../img/logo.svg) center/contain no-repeat;filter:grayscale(1);opacity:.35}
-@media (min-width:961px){.js .top-cta.is-off{opacity:1;visibility:visible;transform:none;pointer-events:auto}}
 @media (min-width:961px) and (max-width:1180px){.top .nav{position:static;transform:none;margin:0 auto}.top-acc{margin-left:0}}
 .nav a,.proj-tag{white-space:nowrap}
+/* шапка во всю ширину: логотип у левого края, кабинет и кнопка у правого; кнопка появляется после прокрутки и плавно раздвигает место */
+@media (min-width:961px){
+  .top .wrap{max-width:none;padding-left:clamp(24px,3vw,56px);padding-right:clamp(24px,3vw,56px)}
+  .logo{font-size:25px;gap:14px}
+  .logo img{width:46px;height:46px;border-radius:12px}
+  .top-cta{max-width:340px;overflow:hidden;transition:max-width .45s var(--ease),padding .45s var(--ease),margin .45s var(--ease),opacity .3s var(--ease),visibility .3s}
+  .js .top-cta.is-off{max-width:0;padding-left:0;padding-right:0;margin-left:0;transform:none}
+}
