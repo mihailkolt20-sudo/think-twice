@@ -1947,3 +1947,46 @@ form{min-width:0}
 .ss-act .btn{min-width:0;padding:0 var(--s5);justify-content:center}
 .ss-act .btn-ghost{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
 @media (max-width:760px){.ss-act{grid-auto-flow:row}.ss-act .btn-lime{order:-1}}
+
+/* ===== 12.12, третья итерация ===== */
+/* шапка как у ChatPlace: кнопка кабинета кружком рядом с главной кнопкой */
+.top-acc{margin-left:auto;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;text-decoration:none;transition:background .2s var(--ease),transform .2s var(--ease)}
+.top-acc svg{width:20px;height:20px;fill:currentColor}
+.top-acc:hover{background:#2a2a2a;transform:translateY(-1px)}
+.top-acc[aria-current="page"]{background:var(--red)}
+.top-acc.has-l svg{display:none}
+.top-acc-l{font:800 16px/1 var(--display)}
+.top-acc + .top-cta{margin-left:var(--s3)}
+.top{background:rgba(255,255,255,.94)}
+@media (max-width:760px){.top-acc{width:40px;height:40px}}
+
+/* тёмный фон следующего блока не наезжает на содержимое */
+.slab:has(+ .slab){padding-bottom:calc(var(--s8) + 130px)}
+@media (max-width:760px){.slab:has(+ .slab){padding-bottom:calc(var(--s7) + 100px)}}
+
+/* «Как это работает»: полосы под каждым шагом, идут как загрузка */
+.how-steps .bar{opacity:1}
+.how-steps .bar i{width:auto;height:auto;border-radius:2px;transition:none}
+.how-steps li.done .bar i{transform:scaleX(1)}
+
+/* «Что умеет»: без двух плашек — открытая раскладка шахматкой, белые только примеры */
+.feats .bento-v2{gap:0}
+.feats .bento-v2 .bcard{background:transparent;padding:var(--s6) 0;border-radius:0;min-height:0;overflow:visible;color:#fff}
+.feats .bento-v2 .bcard + .bcard{border-top:1px solid rgba(255,255,255,.16)}
+.feats .bento-v2 .bcard.wide{padding-top:var(--s4)}
+.feats .bento-v2 .btext h3,.feats .brand-card h3{color:#fff}
+.feats .bento-v2 .btext p,.feats .brand-card .btext p{color:rgba(255,255,255,.8)}
+.feats .bento-v2 .bcard.wide .bdemo{box-shadow:0 24px 48px -28px rgba(0,0,0,.6)}
+.feats .brand-card .bc-demo{padding:var(--s5);border-radius:var(--r-l);background:#fff;box-shadow:0 24px 48px -28px rgba(0,0,0,.6)}
+@media (max-width:900px){.feats .bento-v2 .bcard{padding:var(--s5) 0}}
+
+/* нижняя кнопка тоже со сканированием */
+.final .btn-main{position:relative;overflow:hidden;isolation:isolate}
+.final .btn-main::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.08) 30%,rgba(255,255,255,.38) 50%,rgba(255,255,255,.08) 70%,transparent 100%);
+  transform:translateX(-120%) skewX(-12deg);animation:ctaScan 4.8s cubic-bezier(.45,0,.25,1) 1.6s infinite}
+@media (prefers-reduced-motion:reduce){.final .btn-main::after,.hz-cta .btn-lime::after{animation:none;display:none}}
+.proj-nav{margin:0 auto 0 var(--s6)}
+@media (max-width:760px){.proj-nav{display:flex;gap:var(--s4);margin-left:var(--s3)}.proj-nav a{font-size:13px}}
+.feats .bento-v2 .bcard{border:0;box-shadow:none}
+.feats .bento-v2 .bcard + .bcard{border-top:1px solid rgba(255,255,255,.16)}

@@ -134,6 +134,13 @@ if (top){
   const onScroll = () => top.classList.toggle('is-stuck', scrollY > 4);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 }
+/* кнопка кабинета: после входа — первая буква имени, «Попробовать бесплатно» уже не нужна */
+const topAcc = $('.top-acc'), me = store.get('tt_user');
+if (topAcc && me){
+  const l = $('.top-acc-l', topAcc), ch = (me.name || '').trim().charAt(0).toUpperCase();
+  if (ch){ l.textContent = ch; l.hidden = false; topAcc.classList.add('has-l'); }
+  const cta = $('.top-cta'); if (cta) cta.hidden = true;
+}
 
 /* ---------- работа без сети и установка на экран ---------- */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
@@ -278,26 +285,29 @@ if (page === 'home'){
     };
     if (reduce){ hl.classList.add('on'); set('c a'); step(2); }
     else {
-      let run = 0, active = false, from = 1;
+      let run = 0, active = false, from = 1, first = true;
       /* цикл можно начать с любого шага: так работает клик по шагу слева */
       const loop = async (id, start = 1) => {
         const ok = () => active && id === run;
         let n = start;
         while (ok()){
+          /* заставка «Проверка в Think Twice» между любыми шагами */
+          const skip = first && n === 1; first = false;
+          step(n, [4200, 8200, 7400][n - 1] + (skip ? 0 : 2200));
+          if (!skip){ hl.classList.toggle('on', n !== 1); set('i'); await wait(2200); if (!ok()) return; }
           if (n === 1){
-            step(1, 4200);
             set('p'); hl.classList.remove('on'); scan.classList.remove('go'); await wait(1000); if (!ok()) return;
             void scan.offsetWidth; scan.classList.add('go'); await wait(1600); if (!ok()) return;
             hl.classList.add('on'); await wait(1600); if (!ok()) return;
           } else if (n === 2){
             /* разбор сразу, без заставки: переходы между шагами одинаковые */
-            hl.classList.add('on'); step(2, 8200);
+            hl.classList.add('on');
             set('c q'); await wait(1400); if (!ok()) return;
             set('c t'); await wait(1600); if (!ok()) return;
             set('c a'); await wait(5200); if (!ok()) return;
           } else {
             /* правка → галочка «исправлено» и «можно публиковать» */
-            hl.classList.add('on'); step(3, 7400);
+            hl.classList.add('on');
             set('p'); await wait(900); if (!ok()) return;
             set('p fixed'); await wait(900); if (!ok()) return;
             set('p fixed ok'); await wait(5600); if (!ok()) return;
