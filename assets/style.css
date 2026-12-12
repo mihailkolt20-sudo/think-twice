@@ -1995,3 +1995,12 @@ form{min-width:0}
 .rq-r{margin:0;padding:6px 10px;font-size:13px;gap:6px}
 .rq-r i{width:8px;height:8px}
 @media (max-width:760px){.hz .chip.rq{font-size:15px;padding:6px 6px 6px 16px}.rq-r{font-size:12px}}
+/* бегущая строка как новостная лента на ТВ: заголовки о скандалах */
+.hz .ticker{position:relative;display:flex;align-items:stretch;margin-top:var(--s6);background:var(--ink);color:#fff;overflow:hidden}
+.tk-tag{flex:none;position:relative;z-index:1;display:flex;align-items:center;padding:0 var(--s5);background:var(--red);font:800 14px/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.tk-row{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk-track{gap:0;padding:0;animation-duration:90s}
+.ticker:hover .tk-track{animation-play-state:paused}
+.tk-item{flex:none;display:flex;align-items:center;gap:var(--s4);padding:14px var(--s4) 14px 0;font:500 16px/1.2 var(--sans);white-space:nowrap}
+.tk-item::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);margin-left:var(--s4)}
+@media (max-width:760px){.hz .ticker{margin-top:var(--s4)}.tk-tag{padding:0 var(--s3);font-size:12px}.tk-item{font-size:14px;padding:12px var(--s3) 12px 0}.tk-item::before{margin-left:var(--s3)}}

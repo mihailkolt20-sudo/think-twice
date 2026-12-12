@@ -285,16 +285,15 @@ if (page === 'home'){
     };
     if (reduce){ hl.classList.add('on'); set('c a'); step(2); }
     else {
-      let run = 0, active = false, from = 1, first = true;
+      let run = 0, active = false, from = 1;
       /* цикл можно начать с любого шага: так работает клик по шагу слева */
       const loop = async (id, start = 1) => {
         const ok = () => active && id === run;
         let n = start;
         while (ok()){
           /* заставка «Проверка в Think Twice» между любыми шагами */
-          const skip = first && n === 1; first = false;
-          step(n, [4200, 8200, 7400][n - 1] + (skip ? 0 : 2200));
-          if (!skip){ hl.classList.toggle('on', n !== 1); set('i'); await wait(2200); if (!ok()) return; }
+          /* полоса шага идёт ровно столько, сколько длится сцена справа; заставка — в конце третьего шага */
+          step(n, [4200, 8200, 9600][n - 1]);
           if (n === 1){
             set('p'); hl.classList.remove('on'); scan.classList.remove('go'); await wait(1000); if (!ok()) return;
             void scan.offsetWidth; scan.classList.add('go'); await wait(1600); if (!ok()) return;
@@ -311,6 +310,7 @@ if (page === 'home'){
             set('p'); await wait(900); if (!ok()) return;
             set('p fixed'); await wait(900); if (!ok()) return;
             set('p fixed ok'); await wait(5600); if (!ok()) return;
+            set('i'); await wait(2200); if (!ok()) return;
           }
           n = n % 3 + 1;
         }
