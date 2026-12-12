@@ -2103,3 +2103,14 @@ form{min-width:0}
 @media (max-width:520px){.acc-login{margin-top:var(--s4);padding:var(--s6) var(--s4) var(--s5);box-shadow:none}}
 .acc-login .auth-soc{grid-template-columns:1fr}
 .auth[data-mode="reset"] #f-upass{display:none}
+/* вход: знак с названием сверху, настоящие логотипы VK и Яндекс, внизу политика и копирайт */
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:var(--s5);font:800 26px/1 var(--display);letter-spacing:-.03em;color:var(--ink)}
+.auth-brand img{width:44px;height:44px;border-radius:12px}
+.acc-login h1{font-size:22px}
+.soc-sq{width:56px;height:56px;background:none;border-radius:14px}
+.soc-sq img{display:block;width:56px;height:56px}
+.soc-row{gap:var(--s5)}
+.auth-foot{margin-top:var(--s6);padding-top:var(--s4);border-top:1px solid var(--line);display:grid;gap:var(--s2);font-size:14px;color:var(--muted)}
+.auth-foot a{color:var(--muted);text-underline-offset:3px}
+.auth-foot a:hover{color:var(--ink)}
+.su-logo{flex:none;width:32px;height:32px;border-radius:9px}

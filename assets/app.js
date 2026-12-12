@@ -1397,8 +1397,8 @@ function openSignup(plan){
         <div><b>Дарим 7 дней</b><p>10 проверок с полным разбором. Карта не нужна: её спросим, только когда выберете тариф.</p></div>
         <svg class="su-gift-ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="11" y="28" width="42" height="28" rx="4" fill="#fff" stroke="#E5372B" stroke-width="3"/><rect x="7" y="19" width="50" height="11" rx="3" fill="#FDE7E5" stroke="#E5372B" stroke-width="3"/><path d="M32 19v37" stroke="#E5372B" stroke-width="3"/><path d="M32 19c-3-8-14-11-14-4 0 4 8 4 14 4zm0 0c3-8 14-11 14-4 0 4-8 4-14 4z" fill="#FDE7E5" stroke="#E5372B" stroke-width="3" stroke-linejoin="round"/></svg>
       </div>
-      <a class="su-btn" href="account.html?signup=yandex"><span class="su-ico ya">Я</span>Войти с Яндекс ID<span class="su-arr" aria-hidden="true">→</span></a>
-      <a class="su-btn" href="account.html?signup=vk"><span class="su-ico vk">VK</span>Войти через VK ID<span class="su-arr" aria-hidden="true">→</span></a>
+      <a class="su-btn" href="account.html?signup=yandex"><img class="su-logo" src="img/yandex-id.svg" alt="" width="32" height="32">Войти с Яндекс ID<span class="su-arr" aria-hidden="true">→</span></a>
+      <a class="su-btn" href="account.html?signup=vk"><img class="su-logo" src="img/vk-id.svg" alt="" width="32" height="32">Войти через VK ID<span class="su-arr" aria-hidden="true">→</span></a>
       <a class="su-btn" href="account.html?signup=email"><span class="su-ico em"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>Телефон или почта<span class="su-arr" aria-hidden="true">→</span></a>
       <p class="su-legal">Продолжая, вы соглашаетесь на обработку ваших <a href="politika.html">персональных данных</a> и принимаете <a href="oferta.html">пользовательское соглашение</a> и <a href="politika.html">политику конфиденциальности</a>.</p>`;
     document.body.append(signupDlg);
