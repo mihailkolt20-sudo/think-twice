@@ -2046,3 +2046,19 @@ form{min-width:0}
 }
 /* разделитель заголовков в ленте — тонкая вертикальная черта */
 .tk-item::before{width:1px;height:16px;border-radius:0;background:#C9C6C0;filter:none;opacity:1}
+/* метка риска на всём сайте — штамп проверки: рамка, заглавные, без таблетки и точки */
+.risk{gap:0;border-radius:4px;background:transparent;box-shadow:inset 0 0 0 2px currentColor;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.8em}
+.risk i{display:none}
+.risk.low{background:transparent;color:#1F7A45}
+.risk.mid{background:transparent;color:#B86E00}
+.risk.high{background:transparent;color:var(--risk-high)}
+.feats .bc-brand .risk,.feats .demo-fix .risk{font-size:12px;padding:5px 9px}
+/* «Что умеет»: без вложенных карточек — один пример, внутри два столбца через линию */
+.feats .bc-pair{gap:0}
+.feats .bc-brand{border:0;border-radius:0;padding:var(--s4) var(--s5) var(--s2)}
+.feats .bc-brand + .bc-brand{border-left:1px solid var(--line)}
+.feats .bc-why{text-wrap:pretty}
+.feats.slab{padding-top:128px}
+@media (max-width:760px){.feats .bc-brand{padding:var(--s4) 0}.feats .bc-brand + .bc-brand{border-left:0;border-top:1px solid var(--line)}.feats.slab{padding-top:96px}}
+.risk.sm{font-size:11.5px;font-weight:800;padding:5px 8px}
+.nw{white-space:nowrap}
