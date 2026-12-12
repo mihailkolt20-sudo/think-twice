@@ -2044,3 +2044,5 @@ form{min-width:0}
   .top-cta{max-width:340px;overflow:hidden;transition:max-width .45s var(--ease),padding .45s var(--ease),margin .45s var(--ease),opacity .3s var(--ease),visibility .3s}
   .js .top-cta.is-off{max-width:0;padding-left:0;padding-right:0;margin-left:0;transform:none}
 }
+/* разделитель заголовков в ленте — тонкая вертикальная черта */
+.tk-item::before{width:1px;height:16px;border-radius:0;background:#C9C6C0;filter:none;opacity:1}
