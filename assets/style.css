@@ -2019,3 +2019,21 @@ form{min-width:0}
 .tk-item{color:var(--muted);font-size:15px}
 .tk-item::before{width:4px;height:4px;background:var(--line);background:#C9C6C0}
 @media (max-width:760px){.tk-item{font-size:13px}}
+/* шапка как у ChatPlace: логотип слева, разделы ровно по центру, кабинет и кнопка справа, всё крупнее */
+@media (min-width:961px){
+  :root{--header:88px}
+  .top .wrap{position:relative;gap:var(--s4)}
+  .logo{font-size:22px;gap:12px}
+  .logo img{width:40px;height:40px;border-radius:10px}
+  .top .nav{position:absolute;left:50%;transform:translateX(-50%);margin:0;gap:var(--s7)}
+  .nav a{font-size:18px;padding:var(--s3) 0}
+  .top-acc{width:52px;height:52px}
+  .top-acc svg{width:22px;height:22px}
+  .top .btn{min-height:52px;font-size:16px;padding:0 var(--s6)}
+}
+@media (min-width:961px) and (max-width:1180px){.top .nav{gap:var(--s5)}.nav a{font-size:16px}.top .btn{padding:0 var(--s5);font-size:15px}}
+/* в ленте вместо точек — знак сервиса, приглушённый */
+.tk-item::before{width:16px;height:16px;border-radius:4px;background:url(../img/logo.svg) center/contain no-repeat;filter:grayscale(1);opacity:.35}
+@media (min-width:961px){.js .top-cta.is-off{opacity:1;visibility:visible;transform:none;pointer-events:auto}}
+@media (min-width:961px) and (max-width:1180px){.top .nav{position:static;transform:none;margin:0 auto}.top-acc{margin-left:0}}
+.nav a,.proj-tag{white-space:nowrap}
