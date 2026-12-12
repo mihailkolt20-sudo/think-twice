@@ -2004,3 +2004,9 @@ form{min-width:0}
 .tk-item{flex:none;display:flex;align-items:center;gap:var(--s4);padding:14px var(--s4) 14px 0;font:500 16px/1.2 var(--sans);white-space:nowrap}
 .tk-item::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);margin-left:var(--s4)}
 @media (max-width:760px){.hz .ticker{margin-top:var(--s4)}.tk-tag{padding:0 var(--s3);font-size:12px}.tk-item{font-size:14px;padding:12px var(--s3) 12px 0}.tk-item::before{margin-left:var(--s3)}}
+/* «Как это работает»: метка риска как штамп проверки, без таблетки и точки */
+#how .risk{gap:0;padding:4px 8px;border-radius:4px;background:transparent;box-shadow:inset 0 0 0 2px currentColor;font:800 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+#how .risk i{display:none}
+#how .risk.low{color:#2E7D4F}
+#how .rv-risk{transform:scale(1.5) rotate(-6deg)}
+.scene.a #how .rv-risk,#how .scene.a .rv-risk{transform:rotate(-3deg)}
