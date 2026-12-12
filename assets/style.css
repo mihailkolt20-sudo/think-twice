@@ -1860,3 +1860,37 @@ form{min-width:0}
 @media (max-width:900px){.brand-sec{padding:var(--s6) 0}.brand-grid{grid-template-columns:1fr;gap:var(--s5)}.brand-text{order:-1}}
 .hz2 .hz-sub{hyphens:none;-webkit-hyphens:none}
 @media (max-width:900px){.hz2-head{flex-direction:column;align-items:flex-start;gap:var(--s3)}.hz2 .hz-sub{max-width:none;font-size:17px}.sf-card b{font-size:16px}}
+
+/* ===== 12.12: кабинет одной колонкой: сводка, профиль, история ===== */
+.acc-dash{max-width:960px;margin-top:var(--s6);display:grid;gap:var(--s4)}
+.sub-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s6);align-items:center}
+.ss-plan{display:grid;gap:var(--s2);justify-items:start}
+.ss-plan h2{font-size:15px;font-weight:600;color:var(--muted);font-family:var(--sans);letter-spacing:0}
+.ss-quota .sub-left b{font-size:32px}
+.ss-quota .quota{margin-top:var(--s3)}
+.ss-quota .sub-until{margin-top:var(--s2)}
+.ss-act{display:grid;gap:var(--s2);justify-items:center}
+.ss-act .btn{min-width:220px}
+.ss-link{font-size:15px;color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.ss-link:hover{color:var(--red)}
+.sub-strip .banner{grid-column:1/-1;margin:0}
+.pf-box .sub-top{margin-bottom:var(--s3)}
+.pf-box .pf-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.pf-box .pf-list div{grid-template-columns:1fr;gap:2px;padding:0;border:0}
+.pf-box .pf-list dt{font-size:13px}
+.acc-hist{min-height:0}
+.install-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding:var(--s2) var(--s2) 0;color:var(--muted);font-size:14px}
+.install-line > div{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)}
+.install-line h2{font:600 14px/1.4 var(--sans);color:var(--text);letter-spacing:0}
+.install-line p{font-size:14px;color:var(--muted);margin:0}
+.install-line #inst-text{display:none}
+.install-line .btn{min-height:36px;padding:0 var(--s4);font-size:14px}
+@media (max-width:760px){
+  .sub-strip{grid-template-columns:1fr;gap:var(--s4)}
+  .ss-plan{grid-auto-flow:column;align-items:center;justify-content:space-between;justify-items:stretch}
+  .ss-act .btn{width:100%;min-width:0}
+  .pf-box .pf-list{grid-template-columns:1fr 1fr}
+}
+.acc-dash{max-width:none}
+.acc-dash #h-empty .btn{display:none}
+.acc-dash #h-empty{padding:var(--s5) var(--s4)}

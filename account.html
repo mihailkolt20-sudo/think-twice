@@ -14,7 +14,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=89">
+<link rel="stylesheet" href="assets/style.css?v=91">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="account">
@@ -83,26 +83,26 @@
         <button class="btn btn-ghost" type="button" id="logout">Выйти</button>
       </div>
 
-      <div class="banner ok" id="acc-welcome" role="status" hidden><span><b>Пробный период Start подключён:</b> 7 дней и 10 проверок.</span><a class="btn btn-lime welcome-btn" href="check.html">Проверить первый пост</a></div>
+      <div class="banner ok" id="acc-welcome" role="status" hidden><span><b>Пробный период Start подключён:</b> 7 дней и 10 проверок.</span></div>
       <div class="banner ok" id="acc-saved" role="status" hidden><span><b>Профиль сохранён.</b> Следующие проверки учтут новые ответы.</span></div>
 
-      <div class="acc-grid">
-        <div class="acc-col">
-          <!-- тариф -->
-          <section class="cbox sub-card" aria-labelledby="sub-h">
-            <div class="sub-top">
-              <h2 id="sub-h">Тариф</h2>
-              <span class="sub-name" id="sub-name">Start</span>
-            </div>
+      <div class="acc-dash">
+        <!-- сводка: тариф, остаток, главное действие -->
+        <section class="cbox sub-card sub-strip" aria-labelledby="sub-h">
+          <div class="ss-plan"><h2 id="sub-h">Тариф</h2><span class="sub-name" id="sub-name">Start</span></div>
+          <div class="ss-quota">
             <p class="sub-left"><b id="sub-left">10</b> <span id="sub-of">из 10 проверок осталось</span></p>
             <div class="quota" aria-hidden="true"><i id="sub-bar"></i></div>
             <p class="sub-until" id="sub-until"></p>
-            <div class="banner bad" id="sub-empty" hidden><span><b>Проверки закончились.</b> Подключите Pro или Max, чтобы продолжить.</span></div>
-            <a class="btn btn-ink" href="#plan" id="sub-change">Сменить тариф</a>
-          </section>
-
-          <!-- профиль бренда -->
-          <section class="cbox" aria-labelledby="pf-h">
+          </div>
+          <div class="ss-act">
+            <a class="btn btn-lime" href="check.html">Проверить пост</a>
+            <a class="ss-link" href="plans.html" id="sub-change">Сменить тариф</a>
+          </div>
+          <div class="banner bad" id="sub-empty" hidden><span><b>Проверки закончились.</b> Подключите Pro или Max, чтобы продолжить.</span></div>
+        </section>
+        <!-- профиль бренда -->
+          <section class="cbox pf-box" aria-labelledby="pf-h">
             <div class="sub-top">
               <h2 id="pf-h">Профиль бренда</h2>
               <button class="btn btn-ghost sm-btn" type="button" id="pf-edit">Изменить</button>
@@ -153,21 +153,6 @@
               </div>
             </form>
           </section>
-
-          <!-- установка на домашний экран -->
-          <section class="cbox install-box" id="install" aria-labelledby="inst-h">
-            <img src="img/icons/icon-192.png" alt="" width="56" height="56">
-            <div>
-              <h2 id="inst-h">Think Twice на экране телефона</h2>
-              <p id="inst-text">Откроется с домашнего экрана как приложение. База кейсов и история проверок работают даже без интернета.</p>
-              <button class="btn btn-ink" type="button" id="inst-btn" hidden>Установить</button>
-              <p class="muted" id="inst-ios" hidden>В Safari нажмите «Поделиться», затем «На экран „Домой“».</p>
-              <p class="muted" id="inst-other" hidden>Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».</p>
-              <p class="muted" id="inst-done" hidden>Приложение уже установлено. Открывайте его с домашнего экрана.</p>
-            </div>
-          </section>
-        </div>
-
         <!-- история -->
         <section class="cbox acc-hist" aria-labelledby="h-h">
           <div class="sub-top">
@@ -181,20 +166,18 @@
             <a class="btn btn-ink" href="check.html">Проверить пост</a>
           </div>
         </section>
+        <!-- установка: одна строка внизу -->
+        <section class="install-line" id="install" aria-labelledby="inst-h">
+            <div>
+              <h2 id="inst-h">Think Twice на экране телефона</h2>
+              <p id="inst-text">Откроется с домашнего экрана как приложение. База кейсов и история проверок работают даже без интернета.</p>
+              <button class="btn btn-ink" type="button" id="inst-btn" hidden>Установить</button>
+              <p class="muted" id="inst-ios" hidden>В Safari нажмите «Поделиться», затем «На экран „Домой“».</p>
+              <p class="muted" id="inst-other" hidden>Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».</p>
+              <p class="muted" id="inst-done" hidden>Приложение уже установлено. Открывайте его с домашнего экрана.</p>
+            </div>
+          </section>
       </div>
-
-      <!-- тарифы -->
-      <section class="acc-plans" id="plan" aria-labelledby="plan-h">
-        <div class="row-head">
-          <div><h2 id="plan-h">Сменить тариф</h2><p>Оплата на сайте. Сейчас работает тестовый режим: деньги не списываются.</p></div>
-          <a class="more" href="plans.html">Сравнить подробно</a>
-        </div>
-        <div class="plans plans-3" id="acc-plans">
-        <a class="plan" data-plan="start" href="plans.html?plan=start"><span class="plan-tag">7 дней бесплатно</span><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price"><b>0</b> <small>рублей за 7 дней</small></p><ul><li>10 проверок</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Тон: сбалансированный</li></ul><span class="plan-go">Начать бесплатно</span></a>
-        <a class="plan best" data-plan="pro" href="checkout.html?plan=pro"><span class="plan-tag">Популярный</span><h3>Pro</h3><p class="for">Для SMM-специалиста бренда</p><p class="price"><b>1&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>100 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Свой тон: строгий, сбалансированный или дерзкий</li></ul><span class="plan-go">Перейти к оплате</span></a>
-        <a class="plan" data-plan="max" href="checkout.html?plan=max"><span class="plan-tag">Для команды</span><h3>Max</h3><p class="for">Для агентства и нескольких брендов</p><p class="price"><b>4&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>300 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>До 5 профилей бренда</li><li>Команда до 5 человек и отчёт собственнику</li></ul><span class="plan-go">Перейти к оплате</span></a>
-      </div>
-      </section>
     </div>
   </div>
 </main>
