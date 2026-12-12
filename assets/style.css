@@ -1990,3 +1990,8 @@ form{min-width:0}
 @media (max-width:760px){.proj-nav{display:flex;gap:var(--s4);margin-left:var(--s3)}.proj-nav a{font-size:13px}}
 .feats .bento-v2 .bcard{border:0;box-shadow:none}
 .feats .bento-v2 .bcard + .bcard{border-top:1px solid rgba(255,255,255,.16)}
+/* бегущая строка: цитата поста и метка риска, как в разборе */
+.hz .chip.rq{gap:var(--s3);padding:8px 8px 8px 20px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font:500 16px/1.2 var(--sans);color:var(--ink)}
+.rq-r{margin:0;padding:6px 10px;font-size:13px;gap:6px}
+.rq-r i{width:8px;height:8px}
+@media (max-width:760px){.hz .chip.rq{font-size:15px;padding:6px 6px 6px 16px}.rq-r{font-size:12px}}
