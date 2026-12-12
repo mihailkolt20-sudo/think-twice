@@ -270,18 +270,47 @@ if (page === 'home'){
 
   const scene = $('#scene');
   if (scene){
-    const scan = $('.scan', scene), hl = $('.hl', scene);
+    const scan = $('.scan', scene); let hl = $('.hl', scene);
     const set = s => { scene.className = 'scene ' + s; };
     /* шаги слева и подпись над сценой показывают, какой сейчас этап: понятно, с какого места ни начни смотреть */
     const steps = $$('#how-steps li'), label = $('#how-label');
     const LABELS = ['Черновик', 'Разбор', 'Публикация'];
+    /* каждый круг — другой формат: пост, реклама у блогера, рассылка. Так видно, что проверять можно всё, что выходит от имени бренда */
+    const FORMATS = [
+      { kind: 'Пост в ленту', what: 'поста', name: 'tkan.studio', ava: 't', small: 'черновик', photo: 'fabric-denim', tag: 'осень–зима', poster: 'Новая<br>коллекция',
+        pre: 'Новая коллекция ', old: 'для тех, кто <span class="hl">следит за собой</span>', bad: 'следит за собой', neu: 'уже на сайте', post: '. Размеры XS–M.',
+        risk: 'high', why: 'Фразу прочитают как упрёк тем, у кого размер больше M.', kase: 'Похожий случай в базе: бренд спортивной одежды, 2013' },
+      { kind: 'Реклама у блогера', what: 'рекламы', name: 'marina.daily', ava: 'm', small: 'реклама · tkan.studio', photo: 'fabric-sage', tag: 'промокод MARINA', poster: 'Летний<br>гардероб',
+        pre: 'Собрала образы на лето. ', old: '<span class="hl">Минус размер — минус комплексы</span>', bad: 'Минус размер — минус комплексы', neu: 'Лёгкие ткани и свободный крой', post: '. Промокод MARINA.',
+        risk: 'high', why: 'Фраза связывает размер тела с комплексами и задевает тех, кто не худеет к лету.', kase: 'Похожий случай в базе: бренд спортивного питания, 2015' },
+      { kind: 'Акция в рассылке', what: 'рассылки', name: 'tkan.studio', ava: 't', small: 'рассылка', photo: 'fabric-camel', tag: 'до 8 марта', poster: '−20%<br>к 8 Марта',
+        pre: 'К 8 Марта −20%: ', old: '<span class="hl">подарок жене, чтобы не пилила</span>', bad: 'подарок жене, чтобы не пилила', neu: 'подарок, который она выберет сама', post: '.',
+        risk: 'mid', why: 'Шутка про «пилящую» жену задевает ту, кому и покупают подарок.', kase: 'Похожая ситуация в базе: малый бренд одежды, пост к 8 Марта' }
+    ];
+    let fi = 0, F = FORMATS[0];
+    const RISK = { high: 'Высокий риск', mid: 'Средний риск' };
+    const applyFormat = () => {
+      F = FORMATS[fi];
+      $('.ig-ava', scene).textContent = F.ava;
+      $('.ig-name', scene).innerHTML = `<b>${F.name}</b><small>${F.small}</small>`;
+      const ph = $('.ig-photo', scene); ph.className = 'ig-photo ' + F.photo;
+      $('.ig-tag', ph).textContent = F.tag; $('.ig-poster', ph).innerHTML = F.poster;
+      $('.ig-cap', scene).innerHTML = `<b>${F.name}</b> ${F.pre}<span class="cap-old">${F.old}</span><span class="cap-new">${F.neu}</span>${F.post}`;
+      $('.rv-head b', scene).textContent = 'Разбор ' + F.what;
+      const r = $('.rv-risk', scene); r.className = `risk ${F.risk} rv-risk`; r.innerHTML = `<i></i>${RISK[F.risk]}`;
+      $('.rv-post', scene).innerHTML = `${F.pre}${F.old.replace(/<span class="hl">([^<]*)<\/span>/, '<span class="rv-bad">$1</span>')}${F.post}`;
+      $('.rv-why', scene).innerHTML = `<b>Почему риск.</b> ${F.why}`;
+      $('.rv-fix', scene).innerHTML = `<b>Правка.</b> <s>${F.old.replace(/<[^>]+>/g, '')}</s> <ins>${F.neu}</ins>`;
+      $('.rv-case', scene).textContent = F.kase;
+      hl = $('.hl', scene);
+    };
     const step = (n, ms) => {
       steps.forEach((li, k) => {
         li.classList.toggle('on', k === n - 1); li.classList.toggle('done', k < n - 1);
         const bar = $('.bar i', li); bar.style.animation = 'none'; void bar.offsetWidth;
         bar.style.animation = k === n - 1 && ms ? `fillbar ${ms}ms linear forwards` : '';
       });
-      if (label) label.innerHTML = `<span>Шаг ${n} из 3</span>${LABELS[n - 1]}`;
+      if (label) label.innerHTML = `<span>Шаг ${n} из 3</span>${LABELS[n - 1]}<em>${F.kind}</em>`;
     };
     if (reduce){ hl.classList.add('on'); set('c a'); step(2); }
     else {
@@ -293,6 +322,7 @@ if (page === 'home'){
         while (ok()){
           /* заставка «Проверка в Think Twice» между любыми шагами */
           /* полоса шага идёт ровно столько, сколько длится сцена справа; заставка — в конце третьего шага */
+          if (n === 1) applyFormat();
           step(n, [4200, 8200, 9600][n - 1]);
           if (n === 1){
             set('p'); hl.classList.remove('on'); scan.classList.remove('go'); await wait(1000); if (!ok()) return;
@@ -311,6 +341,7 @@ if (page === 'home'){
             set('p fixed'); await wait(900); if (!ok()) return;
             set('p fixed ok'); await wait(5600); if (!ok()) return;
             set('i'); await wait(2200); if (!ok()) return;
+            fi = (fi + 1) % FORMATS.length;
           }
           n = n % 3 + 1;
         }
