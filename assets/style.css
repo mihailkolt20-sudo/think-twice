@@ -2013,3 +2013,9 @@ form{min-width:0}
 /* формат черновика в подписи над сценой */
 .how-label em{margin-left:var(--s2);padding:5px 10px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);font:500 13px/1 var(--sans);font-style:normal;color:rgba(255,255,255,.85)}
 @media (max-width:520px){.how-label{flex-wrap:wrap;justify-content:center;row-gap:var(--s2)}.how-label em{margin-left:0}}
+/* лента приглушена: светлая полоса с тонкими линиями, ярким остаётся только кнопка */
+.hz .ticker{background:transparent;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tk-tag{background:transparent;color:var(--red);padding-right:var(--s4);border-right:1px solid var(--line)}
+.tk-item{color:var(--muted);font-size:15px}
+.tk-item::before{width:4px;height:4px;background:var(--line);background:#C9C6C0}
+@media (max-width:760px){.tk-item{font-size:13px}}
