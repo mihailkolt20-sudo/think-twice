@@ -420,7 +420,7 @@ if (page === 'home'){
 
   /* 5. Ленты с типами ошибок едут вместе с прокруткой, в разные стороны */
   /* бегущая строка на первом экране: идёт всегда, копия ленты нужна, чтобы шов не был виден */
-  $$('.run-track').forEach(t => { t.innerHTML += t.innerHTML; });
+  $$('.run-track, .sf-track').forEach(t => { t.innerHTML += t.innerHTML; });
 
   const belts = $$('.belt-row');
   if (belts.length && !reduce){

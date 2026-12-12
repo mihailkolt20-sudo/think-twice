@@ -23,7 +23,7 @@
 <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=88">
+<link rel="stylesheet" href="assets/style.css?v=89">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="home">
@@ -42,29 +42,23 @@
 
 <main>
   <!-- 1. Первый экран: как на лендинге, главный герой — база 100+ кейсов -->
-  <section class="hz" aria-labelledby="hero-title">
-    <div class="wrap hz-head">
-      <h1 id="hero-title">Вы придумали пост. <span class="accent">Think Twice</span> подумает дважды</h1>
-      <p class="lead">Сервис проверяет пост до публикации по базе реальных скандалов и профилю вашего бренда.</p>
-    </div>
-
-    <div class="wrap hz-base">
-      <p class="hz-num" id="hz-num" aria-hidden="true"><span class="hz-n">100</span><span class="hz-plus">+</span></p>
-      <h2 class="hz-sub"><span class="sr">Более 100 </span>историй, когда пост бренда обернулся скандалом</h2>
-    </div>
-
-    <!-- бегущая строка: идёт всегда, на наведении останавливается -->
-    <p class="run-cap">Примеры из базы</p>
-    <div class="run" aria-hidden="true">
-      <div class="run-row"><div class="run-track">
-        <span class="chip rc rc-1">«Скидка тем, кто наконец влез в джинсы»</span><span class="chip rc rc-2">ИИ-модель в рекламе без пометки</span><span class="chip rc rc-3">Распродажа в день траура</span><span class="chip rc rc-4">Принт скопировали у художника</span><span class="chip rc rc-5">«Настоящие мужчины не носят розовое»</span><span class="chip rc rc-1">Отзывы покупателей написала нейросеть</span><span class="chip rc rc-2">Фото «до и после» похудения</span><span class="chip rc rc-3">Национальный орнамент как «экзотика»</span><span class="chip rc rc-4">Взрослая поза у детской модели</span><span class="chip rc rc-5">Акция на фоне громкой трагедии</span>
-      </div></div>
-    </div>
-
-
-    <div class="wrap hz-cta" id="hz-cta">
-      <a class="btn btn-lime" href="account.html?signup=1" data-signup>Попробовать 7 дней бесплатно<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <p class="hz-offer">затем <a href="#plans">от 1&nbsp;990&nbsp;рублей в месяц</a></p>
+  <section class="hz hz2" aria-labelledby="hero-title">
+    <div class="wrap hz2-grid">
+      <div class="hz2-text">
+        <h1 id="hero-title">Вы придумали пост. <span class="accent">Think Twice</span> подумает дважды</h1>
+        <p class="lead">Сервис проверяет пост до публикации по базе реальных скандалов и профилю вашего бренда.</p>
+        <div class="hz-cta" id="hz-cta">
+          <a class="btn btn-lime" href="account.html?signup=1" data-signup>Попробовать 7 дней бесплатно<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <p class="hz-offer">затем <a href="#plans">от 1&nbsp;990&nbsp;рублей в месяц</a></p>
+        </div>
+      </div>
+      <div class="hz2-feed">
+        <div class="hz2-head">
+          <p class="hz-num" id="hz-num" aria-hidden="true"><span class="hz-n">100</span><span class="hz-plus">+</span></p>
+          <h2 class="hz-sub"><span class="sr">Более 100 </span>историй, когда пост бренда обернулся скандалом</h2>
+        </div>
+        <div class="sf" aria-hidden="true"><ul class="sf-track"><li class="sf-card"><small>Сторис</small><b>«Для тех, кто наконец влез в S»</b><span class="sf-out">Сторис удалили через час, скриншоты остались</span></li><li class="sf-card"><small>Пост</small><b>Распродажа в день траура</b><span class="sf-out">Пост удалили, бренд извинялся</span></li><li class="sf-card"><small>Маркетплейс</small><b>ИИ-модель на карточках без пометки</b><span class="sf-out">Рейтинг упал, карточки пересняли</span></li><li class="sf-card"><small>Принт</small><b>Принт, похожий на работу художницы</b><span class="sf-out">Футболки сняли с продажи</span></li><li class="sf-card"><small>Конкурс</small><b>«Отметь подругу, которой пора на диету»</b><span class="sf-out">Конкурс свернули, бренд обвинили в травле</span></li><li class="sf-card"><small>Отзывы</small><b>«Отзывы покупательниц» со стоковыми фото</b><span class="sf-out">Отзывы удалили, доверие упало</span></li><li class="sf-card"><small>Свитшот</small><b>«Быть толстым — это отговорка»</b><span class="sf-out">Сняли с продажи, ритейлер извинился</span></li><li class="sf-card"><small>Пост</small><b>Мем на громкое происшествие</b><span class="sf-out">Пост удалили, ушла часть подписчиков</span></li><li class="sf-card"><small>Съёмка</small><b>Дети во «взрослых» позах</b><span class="sf-out">Фото удалили, коллекцию пересняли</span></li><li class="sf-card"><small>Футболка</small><b>Надпись «Ешь меньше»</b><span class="sf-out">Футболку убрали из продажи</span></li></ul></div>
+      </div>
     </div>
   </section>
 
@@ -81,7 +75,7 @@
 
   <!-- 3. Цена ошибки: коротко, без красного фона -->
   <section class="slab slab-wine pain" aria-labelledby="pain-title">
-    <div class="wrap pain-grid">
+    <div class="wrap pain-grid pain-rev">
       <div>
         <h2 id="pain-title">Пост выходит за минуту. Скандал живёт годами</h2>
         <p class="pain-sub">Подписчики читают без контекста. Удалить пост можно, скриншоты останутся.</p>
@@ -134,32 +128,14 @@
           <p class="sr">Пример: черновик «Новая коллекция для тех, кто следит за собой» получает высокий риск и правку «Новая коллекция уже на сайте», после правки риск низкий.</p>
         </div>
       </div>
-      <details class="more-info">
-        <summary>Что именно проверяет бот</summary>
-        <div class="mi-grid">
-          <div><b>Текст</b><p>Фраза за фразой ищет намёки, двойной смысл и шутки, которые подписчики прочитают иначе.</p></div>
-          <div><b>Похожие кейсы</b><p>Сверяет пост с реальными историями брендов: что выложили, как отреагировали, чем кончилось.</p></div>
-          <div><b>Профиль бренда</b><p>Учитывает аудиторию, тон и темы, которых бренд избегает. Что можно дерзкому бренду, нельзя спокойному.</p></div>
-        </div>
-      </details>
+      <p class="how-kinds">Подходит для поста в ленту, рекламы у блогера, акции и рассылки, сторис и идеи съёмки.</p>
     </div>
   </section>
 
-  <!-- 5. Что умеет: крупные живые карточки, одна короткая подпись -->
-  <section class="slab slab-wine feats" aria-labelledby="bento-title">
-    <div class="wrap">
-      <h2 class="h-big" id="bento-title">Что умеет Think Twice</h2>
-      <div class="bento bento-v2">
-        <article class="bcard wide">
-          <div class="btext"><h3>Правка в одну фразу</h3><p>Бот меняет только то, что опасно.</p></div>
-          <div class="bdemo demo-fix" aria-hidden="true">
-            <p class="fx-text">Скидка 20% для тех, кто <span class="fx-bad">наконец влез в джинсы</span><span class="fx-new" data-text="ищет джинсы на осень"></span>.</p>
-            <span class="risk high fx-r1"><i></i>Высокий риск</span><span class="risk low fx-r2"><i></i>Низкий риск</span>
-          </div>
-        </article>
-        <article class="bcard brand-card">
-          <div class="btext"><h3>Учитывает ваш бренд</h3><p>Одна и та же фраза одному бренду подходит, а другому навредит. Бот смотрит на аудиторию и тон из профиля.</p></div>
-          <div class="bc-demo">
+  <!-- 5. Учитывает бренд: картинка слева, текст справа -->
+  <section class="sec-s brand-sec" aria-labelledby="brand-title">
+    <div class="wrap brand-grid">
+      <div class="bc-demo">
             <p class="bc-post">«Пальто, ради которого не жалко слить всю зарплату»</p>
             <div class="bc-pair">
               <div class="bc-brand">
@@ -174,86 +150,9 @@
               </div>
             </div>
           </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Что можно проверить -->
-  <section class="sec-s" aria-labelledby="kinds-title">
-    <div class="wrap">
-      <h2 class="h-big" id="kinds-title">Проверяйте всё, что выходит от имени бренда</h2>
-      <div class="kinds">
-        <div class="kinds-list" id="kinds">
-          <div class="kind is-active" data-k="0">
-            <button class="kind-head" type="button" aria-expanded="true"><span class="kind-ic">1</span>Пост в ленту</button>
-            <div class="kind-body"><div><p>Подпись, хештеги, текст на картинке.</p></div></div>
-            <span class="kind-bar"><i></i></span>
-          </div>
-          <div class="kind" data-k="1">
-            <button class="kind-head" type="button" aria-expanded="false"><span class="kind-ic">2</span>Реклама у блогера</button>
-            <div class="kind-body"><div><p>Текст интеграции и бриф. Ошибку в рекламе увидит чужая аудитория.</p></div></div>
-            <span class="kind-bar"><i></i></span>
-          </div>
-          <div class="kind" data-k="2">
-            <button class="kind-head" type="button" aria-expanded="false"><span class="kind-ic">3</span>Акция и рассылка</button>
-            <div class="kind-body"><div><p>Повод для скидки и тон письма, особенно рядом с праздником или новостью.</p></div></div>
-            <span class="kind-bar"><i></i></span>
-          </div>
-          <div class="kind" data-k="3">
-            <button class="kind-head" type="button" aria-expanded="false"><span class="kind-ic">4</span>Сторис и визуал</button>
-            <div class="kind-body"><div><p>Опишите картинку или идею съёмки словами.</p></div></div>
-            <span class="kind-bar"><i></i></span>
-          </div>
-        </div>
-        <div class="kinds-stage" aria-hidden="true">
-          <!-- 1. пост в ленте Instagram -->
-          <div class="kshot is-active">
-            <article class="ig ig-sm">
-              <header class="ig-head"><span class="ig-ava">t</span><span class="ig-name"><b>tkan.studio</b></span><span class="ig-more">•••</span></header>
-              <div class="ig-photo fabric-sage"><span class="ig-tag">база</span><p class="ig-poster">Снова<br>в наличии</p><span class="ig-mark">tkan.studio</span></div>
-              <p class="ig-cap"><b>tkan.studio</b> Базовый трикотаж вернулся: кардиганы и джемперы во всех размерах.</p>
-            </article>
-            <span class="kverdict"><span class="risk low"><i></i>Низкий риск</span><small>публикуем</small></span>
-          </div>
-          <!-- 2. реклама у блогера: сторис с пометкой «Реклама» -->
-          <div class="kshot">
-            <div class="story">
-              <div class="story-bars"><i class="on"></i><i class="on"></i><i></i></div>
-              <div class="story-head"><span class="ig-ava">a</span><span class="story-who"><span><b>anya.wears</b> <small>2 ч</small></span><small class="story-paid">Партнёрская реклама · tkan.studio</small></span></div>
-              
-              <div class="story-photo fabric-camel"><p>Пальто, в котором<br>не стыдно выйти<br>после праздников</p></div>
-              <span class="story-code">промокод ANYA15</span>
-              <span class="story-ad">Реклама. tkan.studio. erid: 2VtzqwJ8hKp</span>
-            </div>
-            <span class="kverdict"><span class="risk mid"><i></i>Средний риск</span><small>«не стыдно после праздников» звучит как намёк на вес</small></span>
-          </div>
-          <!-- 3. рассылка -->
-          <div class="kshot">
-            <div class="mail">
-              <div class="mail-top"><span class="ig-ava">t</span><div><b>tkan.studio</b><small>кому: вам</small></div><small class="mail-time">10:02</small></div>
-              <p class="mail-subj">Повод порадовать себя: −20% до воскресенья</p>
-              <div class="mail-banner fabric-blush"><span>−20%</span></div>
-              <p class="mail-text">Собрали тёплые вещи на холодную неделю. Скидка на всё, кроме новой коллекции.</p>
-              <span class="mail-btn">Выбрать</span>
-            </div>
-            <span class="kverdict"><span class="risk low"><i></i>Низкий риск</span><small>публикуем</small></span>
-          </div>
-          <!-- 4. идея съёмки для сторис -->
-          <div class="kshot">
-            <div class="memo">
-              <p class="memo-date">14 октября 2026 г. в 10:32</p>
-              <p class="memo-h">Идея для сторис</p>
-              <p>Модель встаёт на весы в старых джинсах, потом в наших. Подпись: «до и после».</p>
-            </div>
-            <span class="kverdict"><span class="risk high"><i></i>Высокий риск</span><small>тело как повод для шутки</small></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3д. 100+ кейсов: ленты двигаются вместе с прокруткой -->
+      <div class="brand-text">
+        <h2 id="brand-title">Учитывает ваш бренд</h2>
+        <p>Одна и та же фраза одному бренду подходит, а другому навредит. Бот смотрит на аудиторию, тон и темы из профиля бренда.</p>
       </div>
     </div>
   </section>
@@ -333,6 +232,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=57"></script>
+<script src="assets/app.js?v=58"></script>
 </body>
 </html>
