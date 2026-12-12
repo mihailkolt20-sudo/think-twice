@@ -124,7 +124,7 @@ function paintPlans(cards){
     if (href) c.setAttribute('href', href); else c.removeAttribute('href');
     c.toggleAttribute('aria-current', cur);
     c.classList.toggle('is-off', !href && !cur);
-    c.toggleAttribute('data-signup', p === 'start' && !u);
+    c.toggleAttribute('data-signup', !u && !cur);
   });
 }
 
@@ -290,9 +290,8 @@ if (page === 'home'){
             void scan.offsetWidth; scan.classList.add('go'); await wait(1600); if (!ok()) return;
             hl.classList.add('on'); await wait(1600); if (!ok()) return;
           } else if (n === 2){
-            /* заставка: пост ушёл на проверку */
-            hl.classList.add('on'); step(2, 10400);
-            set('i'); await wait(2200); if (!ok()) return;
+            /* разбор сразу, без заставки: переходы между шагами одинаковые */
+            hl.classList.add('on'); step(2, 8200);
             set('c q'); await wait(1400); if (!ok()) return;
             set('c t'); await wait(1600); if (!ok()) return;
             set('c a'); await wait(5200); if (!ok()) return;
@@ -1253,6 +1252,7 @@ if (page === 'account'){
   if ((signupVia === 'yandex' || signupVia === 'vk') && !store.get('tt_user')){
     store.set('tt_user', { name: '', email: signupVia === 'vk' ? 'Вход через VK ID' : 'Вход через Яндекс ID', via: signupVia, at: Date.now() });
     store.set('tt_sub', { plan: 'start', since: Date.now() }); store.set('tt_welcome', 1);
+    if (payPlan){ location.replace(`checkout.html?plan=${payPlan}`); return; }
   }
 
   /* профиль бренда */
@@ -1341,7 +1341,7 @@ if (page === 'account'){
    Кнопки с data-signup открывают окно; без JS ссылка ведёт в кабинет.
    ===================================================================== */
 let signupDlg = null;
-function openSignup(){
+function openSignup(plan){
   if (!signupDlg){
     signupDlg = document.createElement('dialog');
     signupDlg.className = 'signup';
@@ -1361,12 +1361,19 @@ function openSignup(){
     $('.su-close', signupDlg).addEventListener('click', () => signupDlg.close());
     signupDlg.addEventListener('click', e => { if (e.target === signupDlg) signupDlg.close(); });
   }
+  /* для Pro и Max то же окно: вместо подарка — тариф, после регистрации сразу оплата */
+  const P = PLANS[plan] && plan !== 'start' ? PLANS[plan] : null;
+  $('.su-gift-ico', signupDlg).style.display = P ? 'none' : '';
+  $('#su-h', signupDlg).textContent = P ? `Тариф ${P.name}` : 'Начните бесплатно';
+  $('.su-gift b', signupDlg).textContent = P ? `${P.sum} в месяц` : 'Дарим 7 дней';
+  $('.su-gift p', signupDlg).textContent = P ? `${P.what}. Сначала создадим аккаунт, затем перейдём к оплате картой или по СБП.` : '10 проверок с полным разбором. Карта не нужна: её спросим, только когда выберете тариф.';
+  $$('.su-btn', signupDlg).forEach(b => { const u = new URL(b.getAttribute('href'), location.href); if (P) u.searchParams.set('plan', plan); else u.searchParams.delete('plan'); b.setAttribute('href', 'account.html' + u.search); });
   signupDlg.showModal();
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-signup]');
   if (!a || store.get('tt_user') || typeof HTMLDialogElement !== 'function') return;
-  e.preventDefault(); openSignup();
+  e.preventDefault(); openSignup(a.dataset.plan);
 });
 
 
@@ -1386,6 +1393,7 @@ if (page === 'plans'){
    после оплаты: checkout.html?plan=<тариф>&status=success (или status=fail).
    ===================================================================== */
 if (page === 'checkout'){
+  store.set('tt_welcome', null); /* пришли платить: приветствие про Start уже не к месту */
   const PAY_ENDPOINT = '';
   const plan = PLANS[params.get('plan')] && params.get('plan') !== 'start' ? params.get('plan') : null;
   if (!plan){ $('#co-pay').hidden = true; $('#co-empty').hidden = false; }

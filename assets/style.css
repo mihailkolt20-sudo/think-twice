@@ -1926,3 +1926,24 @@ form{min-width:0}
   .cat-side .topics .pill span{width:auto;gap:var(--s2);border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}
   .cat-side .sort{margin:0}
 }
+
+/* ===== 12.12, вторая итерация ===== */
+/* бегущая строка: что опубликовали → чем кончилось; без пастели */
+.hz .chip.rn{gap:var(--s3);padding:12px 20px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font:500 16px/1.2 var(--sans);color:var(--ink)}
+.rn-out{display:inline-flex;align-items:center;gap:var(--s2);color:var(--red-dark);font-weight:600}
+.rn-out::before{content:"→";color:var(--red);font-weight:700}
+@media (max-width:760px){.hz .chip.rn{font-size:15px;padding:10px 16px}}
+/* «Учитывает ваш бренд»: картинка слева — блоки идут шахматкой */
+.feats .brand-card{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.feats .brand-card .bc-demo{order:-1}
+@media (max-width:900px){.feats .brand-card{grid-template-columns:1fr}.feats .brand-card .bc-demo{order:0}}
+/* тарифы на светлом фоне, чтобы два тёмных блока не слипались */
+.plans-sec.slab-plain{background:var(--bg)}
+.plans-sec.slab-plain .row-head h2{color:var(--ink)}
+.plans-sec.slab-plain .row-head p{color:var(--muted)}
+.plans-sec.slab-plain .plans-3 .plan{border-color:var(--line);background:var(--surface)}
+/* кабинет: две кнопки рядом */
+.ss-act{grid-auto-flow:column;gap:var(--s3);justify-items:stretch}
+.ss-act .btn{min-width:0;padding:0 var(--s5);justify-content:center}
+.ss-act .btn-ghost{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+@media (max-width:760px){.ss-act{grid-auto-flow:row}.ss-act .btn-lime{order:-1}}
