@@ -882,6 +882,7 @@ if (page === 'cases'){
       inp.addEventListener('change', () => { state.topic = value; saveUrl(); render(); });
       return h('label', { class: 'pill' }, [inp, h('span', {}, [label, h('small', { text: String(count) })])]);
     };
+    const cc = $('#cat-count'); if (cc) cc.textContent = plural(d.cases.length, 'история', 'истории', 'историй');
     topicsBox.append(make('', 'Все темы', d.cases.length));
     d.topics.forEach(t => topicsBox.append(make(t.name, t.name, t.count)));
   }
