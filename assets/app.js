@@ -70,7 +70,7 @@ function caseCard(c, d){
     ]),
     h('h3', { text: c.title }),
     c.consequences ? h('p', { class: 'cc-end', text: c.consequences }) : null,
-    h('div', { class: 'cc-foot' }, [h('span', { class: 'cc-topic', text: '#' + c.topic.toLowerCase().replace(/\s+/g, '_') }), riskBadge(c.risk)])
+    h('div', { class: 'cc-foot' }, [h('span', { class: 'cc-topic', text: '#' + c.topic.toLowerCase().replace(/\s+/g, '_') })])
   ]);
 }
 
@@ -995,17 +995,16 @@ if (page === 'case'){
     const topic = $('#c-topic');
     topic.style.setProperty('--c', d.color[c.topic]);
     topic.href = 'cases.html?topic=' + encodeURIComponent(c.topic);
-    topic.append(h('i'), c.topic);
+    topic.append('#' + c.topic.toLowerCase().replace(/\s+/g, '_'));
     $('#c-title').textContent = c.title;
     $('#c-brand').textContent = c.brand;
     $('#c-meta').textContent = [caseYear(c), c.country, c.format, c.channel].filter(Boolean).join(' · ');
-    $('#c-risk').replaceWith(riskBadge(c.risk));
     ['what', 'reaction', 'consequences', 'lesson'].forEach(k => { $('#c-' + k).textContent = c[k]; });
     const sig = $('#c-signals');
     c.keywords.forEach(w => sig.append(h('span', { text: w })));
     $('#signals-box').hidden = !c.keywords.length;
     $('#c-check').href = 'check.html?case=' + encodeURIComponent(c.id);
-    $('#c-source').textContent = isTypical(c) ? 'Типовая ситуация: собрана из многих похожих историй малых брендов, а не из одного случая.' : 'Пересказ Think Twice без названий: в базе важна ситуация, а не бренд.';
+    $('#c-source').hidden = isTypical(c); $('#c-source').textContent = isTypical(c) ? '' : 'Пересказ Think Twice без названий: в базе важна ситуация, а не бренд.';
 
     /* похожие: сначала та же тема, потом общие слова-сигналы, потом свежие */
     const kw = new Set(c.keywords.map(norm));

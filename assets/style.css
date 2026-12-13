@@ -2117,3 +2117,7 @@ form{min-width:0}
 .soc-sq.round,.soc-sq.round img{border-radius:50%}
 /* в регистрации политика уже есть в строке согласия — внизу остаётся только копирайт */
 .acc-login:has(.auth[data-mode="reg"]) .auth-foot a{display:none}
+/* база: дата обновления — спокойная подпись без точки и плашки; тема кейса — хештег, как в карточках */
+.cat-side .base-live{padding:0;background:none;color:var(--muted);font-weight:500}
+.tag-link{color:var(--red)}
+.source[hidden]{display:none}
