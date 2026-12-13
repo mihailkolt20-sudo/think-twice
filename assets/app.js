@@ -922,7 +922,6 @@ if (page === 'cases'){
       inp.addEventListener('change', () => { state.topic = value; saveUrl(); render(); });
       return h('label', { class: 'pill' }, [inp, h('span', {}, [label, h('small', { text: String(count) })])]);
     };
-    const cc = $('#cat-count'); if (cc) cc.textContent = plural(d.cases.length, 'история', 'истории', 'историй');
     topicsBox.append(make('', 'Все темы', d.cases.length));
     d.topics.forEach(t => topicsBox.append(make(t.name, t.name, t.count)));
   }
@@ -1004,7 +1003,6 @@ if (page === 'case'){
     c.keywords.forEach(w => sig.append(h('span', { text: w })));
     $('#signals-box').hidden = !c.keywords.length;
     $('#c-check').href = 'check.html?case=' + encodeURIComponent(c.id);
-    $('#c-source').hidden = isTypical(c); $('#c-source').textContent = isTypical(c) ? '' : 'Пересказ Think Twice без названий: в базе важна ситуация, а не бренд.';
 
     /* похожие: сначала та же тема, потом общие слова-сигналы, потом свежие */
     const kw = new Set(c.keywords.map(norm));
