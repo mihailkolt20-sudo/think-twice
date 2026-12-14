@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-title" content="Think Twice">
-<meta name="theme-color" content="#F4F4F2">
+<meta name="theme-color" content="#E8E4DD">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,7 +23,7 @@
 <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=129">
+<link rel="stylesheet" href="assets/style.css?v=134">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="home">
@@ -42,32 +42,44 @@
 </header>
 
 <main>
-  <!-- 1. Первый экран: как на лендинге, главный герой — база 100+ кейсов -->
-  <section class="hz" aria-labelledby="hero-title">
-    <div class="wrap hz-head">
-      <h1 id="hero-title">Вы придумали пост. <span class="accent">Think Twice</span> подумает дважды</h1>
-      <p class="lead">Сервис проверяет пост до публикации по базе реальных скандалов и профилю вашего бренда.</p>
-    </div>
-
-    <div class="wrap hz-base">
-      <p class="hz-num" id="hz-num" aria-hidden="true"><span class="hz-n">100</span><span class="hz-plus">+</span></p>
-      <h2 class="hz-sub"><span class="sr">Более 100 </span>историй, когда пост бренда обернулся скандалом</h2>
-    </div>
-
-    <!-- бегущая строка: идёт всегда, на наведении останавливается -->
-    <div class="ticker">
-      <span class="tk-tag">Скандалы</span>
-      <div class="tk-row" aria-hidden="true"><div class="run-track tk-track"><span class="tk-item">Бренд одежды удалил сторис про «размер S» через час после публикации</span><span class="tk-item">Сеть сняла с продажи футболку с надписью «Ешь меньше»</span><span class="tk-item">Магазин извинился за пост о распродаже в день траура</span><span class="tk-item">Ритейлер отозвал свитшот «Быть толстым — это отговорка»</span><span class="tk-item">Бренд свернул конкурс «Отметь подругу, которой пора на диету»</span><span class="tk-item">Покупательницы обвалили рейтинг платья с ИИ-моделью на карточке</span><span class="tk-item">Художница нашла свой принт на футболках бренда</span><span class="tk-item">Бренд переснял детскую коллекцию после критики родителей</span><span class="tk-item">Подписчики нашли «отзывы покупательниц» на фотостоках</span><span class="tk-item">Плакат «Ваше тело готово к пляжу?» собрал петицию против себя</span></div></div>
-      <a class="ticker-more" href="cases.html">Вся база</a>
-    </div>
-
-
-    <div class="wrap hz-cta" id="hz-cta">
-      <a class="btn btn-lime" href="check.html">Проверить пост бесплатно<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <p class="hz-offer">затем <a href="#plans">от 1&nbsp;990&nbsp;рублей в месяц</a></p>
+  <section class="intro" aria-labelledby="hero-title">
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <h1 id="hero-title">Вы придумали пост. <span>Think Twice</span> подумает дважды</h1>
+        <p>Сервис сверит пост с базой реальных скандалов и профилем бренда. До публикации вы увидите, что может задеть читателей и как это исправить.</p>
+        <div id="hz-cta" class="intro-actions">
+          <a class="btn btn-main" href="check.html">Проверить пост бесплатно
+            <span aria-hidden="true">→</span>
+          </a>
+          <p>После пробного периода — <a href="#plans">от 1&nbsp;990&nbsp;рублей в месяц</a></p>
+        </div>
+      </div>
+      <figure class="post-example">
+        <img src="img/photos/rack1.jpg" alt="" width="800" height="600">
+        <figcaption>
+          <div class="post-meta">
+            <img src="img/logo.svg" width="26" height="26" alt="">
+            <strong>Пример проверки</strong>
+            <span>Высокий риск</span>
+          </div>
+          <p>Новая коллекция <mark>для тех, кто следит за собой</mark>. Размеры XS–M.</p>
+          <p class="post-reason">Фраза может прозвучать как упрёк тем, кто носит размер больше M.</p>
+          <p class="post-fix"><strong>Как лучше</strong>Новая коллекция уже на сайте. Размеры XS–M.</p>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
+  <aside class="case-strip" aria-label="Из базы кейсов">
+    <div class="wrap case-strip-inner">
+      <p class="case-count"><b>100+</b> <span>историй, когда пост бренда обернулся скандалом</span></p>
+      <a class="case-feature" href="case.html?id=ai-model-2026">
+        <small class="seps"><span class="sep">Кейс из базы</span><span class="sep">Нейросети</span><span class="sep">2026</span></small>
+        <span>Бренд опубликовал фото модели, которой не существовало <span aria-hidden="true">↗︎</span></span>
+      </a>
+      <a class="all-cases" href="cases.html">Вся база <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
 
   <!-- 3. Цена ошибки: коротко, без красного фона -->
   <section class="slab slab-wine pain" aria-labelledby="pain-title">
