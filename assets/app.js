@@ -884,8 +884,6 @@ if (page === 'cases'){
       const d = await loadCases();
       if (state.topic && !d.topics.some(x => x.name === state.topic)) state.topic = '';
       pills(d); render();
-      const dt = new Date(d.updated);
-      if (!isNaN(dt)){ $('#updated span').textContent = 'База обновлена ' + dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); $('#updated').hidden = false; }
     } catch (e) {
       grid.hidden = true; $('#error').hidden = false; $('#found').textContent = ' ';
     }
