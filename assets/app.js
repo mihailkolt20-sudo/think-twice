@@ -87,6 +87,20 @@ function caseCard(c, d){
   ]);
 }
 
+/* строка журнального указателя: номер, название, чем кончилось, кто и где, год и риск словом */
+function caseRow(c, i){
+  return h('li', {}, [h('a', { class: 'crow', href: 'case.html?id=' + encodeURIComponent(c.id) }, [
+    h('span', { class: 'cr-n', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
+    h('span', { class: 'cr-main' }, [
+      h('span', { class: 'cr-title', text: c.title }),
+      c.consequences ? h('span', { class: 'cr-end', text: c.consequences }) : null,
+      seps(h('span', { class: 'cr-meta' }), [c.brand, c.format, metaMark(c.channel)])
+    ]),
+    h('span', { class: 'cr-year', text: isTypical(c) ? 'Типовая' : String(c.year) }),
+    h('span', { class: 'cr-risk ' + (RISK_CLASS[norm(c.risk)] || 'mid'), text: (c.risk || 'Средний') + ' риск' })
+  ])]);
+}
+
 /* главная: три кейса из базы; если база не загрузилась, остаётся кнопка «Смотреть всю базу» */
 const homeCases = page === 'home' && $('#home-cases');
 if (homeCases){
@@ -861,7 +875,7 @@ if (page === 'cases'){
       : byNew(a, b));
     grid.textContent = '';
     grid.removeAttribute('aria-busy');
-    list.forEach(c => grid.append(caseCard(c, d)));
+    list.forEach((c, i) => grid.append(caseRow(c, i)));
     grid.hidden = !list.length;
     metaFootnote(grid);
     $('#empty').hidden = !!list.length;
@@ -918,10 +932,8 @@ if (page === 'case'){
     $('#c-title').textContent = c.title;
     $('#c-brand').textContent = c.brand;
     seps($('#c-meta'), [caseYear(c), c.country, c.format, metaMark(c.channel)]);
-    metaFootnote($('#case .case-head'));
     ['what', 'reaction', 'consequences', 'lesson'].forEach(k => { $('#c-' + k).textContent = c[k]; });
-    const sig = $('#c-signals');
-    c.keywords.forEach(w => sig.append(h('span', { text: w })));
+    seps($('#c-signals'), c.keywords);
     $('#signals-box').hidden = !c.keywords.length;
     $('#c-check').href = 'check.html?case=' + encodeURIComponent(c.id);
 
@@ -929,10 +941,11 @@ if (page === 'case'){
     const kw = new Set(c.keywords.map(norm));
     const score = x => (x.topic === c.topic ? 100 : 0) + x.keywords.filter(w => kw.has(norm(w))).length * 10 + (x.year - 2000) / 100;
     const rel = d.cases.filter(x => x.id !== c.id).sort((a, b) => score(b) - score(a)).slice(0, 3);
-    rel.forEach(x => $('#r-grid').append(caseCard(x, d)));
-    metaFootnote($('#r-grid'));
+    rel.forEach((x, i) => $('#r-grid').append(caseRow(x, i)));
     $('#related').hidden = !rel.length;
     $('#case').hidden = false;
+    /* одна сноска про Meta внизу страницы, если в кейсе или похожих есть Instagram* */
+    metaFootnote($('#case'));
     store.set('tt_last_case', c.id);
   }
   $('#retry').addEventListener('click', start);
