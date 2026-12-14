@@ -2126,3 +2126,76 @@ form{min-width:0}
 .foot-brand{display:flex;flex-direction:column;align-items:flex-start}
 .foot-brand .foot-note{order:2}
 @media (min-width:841px){.foot-grid{display:flex}.foot-brand{flex:1.4 1 0}.foot-col{flex:1 1 0}}
+/* разбор: «рисков не найдено» — нейтральный серый, без зелёного света; правка бота строкой «было → стало» */
+.risk.none{background:transparent;color:var(--muted)}
+.fix-diff{margin-top:var(--s2);padding:var(--s3) var(--s4);border-radius:var(--r-m);background:var(--bg);font-size:16px;line-height:1.5;color:var(--ink)}
+.fix-diff s{color:var(--muted);text-decoration-color:var(--red)}
+.fix-diff ins{text-decoration:none;padding:1px 6px;border-radius:6px;background:#E2F3E8;color:#1D6B3F;font-weight:600}
+
+/* 15.12 по письму преподавателя: бегущая строка — тёмная лента новостей, а не пастель */
+.hz .ticker{margin-top:var(--s5);background:var(--ink);color:#fff;border:0}
+.tk-tag{background:var(--red);color:#fff;border:0;padding:0 var(--s5);font-size:15px}
+.tk-item{color:#fff;font:600 17px/1.2 var(--sans);padding:18px var(--s5) 18px 0}
+.tk-item::before{width:2px;height:18px;background:var(--red);margin-left:var(--s5)}
+.ticker-more{display:flex;align-items:center;flex:none;padding:0 var(--s5);background:var(--ink);color:#fff;font:700 15px/1 var(--sans);text-decoration:none;border-left:1px solid rgba(255,255,255,.18);position:relative;z-index:1;white-space:nowrap}
+.ticker-more:hover{color:var(--red)}
+.hz-cta .btn-lime{min-height:68px;padding:0 var(--s6);font-size:20px}
+@media (max-width:760px){
+  .tk-tag{padding:0 var(--s3);font-size:12px}
+  .tk-item{font-size:15px;padding:14px var(--s3) 14px 0}
+  .tk-item::before{height:14px;margin-left:var(--s3)}
+  .ticker-more{padding:0 var(--s3);font-size:13px}
+  .hz-cta .btn-lime{min-height:60px;font-size:18px}
+}
+
+/* 15.12: интервалы между секциями главной меньше */
+.slab{padding:calc(var(--s7) + 40px) 0}
+.slab + .slab{padding-top:calc(var(--s7) + 120px)}
+.slab:has(+ .slab){padding-bottom:120px}
+.slab.pain{padding-bottom:120px}
+.sec-s:has(+ .slab){padding-bottom:88px}
+@media (max-width:760px){
+  .slab{padding:calc(var(--s6) + 28px) 0}
+  .slab + .slab{padding-top:calc(var(--s6) + 90px)}
+  .slab:has(+ .slab),.slab.pain{padding-bottom:104px}
+  .sec-s:has(+ .slab){padding-bottom:72px}
+}
+
+/* 15.12: «Учитывает ваш бренд» внутри «Как это работает» — один блок про возможности */
+.how-brand{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s7);align-items:center;margin-top:var(--s8);padding-top:var(--s7);border-top:1px solid var(--line)}
+.how-brand h3{font:800 clamp(24px,2.4vw,32px)/1.1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.how-brand .hb-text p{margin-top:var(--s3);font-size:18px;line-height:1.45;color:var(--text)}
+.how-brand .bc-demo{padding:var(--s5);border-radius:var(--r-l);background:#fff;box-shadow:var(--shadow)}
+.how-brand .bc-post{font:700 18px/1.35 var(--sans);color:var(--ink)}
+.how-brand .bc-pair{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:var(--s4)}
+.how-brand .bc-brand{display:grid;gap:var(--s3);align-content:start;border:0;border-radius:0;padding:var(--s4) var(--s5) var(--s2) 0;background:none}
+.how-brand .bc-brand + .bc-brand{border-left:1px solid var(--line);padding-left:var(--s5)}
+.how-brand .bc-name{display:flex;gap:var(--s3);align-items:center}
+.how-brand .bc-name span:last-child{display:grid}
+.how-brand .bc-name small{font-size:13px;color:var(--muted)}
+.how-brand .risk{justify-self:start;font-size:12px;padding:5px 9px;margin:0}
+.how-brand .bc-why{font-size:15px;line-height:1.4;color:var(--text);text-wrap:pretty}
+@media (max-width:900px){.how-brand{grid-template-columns:1fr;gap:var(--s5);margin-top:var(--s7);padding-top:var(--s6)}}
+@media (max-width:760px){.how-brand .bc-pair{grid-template-columns:1fr}.how-brand .bc-brand{padding:var(--s4) 0}.how-brand .bc-brand + .bc-brand{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+
+/* 15.12: в меню четыре пункта — меньше промежуток, на средних экранах меню не по центру, чтобы не наезжать на кабинет */
+@media (min-width:961px){.top .nav{gap:var(--s6)}}
+@media (min-width:961px) and (max-width:1360px){.top .nav{position:static;transform:none;margin:0 auto;gap:var(--s5)}.nav a{font-size:16px}}
+
+/* 15.12: в базе кейсов темы и фильтры компактнее, кейсы видны сразу */
+.cc-topic{font-size:13px}
+.cat-side{gap:var(--s3)}
+.cat-side .topics .pill span{min-height:32px;font-size:14px;padding:0 var(--s2)}
+.cat-side .sort select{min-height:36px;font-size:14px}
+.cat-side .sort span{font-size:13px}
+.cat-top .search input{min-height:44px;font-size:15px}
+@media (max-width:960px){
+  .cat-top{gap:var(--s3)}
+  .cat-side .topics .pill span{min-height:30px;padding:0 var(--s3);font-size:13px;box-shadow:inset 0 0 0 1px var(--line)}
+  .cat-side .topics .pill span small,.cat-side .topics .pill span b{font-size:11px}
+  .cat-side .sort select{min-height:30px;font-size:13px;padding-top:0;padding-bottom:0}
+  .cat-main .found{font-size:13px}
+}
+
+/* 15.12: у шкалы нет «зелёного света»: нижний край серый — бот не нашёл слов, но смысл проверяет человек */
+.meter{background:linear-gradient(90deg,#CFCBC4,var(--risk-mid) 50%,var(--risk-high))}

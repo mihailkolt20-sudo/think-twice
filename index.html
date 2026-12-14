@@ -23,7 +23,7 @@
 <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=116">
+<link rel="stylesheet" href="assets/style.css?v=119">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="home">
@@ -32,6 +32,7 @@
     <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Think Twice</a>
     <nav class="nav" aria-label="Разделы">
       <a href="index.html" aria-current="page">Главная</a>
+      <a href="check.html">Проверить пост</a>
       <a href="cases.html">База кейсов</a>
       <a href="support.html">Поддержка</a>
     </nav>
@@ -54,14 +55,15 @@
     </div>
 
     <!-- бегущая строка: идёт всегда, на наведении останавливается -->
-    <div class="ticker" aria-hidden="true">
+    <div class="ticker">
       <span class="tk-tag">Скандалы</span>
-      <div class="tk-row"><div class="run-track tk-track"><span class="tk-item">Бренд одежды удалил сторис про «размер S» через час после публикации</span><span class="tk-item">Сеть сняла с продажи футболку с надписью «Ешь меньше»</span><span class="tk-item">Магазин извинился за пост о распродаже в день траура</span><span class="tk-item">Ритейлер отозвал свитшот «Быть толстым — это отговорка»</span><span class="tk-item">Бренд свернул конкурс «Отметь подругу, которой пора на диету»</span><span class="tk-item">Покупательницы обвалили рейтинг платья с ИИ-моделью на карточке</span><span class="tk-item">Художница нашла свой принт на футболках бренда</span><span class="tk-item">Бренд переснял детскую коллекцию после критики родителей</span><span class="tk-item">Подписчики нашли «отзывы покупательниц» на фотостоках</span><span class="tk-item">Плакат «Ваше тело готово к пляжу?» собрал петицию против себя</span></div></div>
+      <div class="tk-row" aria-hidden="true"><div class="run-track tk-track"><span class="tk-item">Бренд одежды удалил сторис про «размер S» через час после публикации</span><span class="tk-item">Сеть сняла с продажи футболку с надписью «Ешь меньше»</span><span class="tk-item">Магазин извинился за пост о распродаже в день траура</span><span class="tk-item">Ритейлер отозвал свитшот «Быть толстым — это отговорка»</span><span class="tk-item">Бренд свернул конкурс «Отметь подругу, которой пора на диету»</span><span class="tk-item">Покупательницы обвалили рейтинг платья с ИИ-моделью на карточке</span><span class="tk-item">Художница нашла свой принт на футболках бренда</span><span class="tk-item">Бренд переснял детскую коллекцию после критики родителей</span><span class="tk-item">Подписчики нашли «отзывы покупательниц» на фотостоках</span><span class="tk-item">Плакат «Ваше тело готово к пляжу?» собрал петицию против себя</span></div></div>
+      <a class="ticker-more" href="cases.html">Вся база</a>
     </div>
 
 
     <div class="wrap hz-cta" id="hz-cta">
-      <a class="btn btn-lime" href="account.html?signup=1" data-signup>Попробовать 7 дней бесплатно<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="btn btn-lime" href="check.html">Проверить пост бесплатно<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       <p class="hz-offer">затем <a href="#plans">от 1&nbsp;990&nbsp;рублей в месяц</a></p>
     </div>
   </section>
@@ -110,7 +112,7 @@
                 <div class="ig-photo fabric-denim"><span class="ig-tag">осень–зима</span><p class="ig-poster">Новая<br>коллекция</p><span class="ig-mark">tkan.studio</span><i class="scan"></i><span class="ok-stamp"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15.5 27l7 7 14-15"/></svg></span></div>
                 <p class="ig-cap"><b>tkan.studio</b> Новая коллекция <span class="cap-old">для тех, кто <span class="hl">следит за собой</span></span><span class="cap-new">уже на сайте</span>. Размеры XS–M.</p>
               </article>
-              <span class="sc-ok"><span class="risk low"><i></i>Низкий риск</span>можно публиковать</span>
+              <span class="sc-ok"><span class="risk none">Рисков не найдено</span></span>
             </div>
             <div class="sc sc-intro">
               <img class="spark-logo s1" src="img/logo.svg" alt="" width="64" height="64"><img class="spark-logo s2" src="img/logo.svg" alt="" width="64" height="64"><img class="spark-logo s3" src="img/logo.svg" alt="" width="64" height="64">
@@ -132,42 +134,27 @@
           <p class="sr">Пример по кругу для трёх форматов: пост в ленту, реклама у блогера, акция в рассылке. Каждый черновик получает разбор с рискованной фразой и правку, после правки риск низкий.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 5. Что умеет: крупные живые карточки, одна короткая подпись -->
-  <section class="slab slab-wine feats" aria-labelledby="bento-title">
-    <div class="wrap">
-      <h2 class="h-big" id="bento-title">Что умеет Think Twice</h2>
-      <div class="bento bento-v2">
-        <article class="bcard wide">
-          <div class="btext"><h3>Правка в одну фразу</h3><p>Бот меняет только то, что опасно.</p></div>
-          <div class="bdemo demo-fix" aria-hidden="true">
-            <p class="fx-text">Скидка 20% для тех, кто <span class="fx-bad">наконец влез в джинсы</span><span class="fx-new" data-text="ищет джинсы на осень"></span>.</p>
-            <span class="risk high fx-r1"><i></i>Высокий риск</span><span class="risk low fx-r2"><i></i>Низкий риск</span>
-          </div>
-        </article>
-        <article class="bcard brand-card">
-          <div class="btext"><h3>Учитывает ваш бренд</h3><p>Одна фраза одному бренду подходит, другому вредит.</p></div>
+        <div class="how-brand">
+          <div class="hb-text"><h3>Учитывает ваш бренд</h3><p>Одна и та же фраза одному бренду подходит, другому вредит.</p></div>
           <div class="bc-demo">
             <p class="bc-post">«Пальто, ради которого не жалко слить всю зарплату»</p>
             <div class="bc-pair">
               <div class="bc-brand">
                 <p class="bc-name"><span class="bc-logo tkan" aria-hidden="true">tkan</span><span><b>tkan.studio</b><small>Тон: дерзкий</small><small>Аудитория: 18–25 лет</small></span></p>
-                <span class="risk low"><i></i>Низкий риск</span>
+                <span class="risk none">Подходит бренду</span>
                 <p class="bc-why">Сленг в духе бренда: аудитория сама так говорит.</p>
               </div>
               <div class="bc-brand">
-                <p class="bc-name"><span class="bc-logo nord" aria-hidden="true">N</span><span><b>Nord Atelier</b><small>Тон: строгий</small><small>Аудитория: 35–50 лет</small></span></p>
-                <span class="risk high"><i></i>Высокий риск</span>
+                <p class="bc-name"><span class="bc-logo nord" aria-hidden="true">N</span><span><b>Nord Atelier</b><small>Тон: премиальный</small><small>Аудитория: 35–50 лет</small></span></p>
+                <span class="risk mid"><i></i>Средний риск</span>
                 <p class="bc-why">Сленг и «слить зарплату» звучат несолидно для покупателей <span class="nw">35–50 лет</span>.</p>
               </div>
             </div>
           </div>
-        </article>
-      </div>
+        </div>
     </div>
   </section>
+
 
   <!-- 6. Тарифы -->
   <section class="slab slab-plain plans-sec" id="plans" aria-labelledby="plans-title">
@@ -176,8 +163,8 @@
         <div><h2 class="h-big" id="plans-title">Тарифы</h2><p>Удалённый пост обходится дороже месяца подписки.</p></div>
       </div>
       <div class="plans plans-3">
-        <a class="plan" data-plan="start" href="account.html?signup=1" data-signup><span class="plan-tag">7 дней бесплатно</span><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price"><b>0</b> <small>рублей за 7 дней</small></p><ul><li>10 проверок</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Тон: сбалансированный</li></ul><span class="plan-go">Начать бесплатно</span></a>
-        <a class="plan best" data-plan="pro" href="plans.html?plan=pro"><span class="plan-tag">Популярный</span><h3>Pro</h3><p class="for">Для SMM-специалиста бренда</p><p class="price"><b>1&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>100 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Свой тон: строгий, сбалансированный или дерзкий</li></ul><span class="plan-go">Выбрать Pro</span></a>
+        <a class="plan" data-plan="start" href="account.html?signup=1" data-signup><span class="plan-tag">7 дней бесплатно</span><h3>Start</h3><p class="for">Попробовать на своих постах</p><p class="price"><b>0</b> <small>рублей за 7 дней</small></p><ul><li>10 проверок</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Тон: спокойный</li></ul><span class="plan-go">Начать бесплатно</span></a>
+        <a class="plan best" data-plan="pro" href="plans.html?plan=pro"><span class="plan-tag">Популярный</span><h3>Pro</h3><p class="for">Для SMM-специалиста бренда</p><p class="price"><b>1&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>100 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>1 профиль бренда</li><li>Свой тон: спокойный, дружелюбный, дерзкий или премиальный</li></ul><span class="plan-go">Выбрать Pro</span></a>
         <a class="plan" data-plan="max" href="plans.html?plan=max"><span class="plan-tag">Для команды</span><h3>Max</h3><p class="for">Для агентства и нескольких брендов</p><p class="price"><b>4&nbsp;990</b> <small>рублей в месяц</small></p><ul><li>300 проверок в месяц</li><li>Полный разбор: риск, кейс, правка</li><li>До 5 профилей бренда</li><li>Команда до 5 человек и отчёт собственнику</li></ul><span class="plan-go">Выбрать Max</span></a>
       </div>
     </div>
@@ -188,7 +175,7 @@
     <div class="wrap">
       <h2 class="h-big" id="faq-title">Ответы на вопросы</h2>
       <div class="faq">
-        <details><summary>Что значит каждый уровень риска?</summary><div class="ans"><div class="rules-mini"><p><span class="risk low"><i></i>Низкий</span>Публикуем.</p><p><span class="risk mid"><i></i>Средний</span>Публикуем после согласования с собственником бренда.</p><p><span class="risk high"><i></i>Высокий</span>Переделываем и проверяем снова.</p></div></div></details>
+        <details><summary>Что значит каждый уровень риска?</summary><div class="ans"><div class="rules-mini"><p><span class="risk none">Рисков не найдено</span>Бот не нашёл опасных слов. Смысл и картинку перечитайте сами.</p><p><span class="risk mid"><i></i>Средний</span>Публикуем после согласования с собственником бренда.</p><p><span class="risk high"><i></i>Высокий</span>Переделываем и проверяем снова.</p></div></div></details>
         <details><summary>Чем это отличается от обычной нейросети?</summary><div class="ans">Обычная нейросеть отвечает общими словами. Think Twice сверяет пост с базой реальных случаев и профилем вашего бренда и всегда отвечает по одной шкале: низкий, средний или высокий риск.</div></details>
         <details><summary>Бот заменит SMM-специалиста или юриста?</summary><div class="ans">Нет. Он не пишет посты и не даёт юридических заключений. Он подсвечивает репутационный риск, а решение остаётся за вами.</div></details>
         <details><summary>Может ли бот ошибиться?</summary><div class="ans">Да. Он ловит то, что уже приводило к скандалам, и опасные слова, но новый тип провокации может пропустить. Поэтому при среднем риске решение за собственником бренда.</div></details>
@@ -206,7 +193,7 @@
       <h2 id="final-title">Следующий пост проверьте до публикации</h2>
       <p>Займёт меньше, чем потом объяснять подписчикам, что вы имели в виду.</p>
       <div class="actions">
-        <a class="btn btn-main" href="account.html?signup=1" data-signup>Попробовать 7 дней бесплатно</a>
+        <a class="btn btn-main" href="check.html">Проверить пост бесплатно</a>
       </div>
     </div>
   </section>
@@ -242,6 +229,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=70"></script>
+<script src="assets/app.js?v=73"></script>
 </body>
 </html>
