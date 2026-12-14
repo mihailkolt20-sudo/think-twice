@@ -2665,3 +2665,13 @@ body[data-page="cases"] .case-index{margin-top:0;border-top:0}
   body[data-page="cases"] .cat-side .topics .pill span{white-space:nowrap;font-size:15px}
   .found-row{margin-top:var(--s3)}
 }
+
+/* 15.12: слева вся история с выводом 04, справа служебное — слова-сигналы и кнопка */
+.case-story li.cs-lesson{border-bottom:0;margin-top:var(--s2);padding:var(--s5) 0 var(--s5) var(--s5);margin-left:0;border-left:3px solid var(--red);grid-template-columns:69px minmax(0,1fr)}
+.case-story li.cs-lesson p{font-size:19px;color:var(--ink);font-weight:500}
+body[data-page="case"] .case-side{display:grid;gap:var(--s4)}
+body[data-page="case"] .case-side .signals-box{margin-top:0;padding:var(--s5)}
+body[data-page="case"] .case-side .signals-box h2{font-size:17px}
+.verdict > p{margin-top:var(--s3)}
+.verdict .btn{margin-top:var(--s5);width:100%;justify-content:space-between;white-space:nowrap;font-size:16px}
+@media (max-width:760px){.case-story li.cs-lesson{padding-left:var(--s3);grid-template-columns:41px minmax(0,1fr)}.case-story li.cs-lesson p{font-size:17px}}
