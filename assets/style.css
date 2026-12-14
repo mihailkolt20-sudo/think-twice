@@ -2639,3 +2639,29 @@ body[data-page="case"] .related h2{margin-bottom:var(--s4)}
 
 body[data-page="case"] .case-head .crumb{display:flex;width:fit-content}
 body[data-page="cases"] .cat-side .topics{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:40px}
+
+/* 15.12, правки: слова-сигналы снова блоком с плашками; риск в строках не показываем */
+body[data-page="case"] .signals-box{margin-top:var(--s6);padding:var(--s5) var(--s6);border:1px solid #DADADA;border-radius:var(--r-l)}
+body[data-page="case"] .signals-box h2{margin:0;font:800 18px/1.25 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.crow{grid-template-columns:52px minmax(0,1fr) 110px}
+.cr-year{text-align:right}
+@media (max-width:760px){.crow{grid-template-columns:30px minmax(0,1fr)}.cr-year{grid-column:2;text-align:left}.cr-main{grid-column:2}}
+.meta-note p{margin:0}
+.meta-note p + p{margin-top:4px}
+
+/* меню тем: все темы видны и переносятся на вторую строку, сортировка — в строке «Найдено» */
+body[data-page="cases"] .cat-side{display:block;border-bottom:0}
+body[data-page="cases"] .cat-side .topics{flex-wrap:wrap;gap:10px 28px;overflow:visible;padding:0;-webkit-mask-image:none;mask-image:none;border-bottom:0}
+body[data-page="cases"] .cat-side .topics .pill span{padding:6px 0;margin:0;border-bottom:2px solid transparent;font-size:16px}
+body[data-page="cases"] .cat-side .topics .pill input:checked + span{border-bottom-color:var(--red)}
+.found-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s5);padding-bottom:var(--s3);border-bottom:2px solid var(--ink)}
+body[data-page="cases"] .found-row .found{margin:0}
+.found-row .sort{display:flex;align-items:center;gap:var(--s2);margin:0}
+.found-row .sort span{font-size:14px;color:var(--muted)}
+.found-row .sort select{min-height:40px;font-size:15px;border-color:#CFCFCF}
+body[data-page="cases"] .case-index{margin-top:0;border-top:0}
+@media (max-width:760px){
+  body[data-page="cases"] .cat-side .topics{flex-wrap:nowrap;overflow-x:auto;gap:var(--s4);margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);border-bottom:0}
+  body[data-page="cases"] .cat-side .topics .pill span{white-space:nowrap;font-size:15px}
+  .found-row{margin-top:var(--s3)}
+}

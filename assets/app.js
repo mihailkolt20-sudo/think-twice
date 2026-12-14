@@ -62,13 +62,20 @@ const riskBadge = (risk, cls = 'risk sm') => h('span', { class: cls + ' ' + (RIS
 const seps = (el, arr) => { el.textContent = ''; arr.filter(Boolean).forEach(t => el.append(h('span', { class: 'sep', text: String(t) }))); el.classList.add('seps'); return el; };
 
 /* Instagram и Facebook: звёздочка и сноска, как требует закон для упоминаний продуктов Meta */
-const metaMark = t => String(t || '').replace(/\b(Instagram|Facebook)\b/g, '$1*');
+/* X (бывший Twitter) заблокирован в России: две звёздочки и своя строка сноски */
+const metaMark = t => String(t || '').replace(/\b(Instagram|Facebook)\b/g, '$1*').replace(/\b(X|Twitter)\b/g, '$1**');
 const META_NOTE = '* Instagram и Facebook принадлежат компании Meta, которая признана экстремистской организацией и запрещена в России.';
+const X_NOTE = '** X (бывший Twitter) заблокирован в России с марта 2022 года.';
 function metaFootnote(box){
   if (!box) return;
   let n = box.nextElementSibling;
-  if (!(n && n.classList.contains('meta-note'))){ n = h('p', { class: 'meta-note', text: META_NOTE }); box.after(n); }
-  n.hidden = !/(Instagram|Facebook)\*/.test(box.textContent);
+  if (!(n && n.classList.contains('meta-note'))){ n = h('div', { class: 'meta-note' }); box.after(n); }
+  const t = box.textContent, lines = [];
+  if (/(Instagram|Facebook)\*(?!\*)/.test(t)) lines.push(META_NOTE);
+  if (/(X|Twitter)\*\*/.test(t)) lines.push(X_NOTE);
+  n.textContent = '';
+  lines.forEach(l => n.append(h('p', { text: l })));
+  n.hidden = !lines.length;
 }
 
 /* карточка похожа на сам пост в ленте: кто опубликовал, где, что и чем закончилось.
@@ -96,8 +103,7 @@ function caseRow(c, i){
       c.consequences ? h('span', { class: 'cr-end', text: c.consequences }) : null,
       seps(h('span', { class: 'cr-meta' }), [c.brand, c.format, metaMark(c.channel)])
     ]),
-    h('span', { class: 'cr-year', text: isTypical(c) ? 'Типовая' : String(c.year) }),
-    h('span', { class: 'cr-risk ' + (RISK_CLASS[norm(c.risk)] || 'mid'), text: (c.risk || 'Средний') + ' риск' })
+    h('span', { class: 'cr-year', text: isTypical(c) ? 'Типовая' : String(c.year) })
   ])]);
 }
 
@@ -933,7 +939,8 @@ if (page === 'case'){
     $('#c-brand').textContent = c.brand;
     seps($('#c-meta'), [caseYear(c), c.country, c.format, metaMark(c.channel)]);
     ['what', 'reaction', 'consequences', 'lesson'].forEach(k => { $('#c-' + k).textContent = c[k]; });
-    seps($('#c-signals'), c.keywords);
+    const sig = $('#c-signals');
+    c.keywords.forEach(w => sig.append(h('span', { text: w })));
     $('#signals-box').hidden = !c.keywords.length;
     $('#c-check').href = 'check.html?case=' + encodeURIComponent(c.id);
 
