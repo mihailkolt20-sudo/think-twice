@@ -2767,3 +2767,6 @@ body[data-page="cases"] .cat-layout{display:block}
   .found-row{margin-top:var(--s4)}
 }
 @media (max-width:760px){.sel-row .sel{min-width:0;overflow:hidden}.sel-row .sel select{width:100%;min-width:0;padding-right:24px}}
+/* 15.12: у списка в рамке своя обводка при нажатии не рисуется — подсвечивается вся рамка */
+.sel select,.sel select:focus,.sel select:focus-visible,.sel select:active{border:0!important;box-shadow:none!important;outline:none!important;background-color:transparent!important}
+.sel:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
