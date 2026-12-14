@@ -2223,3 +2223,8 @@ form{min-width:0}
 /* 15.12: нижний срез следующей секции не наезжает на содержимое: запас на диагональ */
 .slab:has(+ .slab){padding-bottom:184px}
 @media (max-width:760px){.slab:has(+ .slab){padding-bottom:150px}}
+
+/* сноска про Meta под карточками и в шапке кейса */
+.meta-note{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-m);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.45;color:var(--muted)}
+.meta-note[hidden]{display:none}
+.case-head + .meta-note{margin:var(--s3) 0 var(--s5)}

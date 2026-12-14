@@ -58,6 +58,16 @@ const caseYear = c => isTypical(c) ? 'Типовая ситуация' : String(
 const caseRef = c => isTypical(c) ? 'типовая ситуация' : c.year;
 const byNew = (a, b) => isTypical(a) - isTypical(b) || b.year - a.year;
 const riskBadge = (risk, cls = 'risk sm') => h('span', { class: cls + ' ' + (RISK_CLASS[norm(risk)] || 'mid') }, [h('i'), h('span', { text: (risk || 'Средний') + ' риск' })]);
+/* Instagram и Facebook: звёздочка и сноска, как требует закон для упоминаний продуктов Meta */
+const metaMark = t => String(t || '').replace(/\b(Instagram|Facebook)\b/g, '$1*');
+const META_NOTE = '* Instagram и Facebook принадлежат компании Meta, которая признана экстремистской организацией и запрещена в России.';
+function metaFootnote(box){
+  if (!box) return;
+  let n = box.nextElementSibling;
+  if (!(n && n.classList.contains('meta-note'))){ n = h('p', { class: 'meta-note', text: META_NOTE }); box.after(n); }
+  n.hidden = !/(Instagram|Facebook)\*/.test(box.textContent);
+}
+
 /* карточка похожа на сам пост в ленте: кто опубликовал, где, что и чем закончилось.
    Тест 09.12: прежние карточки с крупным заголовком выглядели шаблонно */
 function caseCard(c, d){
@@ -65,7 +75,7 @@ function caseCard(c, d){
   return h('a', { class: 'ccard cc2', href: 'case.html?id=' + encodeURIComponent(c.id) }, [
     h('div', { class: 'cc-head' }, [
       h('span', { class: 'cc-ava', 'aria-hidden': 'true', text: ava }),
-      h('span', { class: 'cc-who' }, [h('b', { text: c.brand }), h('small', { text: [c.format, c.channel].filter(Boolean).join(' · ') })]),
+      h('span', { class: 'cc-who' }, [h('b', { text: c.brand }), h('small', { text: [c.format, metaMark(c.channel)].filter(Boolean).join(' · ') })]),
       h('span', { class: 'cc-year' + (isTypical(c) ? ' typ' : ''), text: isTypical(c) ? 'типовая' : String(c.year) })
     ]),
     h('h3', { text: c.title }),
@@ -82,6 +92,7 @@ if (homeCases){
     const list = ids.map(id => d.cases.find(c => c.id === id)).filter(Boolean);
     homeCases.textContent = '';
     list.forEach(c => homeCases.append(caseCard(c, d)));
+    metaFootnote(homeCases);
     homeCases.hidden = !list.length;
   }).catch(() => { homeCases.hidden = true; });
 }
@@ -826,6 +837,7 @@ if (page === 'cases'){
     grid.removeAttribute('aria-busy');
     list.forEach(c => grid.append(caseCard(c, d)));
     grid.hidden = !list.length;
+    metaFootnote(grid);
     $('#empty').hidden = !!list.length;
     $('#found').textContent = list.length ? 'Найдено: ' + plural(list.length, 'кейс', 'кейса', 'кейсов') : 'Ничего не найдено';
   }
@@ -881,7 +893,8 @@ if (page === 'case'){
     topic.append('#' + c.topic.toLowerCase().replace(/\s+/g, '_'));
     $('#c-title').textContent = c.title;
     $('#c-brand').textContent = c.brand;
-    $('#c-meta').textContent = [caseYear(c), c.country, c.format, c.channel].filter(Boolean).join(' · ');
+    $('#c-meta').textContent = [caseYear(c), c.country, c.format, metaMark(c.channel)].filter(Boolean).join(' · ');
+    metaFootnote($('#case .case-head'));
     ['what', 'reaction', 'consequences', 'lesson'].forEach(k => { $('#c-' + k).textContent = c[k]; });
     const sig = $('#c-signals');
     c.keywords.forEach(w => sig.append(h('span', { text: w })));
@@ -893,6 +906,7 @@ if (page === 'case'){
     const score = x => (x.topic === c.topic ? 100 : 0) + x.keywords.filter(w => kw.has(norm(w))).length * 10 + (x.year - 2000) / 100;
     const rel = d.cases.filter(x => x.id !== c.id).sort((a, b) => score(b) - score(a)).slice(0, 3);
     rel.forEach(x => $('#r-grid').append(caseCard(x, d)));
+    metaFootnote($('#r-grid'));
     $('#related').hidden = !rel.length;
     $('#case').hidden = false;
     store.set('tt_last_case', c.id);
