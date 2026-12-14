@@ -2450,3 +2450,8 @@ body[data-page="home"] main h2 {
 .intro-copy h1{max-width:none}
 @media (max-width:860px){.intro-copy h1 .br-d,.br-d{display:none}}
 @media (min-width:861px){.intro-copy{max-width:1200px}.intro-copy h1{font-size:clamp(30px,3.9vw,56px);text-wrap:wrap}}
+
+/* 15.12: первый экран без картинки — заголовок, описание и кнопка по центру на светлом фоне */
+.intro{background:radial-gradient(60% 90% at 100% 0,rgba(229,55,43,.10),transparent 70%),linear-gradient(180deg,#F5F4F2,#EFEDEA);padding-block:clamp(48px,6vw,88px)}
+.intro-copy > p{max-width:36em;font-size:18px}
+.intro-actions p{font-size:13px;color:var(--muted)}
