@@ -343,21 +343,35 @@ if (page === 'home'){
     const C = ALL.filter(c => AVA.includes(c[3]));
     const track = document.createElement('div'); track.className = 'igc-track'; igc.append(track);
     const heart = '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.4-9.1C1.3 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.7 3.7 4.4 6.9-1.9 4.5-9.4 9.1-9.4 9.1z"/></svg>';
-    const add = c => {
+    /* новый комментарий приходит снизу «сейчас» и без лайков; те, что выше, стареют и набирают лайки.
+       c[4] — насколько комментарий «заходит»: от него зависит скорость роста лайков */
+    const paint = el => {
+      const age = +el.dataset.age, likes = +el.dataset.likes;
+      el.querySelector('.t').textContent = age ? age + ' мин' : 'сейчас';
+      el.querySelector('.l').textContent = likes ? String(likes) : '';
+    };
+    const add = (c, age = 0) => {
       const el = document.createElement('div'); el.className = 'cm';
-      el.innerHTML = `<img src="img/ava/${c[3]}.jpg" alt="" width="40" height="40" loading="lazy"><p><span class="u"></span><span class="x"></span> <span class="t"></span><span class="reply">Ответить</span></p><span>${heart}<span class="l">${c[4]}</span></span>`;
+      el.innerHTML = `<img src="img/ava/${c[3]}.jpg" alt="" width="40" height="40" loading="lazy"><p><span class="u"></span><span class="x"></span> <span class="t"></span><span class="reply">Ответить</span></p><span>${heart}<span class="l"></span></span>`;
       const img = el.querySelector('img'); img.onerror = () => { img.onerror = null; img.src = 'img/ava/none.svg'; };
-      el.querySelector('.u').textContent = c[0]; el.querySelector('.x').textContent = c[1]; el.querySelector('.t').textContent = c[2];
+      el.querySelector('.u').textContent = c[0]; el.querySelector('.x').textContent = c[1];
+      el.dataset.age = age; el.dataset.likes = Math.round(c[4] * age / 5); el.dataset.pop = c[4];
+      paint(el);
       track.append(el); while (track.children.length > 6) track.firstChild.remove();
     };
+    const grow = () => [...track.children].forEach(el => {
+      el.dataset.age = +el.dataset.age + 1;
+      el.dataset.likes = +el.dataset.likes + 1 + Math.floor(Math.random() * (+el.dataset.pop / 10));
+      paint(el);
+    });
     /* счётчик комментариев растёт вместе с лентой */
     const cnt = $('#igc-count'); let total = 248;
     const bump = () => { if (cnt){ total += 3 + Math.floor(Math.random() * 9); cnt.textContent = total; } };
     let i = 0, timer = null;
-    if (reduce){ C.slice(0, 5).forEach(add); $$('.cm', track).forEach(c => c.style.animation = 'none'); }
+    if (reduce){ C.slice(0, 5).forEach((c, k) => add(c, 5 - k)); $$('.cm', track).forEach(c => c.style.animation = 'none'); }
     else {
-      C.slice(0, 5).forEach(add); i = 5;
-      whenSeen(igc, () => { if (!timer) timer = setInterval(() => { add(C[i++ % C.length]); bump(); }, 2300); }, () => { clearInterval(timer); timer = null; });
+      C.slice(0, 5).forEach((c, k) => add(c, 5 - k)); i = 5;
+      whenSeen(igc, () => { if (!timer) timer = setInterval(() => { grow(); add(C[i++ % C.length]); bump(); }, 2300); }, () => { clearInterval(timer); timer = null; });
     }
   }
 
