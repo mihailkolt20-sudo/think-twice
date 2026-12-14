@@ -91,14 +91,14 @@ function caseCard(c, d){
   ]);
 }
 
-/* строка журнального указателя: номер, название, чем кончилось, кто и где, год и риск словом */
+/* строка журнального указателя: номер, название, чем кончилось, тип бренда, год */
 function caseRow(c, i){
   return h('li', {}, [h('a', { class: 'crow', href: 'case.html?id=' + encodeURIComponent(c.id) }, [
     h('span', { class: 'cr-n', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
     h('span', { class: 'cr-main' }, [
       h('span', { class: 'cr-title', text: c.title }),
       c.consequences ? h('span', { class: 'cr-end', text: c.consequences }) : null,
-      seps(h('span', { class: 'cr-meta' }), [c.brand, c.format, metaMark(c.channel)])
+      h('span', { class: 'cr-meta', text: c.brand })
     ]),
     h('span', { class: 'cr-year', text: isTypical(c) ? 'Типовая' : String(c.year) })
   ])]);
@@ -934,7 +934,7 @@ if (page === 'case'){
     topic.append('#' + c.topic.toLowerCase().replace(/\s+/g, '_'));
     $('#c-title').textContent = c.title;
     $('#c-brand').textContent = c.brand;
-    seps($('#c-meta'), [caseYear(c), c.country, c.format, metaMark(c.channel)]);
+    $('#c-meta').textContent = caseYear(c);
     ['what', 'reaction', 'consequences', 'lesson'].forEach(k => { $('#c-' + k).textContent = c[k]; });
     const sig = $('#c-signals');
     c.keywords.forEach(w => sig.append(h('span', { text: w })));
@@ -1025,9 +1025,8 @@ if (page === 'check'){
   form.addEventListener('submit', e => {
     e.preventDefault();
     const bad = [];
-    /* профиль необязателен: первую проверку можно пройти без него. Если начали заполнять — нужны три поля */
-    const touched = form.name.value.trim() || form.custom.value.trim() || $('input[name="age"]:checked, input[name="tone"]:checked, input[name="avoid"]:checked', form);
-    const useProfile = editProfile && touched;
+    /* профиль обязателен: без него разбор не учитывает бренд. Темы и свои слова — по желанию */
+    const useProfile = editProfile;
     if (useProfile) Object.keys(fields).forEach(k => {
       const ok = fields[k](); $('#f-' + k).classList.toggle('err', !ok); if (!ok) bad.push(k);
     });

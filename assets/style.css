@@ -2675,3 +2675,27 @@ body[data-page="case"] .case-side .signals-box h2{font-size:17px}
 .verdict > p{margin-top:var(--s3)}
 .verdict .btn{margin-top:var(--s5);width:100%;justify-content:space-between;white-space:nowrap;font-size:16px}
 @media (max-width:760px){.case-story li.cs-lesson{padding-left:var(--s3);grid-template-columns:41px minmax(0,1fr)}.case-story li.cs-lesson p{font-size:17px}}
+
+/* 15.12: вывод 04 — номера на одной линии с остальными, красная линия сверху вместо отступа */
+.case-story li.cs-lesson{margin-top:0;padding:var(--s5) 0;border-left:0;border-top:2px solid var(--red);grid-template-columns:72px minmax(0,1fr)}
+.case-story li:has(+ .cs-lesson){border-bottom:0}
+@media (max-width:760px){.case-story li.cs-lesson{padding:var(--s4) 0;grid-template-columns:44px minmax(0,1fr)}}
+body[data-page="case"] #c-meta{color:rgba(255,255,255,.6)}
+
+/* 15.12: анкета «О бренде» — вопросы под линиями, варианты прямоугольными кнопками, белые поля */
+body[data-page="check"] #pf-fields{gap:0}
+body[data-page="check"] #pf-fields > legend{margin-bottom:var(--s2)}
+body[data-page="check"] #pf-fields > .hint{margin-bottom:var(--s4)}
+body[data-page="check"] #pf-fields > .field{padding:var(--s5) 0;border-top:1px solid #E4E4E4;gap:var(--s3)}
+body[data-page="check"] #pf-fields label:not(.pill),body[data-page="check"] #pf-fields legend:not(.group > legend){font:600 16px/1.3 var(--sans);color:var(--ink)}
+body[data-page="check"] #pf-fields .field > .hint{margin:-6px 0 0;font-size:14px;color:var(--muted)}
+body[data-page="check"] #pf-fields .opt{margin-left:6px;font:400 14px/1 var(--sans);color:var(--muted)}
+body[data-page="check"] #pf-fields .pills{gap:8px}
+body[data-page="check"] #pf-fields .pill span{min-height:42px;padding:0 18px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px #D2D2D2;font:500 15px/1 var(--sans);color:var(--ink);transition:box-shadow .15s,background .15s}
+body[data-page="check"] #pf-fields .pill:hover span{box-shadow:inset 0 0 0 1px var(--ink)}
+body[data-page="check"] #pf-fields .pill input:checked + span{background:var(--ink);color:#fff;box-shadow:none}
+body[data-page="check"] #pf-fields .field.err .pill span{box-shadow:inset 0 0 0 1px var(--red)}
+body[data-page="check"] #pf-fields input[type="text"]{background:#fff;border:1px solid #D2D2D2;border-radius:10px;box-shadow:none}
+body[data-page="check"] #pf-fields input[type="text"]:focus{border-color:var(--ink)}
+body[data-page="check"] #pf-fields .own-words{display:grid;gap:var(--s2);margin-top:var(--s3)}
+body[data-page="check"] #pf-fields .own-words label{font-weight:500!important;font-size:15px!important;color:var(--text)!important}
