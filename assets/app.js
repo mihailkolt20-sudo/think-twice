@@ -1034,12 +1034,6 @@ if (page === 'home'){
     });
   }
 
-  const hist = store.get('tt_history') || [];
-  if (hist.length){
-    hist.slice(0, 3).forEach(x => $('#hist-list').append(historyCard(x)));
-    $('#home-history').hidden = false;
-  }
-
   /* «База пополняется»: сверху по очереди появляются кейсы из базы, начиная с самых новых */
   const feed = $('#base-feed');
   if (feed) loadCases().then(d => {

@@ -2214,3 +2214,12 @@ form{min-width:0}
 .risk.mid{color:#8A5E0A}
 .risk{font-size:max(12px,.8em)}
 .plans-3 .plan.best .plan-go,.plan.best .plan-go{background:#CC2E22}
+
+/* 15.12: текст главной кнопки по центру, стрелка у правого края */
+.hz-cta .btn-lime{position:relative;justify-content:center;padding-left:72px;padding-right:72px}
+.hz-cta .btn-lime .arr{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+@media (max-width:420px){.hz-cta .btn-lime{padding-left:var(--s4);padding-right:var(--s4)}}
+
+/* 15.12: нижний срез следующей секции не наезжает на содержимое: запас на диагональ */
+.slab:has(+ .slab){padding-bottom:184px}
+@media (max-width:760px){.slab:has(+ .slab){padding-bottom:150px}}
