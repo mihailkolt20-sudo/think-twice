@@ -2524,3 +2524,7 @@ body[data-page="home"]{--strip:100px}
 .all-cases{background:rgba(255,255,255,.06)}
 @media (max-width:540px){body[data-page="home"]{--strip:147px}}
 @media (max-width:860px){.intro{min-height:0;padding-top:48px}}
+
+/* 15.12: резкое фото первого экрана, на телефоне облегчённая копия */
+.intro{background-image:linear-gradient(180deg,rgba(20,8,9,.66),rgba(20,8,9,.52) 45%,rgba(20,8,9,.78)),url("../img/photos/hero.jpg");background-position:center 40%}
+@media (max-width:860px){.intro{background-image:linear-gradient(180deg,rgba(20,8,9,.66),rgba(20,8,9,.52) 45%,rgba(20,8,9,.78)),url("../img/photos/hero-m.jpg");background-position:center}}
