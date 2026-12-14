@@ -62,17 +62,14 @@ const riskBadge = (risk, cls = 'risk sm') => h('span', { class: cls + ' ' + (RIS
 const seps = (el, arr) => { el.textContent = ''; arr.filter(Boolean).forEach(t => el.append(h('span', { class: 'sep', text: String(t) }))); el.classList.add('seps'); return el; };
 
 /* Instagram и Facebook: звёздочка и сноска, как требует закон для упоминаний продуктов Meta */
-/* X (бывший Twitter) заблокирован в России: две звёздочки и своя строка сноски */
-const metaMark = t => String(t || '').replace(/\b(Instagram|Facebook)\b/g, '$1*').replace(/\b(X|Twitter)\b/g, '$1**');
+const metaMark = t => String(t || '').replace(/\b(Instagram|Facebook)\b/g, '$1*');
 const META_NOTE = '* Instagram и Facebook принадлежат компании Meta, которая признана экстремистской организацией и запрещена в России.';
-const X_NOTE = '** X (бывший Twitter) заблокирован в России с марта 2022 года.';
 function metaFootnote(box){
   if (!box) return;
   let n = box.nextElementSibling;
   if (!(n && n.classList.contains('meta-note'))){ n = h('div', { class: 'meta-note' }); box.after(n); }
   const t = box.textContent, lines = [];
-  if (/(Instagram|Facebook)\*(?!\*)/.test(t)) lines.push(META_NOTE);
-  if (/(X|Twitter)\*\*/.test(t)) lines.push(X_NOTE);
+  if (/(Instagram|Facebook)\*/.test(t)) lines.push(META_NOTE);
   n.textContent = '';
   lines.forEach(l => n.append(h('p', { text: l })));
   n.hidden = !lines.length;
