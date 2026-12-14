@@ -113,7 +113,13 @@ const LIMITS = {
   pro: { name: 'Pro', n: 100, days: 30 },
   max: { name: 'Max', n: 300, days: 30 }
 };
+/* без аккаунта — одна проверка, чтобы увидеть разбор; дальше регистрация и пробный Start */
+const GUEST_N = 1;
 function getSub(){
+  if (!store.get('tt_user')){
+    const used = (store.get('tt_history') || []).length;
+    return { plan: 'guest', name: 'Без регистрации', n: GUEST_N, used, expired: false, guest: true, left: Math.max(0, GUEST_N - used) };
+  }
   let s = store.get('tt_sub');
   if (!s || !LIMITS[s.plan]){ s = { plan: 'start', since: Date.now() }; store.set('tt_sub', s); }
   const L = LIMITS[s.plan];
@@ -701,7 +707,10 @@ if (page === 'result'){
   if (!post || !post.text){
     $('#analyzing').hidden = true; $('#empty').hidden = false; $('#r-title').textContent = 'Разбор поста';
   } else if (isNew && getSub().left <= 0){
-    $('#analyzing').hidden = true; $('#limit').hidden = false; $('#r-title').textContent = 'Проверки закончились';
+    $('#analyzing').hidden = true; $('#limit').hidden = false;
+    const g = getSub().guest;
+    $('#r-title').textContent = g ? 'Бесплатная проверка использована' : 'Проверки закончились';
+    $('#limit-guest').hidden = !g; $('#limit-paid').hidden = g;
   } else {
     /* база грузится, пока идёт анимация; если не загрузилась, разбор идёт по правилам */
     const base = loadCases().catch(() => null);
@@ -1209,6 +1218,7 @@ if (page === 'account'){
       store.set('tt_user', { name: acc.name, email: shown, at: Date.now() });
     }
     if (payPlan){ location.href = `checkout.html?plan=${payPlan}`; return; }
+    if (params.get('next') === 'result'){ location.href = 'result.html'; return; }
     lf.reset(); setVia(); show(); scrollTo(0, 0);
   });
   $('#logout').addEventListener('click', () => { store.set('tt_user', null); setMode('login'); show(); scrollTo(0, 0); });

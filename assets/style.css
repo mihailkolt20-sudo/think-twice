@@ -2248,3 +2248,4 @@ form{min-width:0}
 .pain .igc-head b{grid-column:1;display:inline-flex;align-items:baseline;gap:8px}
 .pain .igc-head small{display:none}
 .pain .igc-head b .igc-n{font-weight:400;color:#737373;font-variant-numeric:tabular-nums}
+.limit-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin-top:var(--s4)}
