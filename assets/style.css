@@ -2735,3 +2735,35 @@ body[data-page="check"] #pf-fields .own-words label{font-weight:500!important;fo
 #how .bs-panel .risk{font:700 18px/1.2 var(--sans)}
 /* 15.12: без точек и маркеров — уровень риска только цветом и жирным начертанием */
 .risk::before{content:none;display:none}
+
+/* 15.12: фильтр базы — «Что вы публикуете?» полосой-переключателем и три списка */
+body[data-page="cases"] .cat-layout{display:block}
+.cat-filters{margin-top:var(--s5)}
+.kind-h{margin:0 0 var(--s3);font:800 22px/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.seg{display:flex;gap:4px;width:fit-content;max-width:100%;padding:4px;border-radius:14px;box-shadow:inset 0 0 0 1px #D2D2D2;background:#fff}
+.seg label{position:relative;flex:none}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;font:600 15px/1 var(--sans);color:var(--text);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.seg label:hover span{color:var(--ink);background:#F2F2F2}
+.seg input:checked + span{background:var(--ink);color:#fff}
+.seg input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+.sel-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s4)}
+.sel{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 14px;border-radius:10px;box-shadow:inset 0 0 0 1px #D2D2D2;background:#fff;cursor:pointer}
+.sel:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.sel span{font-size:14px;color:var(--muted)}
+.sel select{min-height:40px;padding:0 30px 0 2px;border:0;background-color:transparent;box-shadow:none;font:600 15px/1 var(--sans);color:var(--ink);cursor:pointer}
+.sel select:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.found-row{margin-top:var(--s6)}
+.reset-link{padding:6px 0;border:0;background:none;font:600 15px/1 var(--sans);color:var(--red);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.reset-link:hover{color:var(--ink)}
+@media (max-width:760px){
+  .kind-h{font-size:19px}
+  .seg{width:auto;overflow-x:auto;margin:0 calc(-1 * var(--gutter));border-radius:0;box-shadow:none;padding:0 var(--gutter);background:none;scrollbar-width:none}
+  .seg span{min-height:40px;padding:0 16px;box-shadow:inset 0 0 0 1px #D2D2D2;font-size:14px}
+  .seg input:checked + span{box-shadow:none}
+  .sel-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sel-row .sel:first-child{grid-column:1 / -1}
+  .sel select{flex:1;min-width:0}
+  .found-row{margin-top:var(--s4)}
+}
+@media (max-width:760px){.sel-row .sel{min-width:0;overflow:hidden}.sel-row .sel select{width:100%;min-width:0;padding-right:24px}}

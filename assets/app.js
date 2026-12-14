@@ -860,70 +860,83 @@ if (page === 'result'){
 
 
 if (page === 'cases'){
-  const grid = $('#grid'), q = $('#q'), sort = $('#sort'), topicsBox = $('#topics');
-  const state = { topic: params.get('topic') || '', q: params.get('q') || '', sort: params.get('sort') || 'new' };
-  if (!['new', 'old', 'ru'].includes(state.sort)) state.sort = 'new';
-  q.value = state.q; sort.value = state.sort;
+  const grid = $('#grid'), q = $('#q'), sort = $('#sort'), topicSel = $('#topic'), where = $('#where'), kindBox = $('#kind');
+  /* «Что вы публикуете?»: форматы из базы, собранные в четыре понятные группы */
+  const kindOf = c => {
+    const f = norm(c.format);
+    if (/пост|репост|акци|сторис|рассылк|комментари|розыгрыш|конкурс/.test(f)) return 'post';
+    if (/товар|цена|подарок/.test(f)) return 'product';
+    if (/показ|интервью/.test(f)) return 'show';
+    return 'ads';
+  };
+  const pick = (v, ok, def) => ok.includes(v) ? v : def;
+  const state = {
+    kind: pick(params.get('kind') || '', ['', 'post', 'ads', 'product', 'show'], ''),
+    topic: params.get('topic') || '',
+    where: pick(params.get('where') || '', ['', 'ru', 'world'], ''),
+    q: params.get('q') || '',
+    sort: pick(params.get('sort') || 'new', ['new', 'old'], 'new')
+  };
+  q.value = state.q; sort.value = state.sort; where.value = state.where;
+  $$('input[name="kind"]', kindBox).forEach(r => { r.checked = r.value === state.kind; });
 
   const saveUrl = () => {
     const u = new URLSearchParams();
-    if (state.topic) u.set('topic', state.topic);
-    if (state.q) u.set('q', state.q);
+    ['kind', 'topic', 'where', 'q'].forEach(k => { if (state[k]) u.set(k, state[k]); });
     if (state.sort !== 'new') u.set('sort', state.sort);
     history.replaceState(null, '', 'cases.html' + (u.toString() ? '?' + u : ''));
   };
-
-  function pills(d){
-    topicsBox.textContent = '';
-    const make = (value, label, count) => {
-      const inp = h('input', { type: 'radio', name: 'topic', value });
-      inp.checked = state.topic === value;
-      inp.addEventListener('change', () => { state.topic = value; saveUrl(); render(); });
-      return h('label', { class: 'pill' }, [inp, h('span', {}, [label, h('small', { text: String(count) })])]);
-    };
-    topicsBox.append(make('', 'Все темы', d.cases.length));
-    d.topics.forEach(t => topicsBox.append(make(t.name, t.name, t.count)));
-  }
 
   function render(){
     const d = casesData;
     const words = norm(state.q).split(/\s+/).filter(Boolean);
     let list = d.cases.filter(c => {
+      if (state.kind && kindOf(c) !== state.kind) return false;
       if (state.topic && c.topic !== state.topic) return false;
+      if (state.where === 'ru' && c.country !== 'Россия') return false;
+      if (state.where === 'world' && c.country === 'Россия') return false;
       if (!words.length) return true;
       const hay = norm([c.brand, c.title, c.what, c.topic, c.country, c.format, c.channel, c.keywords.join(' ')].join(' '));
       return words.every(w => hay.includes(w));
     });
-    list = list.slice().sort((a, b) => state.sort === 'old' ? isTypical(a) - isTypical(b) || a.year - b.year
-      : state.sort === 'ru' ? ((b.country === 'Россия') - (a.country === 'Россия')) || byNew(a, b)
-      : byNew(a, b));
+    list = list.slice().sort((a, b) => state.sort === 'old' ? isTypical(a) - isTypical(b) || a.year - b.year : byNew(a, b));
     grid.textContent = '';
     grid.removeAttribute('aria-busy');
     list.forEach((c, i) => grid.append(caseRow(c, i)));
     grid.hidden = !list.length;
     metaFootnote(grid);
     $('#empty').hidden = !!list.length;
-    $('#found').textContent = list.length ? 'Найдено: ' + plural(list.length, 'кейс', 'кейса', 'кейсов') : 'Ничего не найдено';
+    $('#found').textContent = list.length ? 'Найдено: ' + plural(list.length, 'история', 'истории', 'историй') : 'Ничего не найдено';
+    $('#reset-top').hidden = !(state.kind || state.topic || state.where || state.q);
   }
 
   let t;
   q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { state.q = q.value.trim(); saveUrl(); render(); }, 150); });
   q.addEventListener('keydown', e => { if (e.key === 'Enter') q.blur(); });
+  kindBox.addEventListener('change', e => { state.kind = e.target.value; saveUrl(); render(); });
+  topicSel.addEventListener('change', () => { state.topic = topicSel.value; saveUrl(); render(); });
+  where.addEventListener('change', () => { state.where = where.value; saveUrl(); render(); });
   sort.addEventListener('change', () => { state.sort = sort.value; saveUrl(); render(); });
-  $('#reset').addEventListener('click', () => {
-    state.topic = ''; state.q = ''; q.value = '';
-    $$('input[name="topic"]', topicsBox).forEach(i => { i.checked = i.value === ''; });
-    saveUrl(); render(); q.focus();
-  });
+  const reset = () => {
+    Object.assign(state, { kind: '', topic: '', where: '', q: '' });
+    q.value = ''; topicSel.value = ''; where.value = '';
+    $$('input[name="kind"]', kindBox).forEach(r => { r.checked = r.value === ''; });
+    saveUrl(); render();
+  };
+  $('#reset').addEventListener('click', () => { reset(); q.focus(); });
+  $('#reset-top').addEventListener('click', reset);
 
   async function start(){
     $('#error').hidden = true; grid.hidden = false;
     try {
       const d = await loadCases();
       if (state.topic && !d.topics.some(x => x.name === state.topic)) state.topic = '';
-      pills(d); render();
+      topicSel.length = 1;
+      d.topics.forEach(x => topicSel.append(h('option', { value: x.name, text: x.name.charAt(0).toLowerCase() + x.name.slice(1) })));
+      topicSel.value = state.topic;
+      render();
     } catch (e) {
-      grid.hidden = true; $('#error').hidden = false; $('#found').textContent = ' ';
+      grid.hidden = true; $('#error').hidden = false; $('#found').textContent = ' ';
     }
   }
   $('#retry').addEventListener('click', start);
