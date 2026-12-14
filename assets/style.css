@@ -2789,3 +2789,5 @@ body[data-page="cases"] .cat-layout{display:block}
   background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.08) 30%,rgba(255,255,255,.38) 50%,rgba(255,255,255,.08) 70%,transparent 100%);
   transform:translateX(-120%) skewX(-12deg);animation:ctaScan 4.8s cubic-bezier(.45,0,.25,1) 1.6s infinite}
 @media (prefers-reduced-motion:reduce){#hz-cta .btn::after{animation:none;display:none}}
+/* 15.12: верхний комментарий не обрезается полосой — плавно уходит под шапку */
+.igc-list{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 64px);mask-image:linear-gradient(to bottom,transparent 0,#000 64px)}
