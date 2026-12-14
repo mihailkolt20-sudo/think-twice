@@ -2231,3 +2231,14 @@ form{min-width:0}
 
 /* разделитель в строках «2025 | Россия | Пост | Telegram»: тонкая черта вместо точки */
 .seps .sep + .sep::before{content:"";display:inline-block;width:1px;height:.85em;margin:0 .55em;background:currentColor;opacity:.35;vertical-align:-.08em}
+
+/* 15.12: окно комментариев — счётчик на одной линии с заголовком, лайки ровной колонкой под сердцем */
+.pain .igc-head{grid-template-columns:1fr auto 1fr;align-items:center;column-gap:8px;padding-left:18px;padding-right:18px}
+.pain .igc-head .igc-grab{grid-column:1 / -1}
+.pain .igc-head b{grid-column:2;line-height:1.2}
+.pain .igc-head small{position:static;grid-column:3;justify-self:end;line-height:1.2;font-variant-numeric:tabular-nums}
+.cm > span:last-child{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cm > span:last-child svg{margin-top:4px}
+.cm .l{min-height:1.2em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pain .cm{grid-template-columns:40px minmax(0,1fr) 32px}
+@media (max-width:760px){.pain .cm{grid-template-columns:32px minmax(0,1fr) 30px;gap:10px;padding:10px 12px}.pain .cm img{width:32px;height:32px}}
