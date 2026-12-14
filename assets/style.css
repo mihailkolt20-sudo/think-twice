@@ -2228,3 +2228,6 @@ form{min-width:0}
 .meta-note{margin-top:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--r-m);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;line-height:1.45;color:var(--muted)}
 .meta-note[hidden]{display:none}
 .case-head + .meta-note{margin:var(--s3) 0 var(--s5)}
+
+/* разделитель в строках «2025 | Россия | Пост | Telegram»: тонкая черта вместо точки */
+.seps .sep + .sep::before{content:"";display:inline-block;width:1px;height:.85em;margin:0 .55em;background:currentColor;opacity:.35;vertical-align:-.08em}

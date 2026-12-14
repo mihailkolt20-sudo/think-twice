@@ -58,6 +58,9 @@ const caseYear = c => isTypical(c) ? 'Типовая ситуация' : String(
 const caseRef = c => isTypical(c) ? 'типовая ситуация' : c.year;
 const byNew = (a, b) => isTypical(a) - isTypical(b) || b.year - a.year;
 const riskBadge = (risk, cls = 'risk sm') => h('span', { class: cls + ' ' + (RISK_CLASS[norm(risk)] || 'mid') }, [h('i'), h('span', { text: (risk || 'Средний') + ' риск' })]);
+/* части строки («2025», «Россия», «Пост») разделяются тонкой чертой в CSS, без точек */
+const seps = (el, arr) => { el.textContent = ''; arr.filter(Boolean).forEach(t => el.append(h('span', { class: 'sep', text: String(t) }))); el.classList.add('seps'); return el; };
+
 /* Instagram и Facebook: звёздочка и сноска, как требует закон для упоминаний продуктов Meta */
 const metaMark = t => String(t || '').replace(/\b(Instagram|Facebook)\b/g, '$1*');
 const META_NOTE = '* Instagram и Facebook принадлежат компании Meta, которая признана экстремистской организацией и запрещена в России.';
@@ -75,7 +78,7 @@ function caseCard(c, d){
   return h('a', { class: 'ccard cc2', href: 'case.html?id=' + encodeURIComponent(c.id) }, [
     h('div', { class: 'cc-head' }, [
       h('span', { class: 'cc-ava', 'aria-hidden': 'true', text: ava }),
-      h('span', { class: 'cc-who' }, [h('b', { text: c.brand }), h('small', { text: [c.format, metaMark(c.channel)].filter(Boolean).join(' · ') })]),
+      h('span', { class: 'cc-who' }, [h('b', { text: c.brand }), seps(h('small'), [c.format, metaMark(c.channel)])]),
       h('span', { class: 'cc-year' + (isTypical(c) ? ' typ' : ''), text: isTypical(c) ? 'типовая' : String(c.year) })
     ]),
     h('h3', { text: c.title }),
@@ -237,7 +240,7 @@ if (page === 'home'){
       { kind: 'Пост в ленту', what: 'поста', name: 'tkan.studio', ava: 't', small: 'черновик', photo: 'fabric-denim', tag: 'осень–зима', poster: 'Новая<br>коллекция',
         pre: 'Новая коллекция ', old: 'для тех, кто <span class="hl">следит за собой</span>', bad: 'следит за собой', neu: 'уже на сайте', post: '. Размеры XS–M.',
         risk: 'high', why: 'Фразу прочитают как упрёк тем, у кого размер больше M.', kase: 'Похожий случай в базе: бренд спортивной одежды, 2013' },
-      { kind: 'Реклама у блогера', what: 'рекламы', name: 'marina.daily', ava: 'm', small: 'реклама · tkan.studio', photo: 'fabric-sage', tag: 'промокод MARINA', poster: 'Летний<br>гардероб',
+      { kind: 'Реклама у блогера', what: 'рекламы', name: 'marina.daily', ava: 'm', small: 'реклама tkan.studio', photo: 'fabric-sage', tag: 'промокод MARINA', poster: 'Летний<br>гардероб',
         pre: 'Собрала образы на лето. ', old: '<span class="hl">Минус размер — минус комплексы</span>', bad: 'Минус размер — минус комплексы', neu: 'Лёгкие ткани и свободный крой', post: '. Промокод MARINA.',
         risk: 'high', why: 'Фраза связывает размер тела с комплексами и задевает тех, кто не худеет к лету.', kase: 'Похожий случай в базе: бренд спортивного питания, 2015' },
       { kind: 'Акция в рассылке', what: 'рассылки', name: 'tkan.studio', ava: 't', small: 'рассылка', photo: 'fabric-camel', tag: 'до 8 марта', poster: '−20%<br>к 8 Марта',
@@ -893,7 +896,7 @@ if (page === 'case'){
     topic.append('#' + c.topic.toLowerCase().replace(/\s+/g, '_'));
     $('#c-title').textContent = c.title;
     $('#c-brand').textContent = c.brand;
-    $('#c-meta').textContent = [caseYear(c), c.country, c.format, metaMark(c.channel)].filter(Boolean).join(' · ');
+    seps($('#c-meta'), [caseYear(c), c.country, c.format, metaMark(c.channel)]);
     metaFootnote($('#case .case-head'));
     ['what', 'reaction', 'consequences', 'lesson'].forEach(k => { $('#c-' + k).textContent = c[k]; });
     const sig = $('#c-signals');
@@ -933,7 +936,7 @@ if (page === 'check'){
   };
   if (saved){
     fillProfile(saved);
-    $('#pf-sum-text').textContent = [saved.name, saved.age, saved.tone].filter(Boolean).join(' · ');
+    seps($('#pf-sum-text'), [saved.name, saved.age, saved.tone]);
     pfSum.hidden = false; pfFields.hidden = true;
     $('#text-legend').textContent = 'Текст поста';
   }
@@ -1201,7 +1204,7 @@ if (page === 'account'){
   if (payPlan){
     if (store.get('tt_user')){ location.replace(`checkout.html?plan=${payPlan}`); return; }
     const P = PLANS[payPlan], note = $('#auth-plan');
-    note.innerHTML = `<b>Тариф ${P.name} · ${P.sum} в месяц.</b> После регистрации перейдём к оплате.`;
+    note.innerHTML = `<b>Тариф ${P.name}, ${P.sum} в месяц.</b> После регистрации перейдём к оплате.`;
     note.hidden = false;
   }
 
