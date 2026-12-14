@@ -2783,3 +2783,9 @@ body[data-page="cases"] .cat-layout{display:block}
 }
 @media (min-width:961px) and (max-width:1360px){.top .nav{gap:2px}.top .nav a{padding:10px 12px}}
 @media (min-width:961px){.top .nav{position:static;transform:none;margin:0 auto}}
+/* 15.12: сканирующая полоса вернулась на главную кнопку первого экрана (после смены разметки отвалилась) */
+#hz-cta .btn{position:relative;overflow:hidden;isolation:isolate}
+#hz-cta .btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.08) 30%,rgba(255,255,255,.38) 50%,rgba(255,255,255,.08) 70%,transparent 100%);
+  transform:translateX(-120%) skewX(-12deg);animation:ctaScan 4.8s cubic-bezier(.45,0,.25,1) 1.6s infinite}
+@media (prefers-reduced-motion:reduce){#hz-cta .btn::after{animation:none;display:none}}
