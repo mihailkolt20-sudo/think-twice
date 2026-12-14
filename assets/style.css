@@ -2733,3 +2733,5 @@ body[data-page="check"] #pf-fields .own-words label{font-weight:500!important;fo
 @media (max-width:900px){.bs-tabs{grid-template-columns:1fr 1fr}.bs-demo{min-height:0;padding:var(--s5)!important}}
 @media (max-width:540px){.bs-tabs{grid-template-columns:1fr}}
 #how .bs-panel .risk{font:700 18px/1.2 var(--sans)}
+/* 15.12: без точек и маркеров — уровень риска только цветом и жирным начертанием */
+.risk::before{content:none;display:none}
