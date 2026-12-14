@@ -2199,3 +2199,10 @@ form{min-width:0}
 
 /* 15.12: у шкалы нет «зелёного света»: нижний край серый — бот не нашёл слов, но смысл проверяет человек */
 .meter{background:linear-gradient(90deg,#CFCBC4,var(--risk-mid) 50%,var(--risk-high))}
+
+/* сброс по телефону: второй шаг — код из СМС и новый пароль */
+.auth:not([data-mode="code"]) .only-code{display:none}
+.auth[data-mode="code"] .seg,.auth[data-mode="code"] #f-ulogin,.auth[data-mode="code"] .only-login,.auth[data-mode="code"] .only-reg,.auth[data-mode="code"] .only-auth,.auth[data-mode="code"] .only-reset{display:none}
+#ucode{letter-spacing:.4em;font-variant-numeric:tabular-nums}
+.auth[data-mode="code"] #f-upass,.auth[data-mode="code"] #f-ulogin{display:none}
+#login-sub .nw{white-space:nowrap}

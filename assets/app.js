@@ -1292,13 +1292,27 @@ if (page === 'account'){
   const TITLES = {
     login: ['Вход', '', 'Войти'],
     reg: ['Регистрация', '', 'Зарегистрироваться'],
-    reset: ['Восстановление пароля', 'Укажите телефон или почту, на которые зарегистрирован аккаунт. Пришлём ссылку для нового пароля.', 'Сбросить пароль']
+    reset: ['Восстановление пароля', '', 'Сбросить пароль'],
+    code: ['Новый пароль', '', 'Сохранить пароль']
+  };
+  /* сброс пароля: на почту — ссылка, на телефон — код в СМС и новый пароль здесь же */
+  const RESET = {
+    phone: ['Укажите телефон, на который зарегистрирован аккаунт. Пришлём код в СМС.', 'Получить код'],
+    email: ['Укажите почту, на которую зарегистрирован аккаунт. Пришлём ссылку для сброса пароля.', 'Сбросить пароль']
+  };
+  let resetKey = '', resetShown = '';
+  const resetText = () => {
+    if (lf.dataset.mode !== 'reset') return;
+    const [sub, btn] = RESET[via()];
+    $('#login-sub').textContent = sub; $('#login-sub').hidden = false; $('#auth-btn').textContent = btn;
   };
   const setMode = m => {
     lf.dataset.mode = m; msg('');
     $('#login-h').textContent = TITLES[m][0]; $('#login-sub').textContent = TITLES[m][1]; $('#login-sub').hidden = !TITLES[m][1]; $('#auth-btn').textContent = TITLES[m][2];
     lf.upass.autocomplete = m === 'reg' ? 'new-password' : 'current-password';
     $$('.field', lf).forEach(f => f.classList.remove('err'));
+    if (m === 'code'){ $('#login-sub').innerHTML = 'Отправили код на номер <span class="nw"></span>.'; $('#login-sub .nw').textContent = resetShown; $('#login-sub').hidden = false; lf.ucode.value = ''; lf.unew.value = ''; }
+    resetText();
   };
   const setVia = () => {
     const ph = via() === 'phone', inp = lf.ulogin;
@@ -1307,6 +1321,7 @@ if (page === 'account'){
     inp.placeholder = ph ? '+7 (___) ___-__-__' : 'name@brand.ru'; inp.value = '';
     $('#ulogin-err').textContent = ph ? 'Введите номер полностью: 10 цифр после +7.' : 'Проверьте почту: в ней должны быть @ и домен.';
     $('#f-ulogin').classList.remove('err');
+    resetText();
   };
   $$('input[name="via"]', lf).forEach(r => r.addEventListener('change', () => { setVia(); lf.ulogin.focus(); }));
   lf.ulogin.addEventListener('input', () => { if (via() === 'phone') lf.ulogin.value = phoneMask(lf.ulogin.value); });
@@ -1318,10 +1333,12 @@ if (page === 'account'){
   }));
   const lchecks = {
     uname: () => lf.dataset.mode !== 'reg' || lf.uname.value.trim().length > 0,
-    ulogin: () => via() === 'phone' ? digits(lf.ulogin.value).length === 11 : emailOk(lf.ulogin.value.trim()),
+    ulogin: () => lf.dataset.mode === 'code' || (via() === 'phone' ? digits(lf.ulogin.value).length === 11 : emailOk(lf.ulogin.value.trim())),
+    ucode: () => lf.dataset.mode !== 'code' || /^\d{4}$/.test(lf.ucode.value.trim()),
+    unew: () => { const v = lf.unew.value; return lf.dataset.mode !== 'code' || (v.length >= 8 && /\d/.test(v) && /[a-zа-яё]/i.test(v)); },
     upass: () => {
       const v = lf.upass.value, m = lf.dataset.mode;
-      if (m === 'reset') return true;
+      if (m === 'reset' || m === 'code') return true;
       if (m === 'login'){ $('#upass-err').textContent = 'Введите пароль.'; return v.length > 0; }
       $('#upass-err').textContent = 'Пароль слишком простой: нужно 8 символов, хотя бы одна буква и одна цифра.';
       return v.length >= 8 && /\d/.test(v) && /[a-zа-яё]/i.test(v);
@@ -1337,9 +1354,18 @@ if (page === 'account'){
     const m = lf.dataset.mode, key = loginKey(), all = accounts(), acc = all[key];
     const shown = via() === 'phone' ? lf.ulogin.value : key;
     if (m === 'reset'){
-      msg(via() === 'phone'
-        ? `Если аккаунт с номером ${shown} есть, мы отправим на него СМС со ссылкой.`
-        : `Если аккаунт ${shown} есть, мы отправим письмо со ссылкой. Проверьте и папку «Спам».`, true);
+      if (via() === 'phone'){ resetKey = key; resetShown = shown; setMode('code'); lf.ucode.focus(); return; }
+      msg(`Если аккаунт ${shown} есть, мы отправим письмо со ссылкой. Проверьте и папку «Спам».`, true);
+      return;
+    }
+    if (m === 'code'){
+      /* прототип: СМС не уходит, подходит любой код из 4 цифр */
+      const acc2 = all[resetKey];
+      if (!acc2){ msg('Аккаунт с этим номером не найден. Проверьте номер или зарегистрируйтесь.'); return; }
+      acc2.pass = await hash(resetKey + ':' + lf.unew.value); store.set('tt_accounts', all);
+      store.set('tt_user', { name: acc2.name, email: resetShown, at: Date.now() });
+      if (payPlan){ location.href = `checkout.html?plan=${payPlan}`; return; }
+      lf.reset(); setMode('login'); setVia(); show(); scrollTo(0, 0);
       return;
     }
     const ph = await hash(key + ':' + lf.upass.value);

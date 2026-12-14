@@ -14,7 +14,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=120">
+<link rel="stylesheet" href="assets/style.css?v=122">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="account">
@@ -63,6 +63,17 @@
           <a class="auth-forgot only-login" href="#" data-go="reset">Забыли пароль?</a>
           <span class="msg-err" id="upass-err">Введите пароль.</span>
         </div>
+        <div class="field only-code" id="f-ucode">
+          <label for="ucode">Код из СМС <i class="req" aria-hidden="true">*</i></label>
+          <input id="ucode" name="ucode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="____">
+          <span class="msg-err">Введите 4 цифры из СМС.</span>
+        </div>
+        <div class="field only-code" id="f-unew">
+          <label for="unew">Новый пароль <i class="req" aria-hidden="true">*</i></label>
+          <div class="pw"><input id="unew" name="unew" type="password" autocomplete="new-password" minlength="8"><button class="pw-eye" type="button" aria-label="Показать пароль" data-eye><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+          <span class="hint">Не меньше 8 символов, буквы и цифры.</span>
+          <span class="msg-err">Пароль слишком простой: нужно 8 символов, хотя бы одна буква и одна цифра.</span>
+        </div>
         <p class="auth-msg" id="auth-msg" role="status" hidden></p>
         <button class="btn btn-lime auth-btn" type="submit" id="auth-btn">Войти</button>
         <p class="su-legal only-reg">Нажимая на кнопку «Зарегистрироваться», вы соглашаетесь на обработку ваших <a href="politika.html">персональных данных</a> и принимаете <a href="oferta.html">пользовательское соглашение</a> и <a href="politika.html">политику конфиденциальности</a>.</p>
@@ -70,6 +81,7 @@
         <div class="auth-links only-reg only-reset">
           <span>Уже есть аккаунт? <a href="#" data-go="login">Войти</a></span>
         </div>
+        <p class="auth-links only-code"><span>Не пришла СМС? <a href="#" data-go="reset">Отправить код ещё раз</a></span></p>
       </form>
       <div class="auth-foot">
         <a href="politika.html">Политика конфиденциальности</a>
@@ -216,6 +228,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=74"></script>
+<script src="assets/app.js?v=76"></script>
 </body>
 </html>
