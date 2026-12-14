@@ -191,60 +191,6 @@ if (page === 'home'){
     new IntersectionObserver(es => es.forEach(en => en.isIntersecting ? start() : stop && stop()), { threshold: th }).observe(el);
   };
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  const typeInto = async (el, text, speed = 55, alive = () => true) => {
-    el.textContent = '';
-    for (const ch of text){ if (!alive()) return; el.textContent += ch; el.scrollTop = el.scrollHeight; await wait(speed); }
-  };
-
-  /* Переписка в стиле Telegram: проигрывает сценарий по кругу, пока чат на экране */
-  function tgChat(feed, steps, { status, field, loopPause = 2600, watch, statusClock } = {}){
-    if (!feed) return;
-    /* часы чата: каждый круг начинается в 12:41, минута прибавляется после сообщения пользователя; часы в строке состояния идут так же */
-    let minute = 41;
-    const now = () => `12:${String(minute).padStart(2, '0')}`;
-    const tick = () => { minute++; if (statusClock) statusClock.textContent = now(); };
-    const clock = () => now();
-    const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-8.6C1 9 3 5 6.6 5c2 0 3.4 1.1 5.4 3 2-1.9 3.4-3 5.4-3C21 5 23 9 21.3 12.4 19 16.6 12 21 12 21z" fill="#E5372B"/></svg>';
-    let run = 0, active = false;
-    const row = (cls, inner) => {
-      const r = document.createElement('div'); r.className = 'tg-row ' + cls; r.innerHTML = inner; feed.append(r);
-      while (feed.children.length > 14) feed.firstChild.remove();
-      return r;
-    };
-    const bubble = s => s.me
-      ? `<div class="tg-out">${s.me}<span class="tg-time">${clock()}</span></div>`
-      : `<div class="tg-in">${s.bot}<span class="tg-time">${clock()}</span></div>` + (s.kb ? `<div class="tg-kb">${s.kb.map(k => `<span>${k}</span>`).join('')}</div>` : '');
-    const play = async id => {
-      const ok = () => active && id === run;
-      while (ok()){
-        minute = 41; if (statusClock) statusClock.textContent = now(); feed.textContent = ''; row('date', '<span class="tg-date">Сегодня</span>');
-        for (const s of steps){
-          if (!ok()) return;
-          if (s.me){
-            if (field){ field.classList.add('typed'); const plain = s.me.replace(/<[^>]+>/g, ''); await typeInto(field, plain, Math.max(6, Math.min(28, 2400 / plain.length)), ok); await wait(250); field.textContent = 'Сообщение'; field.classList.remove('typed'); if (!ok()) return; }
-            row('me', bubble(s)); await wait(700);
-          } else if (s.typing){
-            const t = row('', '<div class="tg-typing"><i></i><i></i><i></i></div>');
-            if (status){ status.textContent = 'печатает…'; status.classList.add('typing-now'); }
-            await wait(s.typing); t.remove(); if (!ok()) return; tick();
-            if (status){ status.textContent = 'бот'; status.classList.remove('typing-now'); }
-          } else if (s.bot){ row('', bubble(s)); await wait(s.hold || 1600); }
-          else if (s.press != null){
-            const kbs = feed.querySelectorAll('.tg-kb'), kb = kbs[kbs.length - 1];
-            const b = kb && kb.children[s.press]; if (b){ b.classList.add('press'); await wait(450); b.classList.remove('press'); }
-            if (s.say){ row('me', bubble({ me: s.say })); } await wait(600);
-          } else if (s.react){
-            for (let k = 0; k < 4; k++){ const r = document.createElement('span'); r.className = 'tg-react'; r.innerHTML = HEART; r.style.right = (20 + k * 20) + 'px'; r.style.setProperty('--rot', (k % 2 ? -12 : 12) + 'deg'); feed.parentElement.append(r); setTimeout(() => r.remove(), 1900); await wait(200); }
-            await wait(1400);
-          }
-        }
-        await wait(loopPause);
-      }
-    };
-    if (reduce){ steps.filter(s => s.me || s.bot).forEach(s => row(s.me ? 'me' : '', bubble(s))); $$('.tg-row', feed).forEach(r => r.style.animation = 'none'); return; }
-    whenSeen(watch || feed, () => { if (!active){ active = true; play(++run); } }, () => { active = false; run++; }, .25);
-  }
-
   /* Одна сцена, как у ChatPlace: черновик → кнопка «Проверить» → заставка → разговор с ботом → исправленный пост */
   /* кнопка в шапке не спорит с главной: появляется, когда красная кнопка ушла с экрана */
   const topCta = $('.top-cta'), heroCta = $('#hz-cta .btn');
@@ -401,159 +347,8 @@ if (page === 'home'){
     }
   }
 
-  /* 2. Разбор в Telegram: живой разговор с ИИ-ботом */
-  tgChat($('#tg-feed'), [
-    { me: 'Привет! Проверь, пожалуйста, текст для поста. Хотим выложить в пятницу: «Объёмные свитеры, в которых даже ты будешь выглядеть стройнее. Успей до выходных!»' },
-    { typing: 1100 },
-    { bot: 'Привет! Смотрю текст с учётом профиля tkan.studio: тон дерзкий, аудитория женщины 22–35, тему тела и размера вы избегаете.', hold: 1500 },
-    { typing: 1600 },
-    { bot: '<span class="risk high"><i></i>Высокий риск</span><br>«Даже ты будешь выглядеть стройнее» звучит как намёк, что с фигурой читательницы что-то не так. Такие фразы часто разбирают в комментариях.<br><br>Похожий кейс из базы: бренд женской одежды, почти 900 комментариев.<br><br>Можно так: «Объёмные свитеры, в которых тепло до самой весны. Успей до выходных!»', hold: 2600 },
-    { me: 'Поняла, спасибо! А если оставить дерзко: «Свитеры, в которых не стыдно проспать будильник. Успей до выходных!»' },
-    { typing: 1300 },
-    { bot: '<span class="risk low"><i></i>Низкий риск</span><br>Так хорошо: дерзко, но без намёков на внешность. Можно публиковать.', hold: 1400 },
-    { react: true }
-  ], { status: $('#tg-status'), field: $('#tg-field'), watch: $('.phone'), statusClock: $('#tg-clock') });
-
-  /* Первый запуск бота: приветствие → что умеет → просьба заполнить профиль → вопросы */
-  tgChat($('#onb-feed'), [
-    { me: '/start' },
-    { typing: 800 },
-    { bot: 'Привет! Я Think Twice. Проверяю посты, рекламу и акции до публикации и показываю риск: низкий, средний или высокий.', hold: 1600 },
-    { bot: 'Чтобы проверка учитывала ваш бренд, ответьте на четыре вопроса. Это займёт минуту.', kb: ['Заполнить профиль бренда'], hold: 1200 },
-    { press: 0 },
-    { bot: 'Как называется бренд?', hold: 700 },
-    { me: 'tkan.studio' },
-    { bot: 'Кто ваша аудитория?', hold: 700 },
-    { me: 'женщины 22–35' },
-    { bot: 'Какой у вас тон?', kb: ['Спокойный', 'Дерзкий', 'Премиальный'], hold: 900 },
-    { press: 1, say: 'Дерзкий' },
-    { bot: 'Каких тем избегаете?', hold: 700 },
-    { me: 'тело и размер, политика' },
-    { typing: 700 },
-    { bot: 'Готово, профиль сохранён. Присылайте пост на проверку.', hold: 1600 }
-  ], { loopPause: 2400 });
-
-  /* 3. Правило: строки загораются по очереди */
-  const rules = $$('#rules-list .rule');
-  if (rules.length){
-    if (reduce) rules.forEach(r => r.classList.add('in'));
-    else whenSeen($('#rules-list'), () => rules.forEach((r, k) => setTimeout(() => r.classList.add('in'), 200 + k * 350)), null, .4);
-  }
-
-  /* 4. Что можно проверить: пункты переключаются сами, пока на них не нажали */
-  const kinds = $('#kinds');
-  if (kinds){
-    const items = $$('.kind', kinds), shots = $$('.kshot'), DUR = 5000; let cur = 0, t = null, onScreen = false, hold = false;
-    const show = n => {
-      cur = n;
-      items.forEach((it, k) => { const on = k === n; it.classList.toggle('is-active', on); $('.kind-head', it).setAttribute('aria-expanded', on);
-        const bar = $('.kind-bar i', it); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; });
-      shots.forEach((s, k) => s.classList.toggle('is-active', k === n));
-    };
-    const tick = () => { clearTimeout(t); if (reduce || !onScreen || hold) return; t = setTimeout(() => { show((cur + 1) % items.length); tick(); }, DUR); };
-    items.forEach((it, k) => $('.kind-head', it).addEventListener('click', () => { show(k); tick(); }));
-    kinds.parentElement.addEventListener('mouseenter', () => { hold = true; kinds.classList.add('paused'); clearTimeout(t); });
-    kinds.parentElement.addEventListener('mouseleave', () => { hold = false; kinds.classList.remove('paused'); show(cur); tick(); });
-    if (reduce) kinds.classList.add('paused');
-    whenSeen(kinds, () => { onScreen = true; show(cur); tick(); }, () => { onScreen = false; clearTimeout(t); });
-  }
-
-  /* 5. Ленты с типами ошибок едут вместе с прокруткой, в разные стороны */
   /* бегущая строка на первом экране: идёт всегда, копия ленты нужна, чтобы шов не был виден */
   $$('.run-track, .sf-track').forEach(t => { t.innerHTML += t.innerHTML; });
-
-  const belts = $$('.belt-row');
-  if (belts.length && !reduce){
-    let raf = 0;
-    const move = () => {
-      raf = 0;
-      belts.forEach(b => {
-        const r = b.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
-        const p = (innerHeight - r.top) / (innerHeight + r.height);
-        const span = b.scrollWidth - innerWidth;
-        const x = +b.dataset.dir < 0 ? -p * span * .6 : -span * .6 + p * span * .6;
-        b.style.transform = `translate3d(${x}px,0,0)`;
-      });
-    };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
-    addEventListener('resize', move); move();
-  }
-
-  /* 6. Живые карточки «Особенности» */
-  // правка: фраза зачёркивается и заменяется
-  const fix = $('.demo-fix');
-  if (fix){
-    const bad = $('.fx-bad', fix), nw = $('.fx-new', fix); let alive = false, id = 0;
-    const loop = async my => {
-      while (alive && my === id){
-        fix.classList.remove('fixed'); bad.className = 'fx-bad'; nw.textContent = '';
-        await wait(1200); bad.classList.add('cut'); await wait(900); bad.classList.add('gone');
-        await typeInto(nw, nw.dataset.text, 60, () => alive && my === id); fix.classList.add('fixed'); await wait(2600);
-      }
-    };
-    if (reduce){ bad.classList.add('cut', 'gone'); nw.textContent = nw.dataset.text; fix.classList.add('fixed'); }
-    else whenSeen(fix, () => { if (!alive){ alive = true; loop(++id); } }, () => { alive = false; id++; });
-  }
-  // тон бренда: переключатель как в настройках, меняется только по нажатию
-  const tone = $('#demo-tone');
-  if (tone){
-    const btns = $$('.seg button', tone), risk = $('.tone-out .risk', tone), why = $('.tone-why', tone);
-    const STATES = [
-      ['high', 'Высокий риск', 'для строгого тона слишком напористо'],
-      ['mid', 'Средний риск', 'напористо, лучше согласовать'],
-      ['low', 'Низкий риск', 'в рамках дерзкого тона бренда']
-    ];
-    const set = n => {
-      btns.forEach((x, k) => x.setAttribute('aria-pressed', String(k === n)));
-      const [c, name, text] = STATES[n];
-      risk.className = 'risk ' + c; risk.innerHTML = `<i></i>${name}`; why.textContent = text;
-    };
-    btns.forEach((x, k) => x.addEventListener('click', () => set(k)));
-    set(0);
-  }
-
-  // история проверок: обычный список, как в кабинете
-  const list = $('#demo-list');
-  if (list){
-    const ROWS = [['Сегодня', 'Новая коллекция уже на сайте', 'low', 'Низкий'], ['Сегодня', 'Скидка для тех, кто влез в джинсы', 'high', 'Высокий'],
-                  ['Вчера', 'Знакомьтесь, новое лицо бренда', 'mid', 'Средний'], ['3 дек', 'Базовые футболки снова в наличии', 'low', 'Низкий']];
-    ROWS.forEach(([d, t, c, n]) => {
-      const row = document.createElement('div');
-      row.className = 'lrow'; row.innerHTML = `<small></small><span></span><span class="risk ${c}"><i></i>${n}</span>`;
-      row.children[0].textContent = d; row.children[1].textContent = t;
-      list.append(row);
-    });
-  }
-  // отчёт: полосы растут при появлении
-  const bars = $('.demo-bars');
-  if (bars) whenSeen(bars, () => bars.classList.add('on'), null, .5);
-
-  /* вкладки «как работает» */
-  const tabs = $$('[role="tab"]');
-  const select = t => {
-    tabs.forEach(x => {
-      const on = x === t;
-      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
-      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-    });
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
-    t.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus();
-    });
-  });
-
-  /* липкая кнопка на телефоне: видна, когда кнопки первого экрана и финала не на экране */
-  const sticky = $('#sticky-cta');
-  if (sticky && 'IntersectionObserver' in window){
-    const seen = new Map();
-    const upd = () => sticky.classList.toggle('show', ![...seen.values()].some(Boolean));
-    const io = new IntersectionObserver(es => { es.forEach(en => seen.set(en.target, en.isIntersecting)); upd(); });
-    [$('#hero-cta'), $('.final .actions')].forEach(el => el && io.observe(el));
-  }
 }
 
 /* =====================================================================
@@ -626,7 +421,7 @@ const RULES = [
     note: 'В профиле бренда аудитория — дети и родители. Взрослый, откровенный тон в таком канале выглядит неуместно.',
     fix: 'Перепишите пост нейтрально: про удобство, материал и повод, без «взрослых» слов.' },
   { id: 'swear', avoid: '', level: 3, type: 'Мат и грубость',
-    words: ['^хуй', '^хуе', '^хуё', '^нахуй', '^охуе', '^охуи', 'пизд', '^бля', '^ебат', '^ебан', '^ебал', '^ебу', '^ёб', '^еб$', '^заеб', '^заёб', '^выеб', '^уеб', '^уёб', '^долбое', '^долбоё', '^нахер', '^похер', '^хер$', '^херн', '^сука$', '^суки$', '^сучк', '^мудак', '^мудил', '^гандон', '^говн', '^дерьм', '^срать', '^сраный', '^сраная', '^ссать', '^ссыкл', '^пидор', '^пидар', '^педик', '^дебил', '^идиот', '^кретин', '^тупая$', '^тупой$', '^тупые$', '^тупица', '^дура$', '^дуры$', '^дурак', '^урод$', '^уроды$', '^отстой', '^овца$', '^овцы$', '^шмар', '^чмо$', '^чмошн', '^зашквар', '^похуй', '^пох$', '^нихуя', '^нихуе', '^хуйн', '^хуев', '^хуя', '^хули', '^хуил', '^охуен', '^ахуе', '^пиздат', '^пиздюк', '^ебл', '^ебн', '^ебись', '^ебуч', '^ебуч', '^ебаш', '^ёбан', '^ёбну', '^ебну', '^съеб', '^съёб', '^отъеб', '^наеб', '^наёб', '^проеб', '^проёб', '^въеб', '^доеб', '^доёб', '^поеб', '^поёб', '^разъеб', '^разъёб', '^переёб', '^уёбищ', '^уебищ', '^ебанат', '^ебанько', '^ёпт', '^епт', '^ёпэрэсэтэ', '^ёперный', '^бляд', '^блят', '^блин нахер', '^манда$', '^мандавош', '^залуп', '^жоп', '^срач', '^обосра', '^обоср', '^усра', '^насра', '^засра', '^засранец', '^засранк', '^высер', '^хрена$', '^хреново', '^охренел', '^охренен', '^охрене', '^задрот', '^мудозвон', '^мудачь', '^пидр', '^пидрил', '^пидорас', '^гомик', '^гомосек', '^суку$', '^сукой$', '^сучар', '^сучий', '^сучье', '^сучонок', '^ссыкун', '^ссанин', '^говнюк', '^говняш', 'х*й', 'х**', 'п*зд', 'п**д', 'п***', 'бл*', 'бл**', 'е*ать', 'е**ть', 'ё*', 'н*хуй', 'х*р', '^fuck', '^f*ck', '^fck', '^shit', '^bitch', '^wtf$', '^asshole', '^motherfuck', '^dick$', '^cunt', '^whore', '^slut'],
+    words: ['^хуй', '^хуе', '^хуё', '^нахуй', '^охуе', '^охуи', 'пизд', '^бля', '^ебат', '^ебан', '^ебал', '^ебу', '^ёб', '^еб$', '^заеб', '^заёб', '^выеб', '^уеб', '^уёб', '^долбое', '^долбоё', '^нахер', '^похер', '^хер$', '^херн', '^сука$', '^суки$', '^сучк', '^мудак', '^мудил', '^гандон', '^говн', '^дерьм', '^срать', '^сраный', '^сраная', '^ссать', '^ссыкл', '^пидор', '^пидар', '^педик', '^дебил', '^идиот', '^кретин', '^тупая$', '^тупой$', '^тупые$', '^тупица', '^дура$', '^дуры$', '^дурак', '^урод$', '^уроды$', '^отстой', '^овца$', '^овцы$', '^шмар', '^чмо$', '^чмошн', '^зашквар', '^похуй', '^пох$', '^нихуя', '^нихуе', '^хуйн', '^хуев', '^хуя', '^хули', '^хуил', '^охуен', '^ахуе', '^пиздат', '^пиздюк', '^ебл', '^ебн', '^ебись', '^ебуч', '^ебуч', '^ебаш', '^ёбан', '^ёбну', '^ебну', '^съеб', '^съёб', '^отъеб', '^наеб', '^наёб', '^проеб', '^проёб', '^въеб', '^доеб', '^доёб', '^поеб', '^поёб', '^разъеб', '^разъёб', '^переёб', '^уёбищ', '^уебищ', '^ебанат', '^ебанько', '^ёпт', '^епт', '^ёпэрэсэтэ', '^ёперный', '^бляд', '^блят', '^блин нахер', '^манда$', '^мандавош', '^залуп', '^жоп', '^срач', '^обосра', '^обоср', '^усра', '^насра', '^засра', '^засранец', '^засранк', '^высер', '^хрена$', '^хреново', '^охренел', '^охренен', '^охрене', '^задрот', '^мудозвон', '^мудачь', '^пидр', '^пидрил', '^пидорас', '^гомик', '^гомосек', '^суку$', '^сукой$', '^сучар', '^сучий', '^сучье', '^сучонок', '^ссыкун', '^ссанин', '^говнюк', '^говняш', 'х*й', 'х**', 'п*зд', 'п**д', 'п***', 'бл*', 'бл**', 'е*ать', 'е**ть', 'ё*', 'н*хуй', 'х*р', '^fuck', '^f*ck', '^fck', '^shit', '^bitch', '^wtf$', '^asshole', '^motherfuck', '^dick$', '^cunt', '^whore', '^slut', '^охрени', '^охрене', '^хренов', '^пипец', '^блать', '^блеать', '^бляат'],
     note: 'В посте мат или грубое слово. Его заметят сразу, а рекламу с нецензурными словами запрещает закон.',
     fix: 'Уберите грубое слово. Эмоцию можно передать без него: «очень», «наконец-то», «вот это да».' },
   { id: 'insult', avoid: '', level: 3, type: 'Оскорбление',
@@ -642,7 +437,7 @@ const RULES = [
     kase: ['Похожие истории в базе', 'Бренды извинялись и удаляли посты, где покупательниц называли грубыми словами даже в шутку.'],
     fix: 'Уберите слово про людей. Говорите о вещи и о том, кому она подойдёт, без оценки человека.' },
   { id: 'ability', avoid: 'body', level: 3, type: 'Насмешка над болезнью или инвалидностью',
-    words: ['^даун$', '^дауны', '^дауна$', '^аутист', '^шизик', '^шиза$', '^психушк', '^псих$', '^психи$', '^психопат', '^калек', '^инвалидк', '^убогий', '^убогая', '^недоразвит', '^умственно отстал', '^дцп', '^олигофрен', '^припадочн', '^контуженн', '^слепой что ли', '^глухой что ли', '^лечиться надо', 'как шизофреник', 'биполярочк', 'депрессивн', '^депрессия$', '^депрессию$', '^депрессии$', '^паническ', '^окр$', '^рпп$', '^булими', '^самоповрежд', '^порезы$'],
+    words: ['^даун$', '^дауны', '^дауна$', '^аутист', '^шизик', '^шиза$', '^психушк', '^псих$', '^психи$', '^психопат', '^калек', '^инвалидк', '^убогий', '^убогая', '^недоразвит', '^умственно отстал', '^дцп', '^олигофрен', '^припадочн', '^контуженн', '^слепой что ли', '^глухой что ли', '^лечиться надо', 'как шизофреник', 'биполярочк', 'депрессивн', '^депрессия$', '^депрессию$', '^депрессии$', '^паническ', '^окр$', '^рпп$', '^булими', '^самоповрежд', '^порезы$', 'лучше психотерапевта', 'лучше психолога', 'вместо психотерапевта', 'вместо психолога', 'дешевле психотерапевта'],
     note: 'Слово про болезнь, психическое здоровье или инвалидность. В шутке или как «модное» слово оно задевает тех, кто с этим живёт.',
     fix: 'Уберите диагноз из шутки и рекламы. Если тема важна для бренда, говорите о ней серьёзно и проверьте текст у специалиста.' },
   { id: 'drugs', avoid: '', level: 2, kids: true, type: 'Алкоголь, наркотики, курение',
@@ -724,25 +519,42 @@ const stem = w => { const n = norm(w).trim(); return n.length > 4 ? n.slice(0, M
 /* «^» в начале слова правила: совпадение только с начала слова («^войн» не найдёт «двойной»).
    «$» в конце: слово должно на этом закончиться («^секс$» не найдёт «сексуальное») */
 const LETTER = /[\p{L}\d]/u;
-function findRanges(text, words){
-  const low = norm(text), out = [];
+/* обход фильтра: «пи3дец», «е6ать», «xуй» латиницей, «с*ка». Замена буква в букву, поэтому позиции совпадают с исходным текстом */
+const LOOK = { a: 'а', c: 'с', e: 'е', o: 'о', p: 'р', x: 'х', y: 'у', k: 'к', m: 'м', t: 'т', h: 'н', b: 'в', u: 'и', '3': 'з', '6': 'б', '0': 'о', '4': 'ч', '@': 'а', '$': 'с' };
+const deobf = low => low.replace(/[aceopxykmthbu3604@$]/g, ch => LOOK[ch]);
+function scan(text, low, words, out, starOk){
   let first = null;
   words.forEach(w => {
     let nw = norm(w);
     const head = nw.startsWith('^'), tail = nw.endsWith('$') && nw.length > 1;
     nw = nw.replace(/^\^/, '').replace(/\$$/, '');
     if (!nw) return;
-    let i = low.indexOf(nw);
-    while (i !== -1){
-      if ((head && i > 0 && LETTER.test(low[i - 1])) || (tail && LETTER.test(low[i + nw.length] || ''))){ i = low.indexOf(nw, i + 1); continue; }
+    const hits = [];
+    if (starOk){
+      /* звёздочка в тексте вместо буквы; нужно не меньше трёх настоящих букв */
+      const rx = new RegExp([...nw].map(ch => ch === '*' ? '\\*' : '(?:' + ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '|\\*)').join(''), 'g');
+      let m; while ((m = rx.exec(low))){ if (!m[0].includes('*') || m[0].replace(/\*/g, '').length >= Math.min(3, nw.replace(/\*/g, '').length)) hits.push(m.index); rx.lastIndex = m.index + 1; }
+    } else { let i = low.indexOf(nw); while (i !== -1){ hits.push(i); i = low.indexOf(nw, i + nw.length); } }
+    hits.forEach(i => {
+      if ((head && i > 0 && LETTER.test(low[i - 1]) && low[i - 1] !== '*') || (tail && LETTER.test(low[i + nw.length] || ''))) return;
       let a = i, b = i + nw.length;
-      while (a > 0 && /[\p{L}\d-]/u.test(text[a - 1])) a--;
-      while (b < text.length && /[\p{L}\d-]/u.test(text[b])) b++;
+      while (a > 0 && /[\p{L}\d*-]/u.test(text[a - 1])) a--;
+      while (b < text.length && /[\p{L}\d*-]/u.test(text[b])) b++;
       out.push([a, b]); if (first == null) first = text.slice(a, b);
-      i = low.indexOf(nw, i + nw.length);
-    }
+    });
   });
-  return { ranges: out, first };
+  return first;
+}
+function findRanges(text, words){
+  const low = norm(text), out = [];
+  let first = scan(text, low, words, out, false);
+  const alt = deobf(low);
+  if (alt !== low || low.includes('*')){
+    const f2 = scan(text, alt, words, out, low.includes('*'));
+    if (first == null) first = f2;
+  }
+  const seen = new Set();
+  return { ranges: out.filter(r => { const k = r.join(':'); if (seen.has(k)) return false; seen.add(k); return true; }), first };
 }
 
 /* Умная проверка: правила + сверка со словами-сигналами кейсов из базы.
@@ -800,16 +612,6 @@ function analyze(text, profile, base){
     }).filter(x => x.kws.length >= 2 || (x.kws.length >= 1 && hits.length && topics.has(x.c.topic)))
       .sort((a, b) => b.score - a.score || byNew(a.c, b.c))
       .slice(0, 2);
-    const strong = cases.find(x => x.kws.length >= 2);
-    if (strong){
-      const f = findRanges(text, strong.kws.map(stem));
-      ranges.push(...f.ranges);
-      if (!hits.length) hits.push({
-        id: 'base', type: 'Похоже на историю из базы', found: f.first, level: 2, avoided: false,
-        note: `Слова ${strong.kws.map(w => '«' + w + '»').join(', ')} уже звучали в похожей истории из базы (${strong.c.brand.toLowerCase()}, ${caseRef(strong.c)}). Подписчики могут прочитать пост так же.`,
-        fix: strong.c.lesson
-      });
-    }
   }
 
   ranges.sort((x, y) => x[0] - y[0]);

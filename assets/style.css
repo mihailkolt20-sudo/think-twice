@@ -2206,3 +2206,11 @@ form{min-width:0}
 #ucode{letter-spacing:.4em;font-variant-numeric:tabular-nums}
 .auth[data-mode="code"] #f-upass,.auth[data-mode="code"] #f-ulogin{display:none}
 #login-sub .nw{white-space:nowrap}
+
+/* 15.12: контраст по WCAG AA (4,5:1). Белый текст на красном — красный темнее; метки риска темнее и не мельче 12 px */
+.btn-main,.btn-lime,.plan.best .plan-tag,.tk-tag,.bc-logo.tkan{background:#CC2E22}
+.btn-main:hover,.btn-lime:hover{background:var(--red-dark)}
+.risk.high{color:#C42B20}
+.risk.mid{color:#8A5E0A}
+.risk{font-size:max(12px,.8em)}
+.plans-3 .plan.best .plan-go,.plan.best .plan-go{background:#CC2E22}
