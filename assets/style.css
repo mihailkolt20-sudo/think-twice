@@ -2455,3 +2455,10 @@ body[data-page="home"] main h2 {
 .intro{background:radial-gradient(60% 90% at 100% 0,rgba(229,55,43,.10),transparent 70%),linear-gradient(180deg,#F5F4F2,#EFEDEA);padding-block:clamp(48px,6vw,88px)}
 .intro-copy > p{max-width:36em;font-size:18px}
 .intro-actions p{font-size:13px;color:var(--muted)}
+
+/* 15.12: в полосе только «100+» и «Вся база»; текст кнопки первого экрана ровно по центру */
+.case-strip-inner{grid-template-columns:1fr auto}
+.intro-actions .btn{position:relative;justify-content:center;padding-left:64px;padding-right:64px}
+.intro-actions .btn span{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+@media (max-width:540px){.case-strip-inner{grid-template-columns:1fr auto;align-items:center}.all-cases{justify-self:end}.intro-actions .btn{padding-left:52px;padding-right:52px}.intro-actions .btn span{right:8px}}
+@media (max-width:540px){.case-strip-inner{grid-template-columns:1fr}.all-cases{justify-self:start}}
