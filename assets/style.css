@@ -2429,3 +2429,24 @@ body[data-page="home"] main h2 {
 .cbox{box-shadow:inset 0 0 0 1px var(--line)}
 .pill span{background:var(--bg);box-shadow:inset 0 0 0 1.5px #CFC8BD;color:var(--ink)}
 .pill input:checked + span{background:var(--ink);color:#fff;box-shadow:none}
+
+/* 15.12: смешанный первый экран — заголовок и кнопка по центру, пример проверки широкой карточкой под ними */
+.intro-grid{grid-template-columns:1fr;justify-items:center;gap:clamp(28px,3.5vw,48px);text-align:center}
+.intro-copy{max-width:980px}
+.intro-copy h1{font-size:clamp(28px,4.4vw,62px);line-height:1.06}
+.intro-copy h1 span{display:inline}
+.intro-copy > p{margin-left:auto;margin-right:auto;max-width:44ch}
+.intro-actions{justify-items:center}
+.post-example{width:100%;max-width:1080px;min-height:0;padding:72px 28px 28px;text-align:left}
+.post-example > img{object-position:center 40%}
+@media (min-width:861px){
+  .post-example figcaption{display:grid;grid-template-columns:1.25fr 1fr 1fr;column-gap:28px;align-items:start}
+  .post-meta{grid-column:1 / -1}
+  .post-example figcaption > p{margin:0}
+  .post-reason,.post-fix{border-top:0;padding:0 0 0 28px;border-left:1px solid var(--line)}
+  .post-reason{font-size:15px;align-self:stretch}
+}
+@media (max-width:860px){.intro-copy h1{font-size:clamp(24px,7.4vw,42px)}.post-example{padding:84px 12px 12px}}
+.intro-copy h1{max-width:none}
+@media (max-width:860px){.intro-copy h1 .br-d,.br-d{display:none}}
+@media (min-width:861px){.intro-copy{max-width:1200px}.intro-copy h1{font-size:clamp(30px,3.9vw,56px);text-wrap:wrap}}
