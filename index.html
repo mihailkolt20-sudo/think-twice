@@ -23,7 +23,7 @@
 <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=158">
+<link rel="stylesheet" href="assets/style.css?v=160">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="home">
@@ -121,21 +121,24 @@
           <p class="sr">Пример по кругу для трёх форматов: пост в ленту, реклама у блогера, акция в рассылке. Каждый черновик получает разбор с рискованной фразой и правку, после правки риск низкий.</p>
         </div>
       </div>
-        <div class="how-brand">
-          <div class="hb-text"><h3>Учитывает ваш бренд</h3><p>Одна и та же фраза одному бренду подходит, другому вредит.</p></div>
-          <div class="bc-demo">
-            <p class="bc-post">«Пальто, ради которого не жалко слить всю зарплату»</p>
-            <div class="bc-pair">
-              <div class="bc-brand">
-                <p class="bc-name"><span class="bc-logo tkan" aria-hidden="true">tkan</span><span><b>tkan.studio</b><small>Тон: дерзкий</small><small>Аудитория: 18–24</small></span></p>
-                <span class="risk none">Подходит бренду</span>
-                <p class="bc-why">Сленг в духе бренда: аудитория сама так говорит.</p>
-              </div>
-              <div class="bc-brand">
-                <p class="bc-name"><span class="bc-logo nord" aria-hidden="true">N</span><span><b>Nord Atelier</b><small>Тон: премиальный</small><small>Аудитория: 35–44, 45+</small></span></p>
-                <span class="risk mid"><i></i>Средний риск</span>
-                <p class="bc-why">«Слить зарплату» звучит несолидно для покупателей старше <span class="nw">35 лет</span>.</p>
-              </div>
+        <div class="how-brand bs" id="brand-switch">
+          <div class="hb-text">
+            <h3>Учитывает ваш бренд</h3>
+            <p>Одна и та же фраза одному бренду подходит, другому вредит. Выберите бренд.</p>
+            <div class="bs-tabs" role="group" aria-label="Профиль бренда">
+              <button type="button" class="bs-tab" data-b="0" aria-pressed="true"><span class="bc-logo tkan" aria-hidden="true">tkan</span><span><b>tkan.studio</b><small>дерзкий, 18–24</small></span></button>
+              <button type="button" class="bs-tab" data-b="1" aria-pressed="false"><span class="bc-logo nord" aria-hidden="true">N</span><span><b>Nord Atelier</b><small>премиальный, 35–44, 45+</small></span></button>
+            </div>
+          </div>
+          <div class="bc-demo bs-demo" data-state="0" aria-live="polite">
+            <p class="bs-post">«Пальто, ради которого не жалко <mark>слить всю зарплату</mark>»</p>
+            <div class="bs-panel" data-b="0">
+              <span class="risk none">Подходит бренду</span>
+              <p class="bc-why">Сленг в духе бренда: аудитория 18–24 сама так говорит.</p>
+            </div>
+            <div class="bs-panel" data-b="1" hidden>
+              <span class="risk mid">Средний риск</span>
+              <p class="bc-why">«Слить зарплату» звучит несолидно для премиального бренда и покупателей старше <span class="nw">35 лет</span>.</p>
             </div>
           </div>
         </div>
@@ -216,6 +219,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=89"></script>
+<script src="assets/app.js?v=90"></script>
 </body>
 </html>

@@ -2700,3 +2700,36 @@ body[data-page="check"] #pf-fields input[type="text"]:focus{border-color:var(--i
 body[data-page="check"] #pf-fields .own-words{display:grid;gap:var(--s2);margin-top:var(--s3)}
 body[data-page="check"] #pf-fields .own-words label{font-weight:500!important;font-size:15px!important;color:var(--text)!important}
 
+
+/* 15.12: ярлык риска — жирный текст с цветной точкой, без капса и рамки */
+.risk,#how .risk{gap:8px;padding:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;text-transform:none;letter-spacing:0;font-weight:700}
+.risk i{display:none!important}
+.risk::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%;background:currentColor}
+.risk.none,.risk.low,#how .risk.low{color:#1F7A45}
+.risk.mid{color:#A8690A}
+.risk.high{color:#C42B20}
+.report .verdict-top .risk{font-size:24px}
+
+/* 15.12: «Учитывает ваш бренд» — переключатель профиля, фраза меняет оценку */
+.bs-tabs{display:grid;gap:10px;margin-top:var(--s5)}
+.bs-tab{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #D2D2D2;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:box-shadow .2s,background .2s,color .2s}
+.bs-tab:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.bs-tab b{display:block;font-size:16px}
+.bs-tab small{display:block;margin-top:2px;font-size:14px;color:var(--muted);transition:color .2s}
+.bs-tab .bc-logo{width:40px;height:40px}
+.bs-tab[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.bs-tab[aria-pressed="true"] small{color:rgba(255,255,255,.7)}
+.bs-tab[aria-pressed="true"] .bc-logo.nord{box-shadow:none}
+.bs-tab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.bs-demo{display:grid;align-content:center;gap:var(--s4);min-height:300px;padding:var(--s7) var(--s6)!important}
+.bs-post{margin:0;font:800 clamp(24px,2.6vw,34px)/1.2 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.bs-post mark{color:inherit;background:linear-gradient(transparent 62%,var(--hl,#BFE5CC) 62%);transition:background .5s var(--ease)}
+.bs-demo[data-state="1"] .bs-post mark{--hl:#F7D99A}
+.bs-panel{display:grid;gap:var(--s2);animation:bsIn .45s var(--ease)}
+.bs-panel .risk{justify-self:start;margin:0;font-size:18px}
+.bs-panel .bc-why{margin:0;font-size:17px;line-height:1.45}
+@keyframes bsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bs-panel{animation:none}.bs-post mark{transition:none}}
+@media (max-width:900px){.bs-tabs{grid-template-columns:1fr 1fr}.bs-demo{min-height:0;padding:var(--s5)!important}}
+@media (max-width:540px){.bs-tabs{grid-template-columns:1fr}}
+#how .bs-panel .risk{font:700 18px/1.2 var(--sans)}
