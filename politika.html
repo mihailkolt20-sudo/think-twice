@@ -34,6 +34,7 @@
     <h1>Обработка данных</h1>
     <div class="form" style="gap:16px">
       <p><b>Что хранит сайт.</b> Профиль бренда и текст поста, которые вы ввели на этом сайте, хранятся только в вашем браузере. На сервер они не отправляются.</p>
+      <p><b>Аккаунт.</b> Имя, телефон или почта, пароль, тариф и история проверок тоже хранятся только в этом браузере. Пароль хранится не открытым текстом, а в виде хеша. На другом устройстве аккаунта не будет.</p>
       <p><b>Оплата.</b> Email нужен, чтобы прислать чек. Он передаётся платёжному сервису вместе с суммой. Данные карты вводятся на странице платёжного сервиса, сайт их не получает. Это требование закона о персональных данных (152-ФЗ).</p>
       <p><b>Как удалить.</b> Очистите данные сайта в настройках браузера или нажмите кнопку ниже.</p>
       <div class="form-actions"><button class="btn btn-ghost" type="button" id="wipe">Удалить мои данные с этого устройства</button></div>
@@ -43,7 +44,7 @@
 </main>
 <script>
 document.getElementById('wipe').addEventListener('click', () => {
-  try { ['tt_profile','tt_post','tt_plan','tt_buyer','tt_paid'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  try { Object.keys(localStorage).filter(k => k.startsWith('tt_')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
   window.name = '';
   document.getElementById('wiped').hidden = false;
 });

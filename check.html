@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Проверить пост. Think Twice</title>
-<meta name="description" content="Расскажите о бренде и вставьте текст поста. Бот сверит его с базой реальных кейсов и покажет риск.">
+<meta name="description" content="Расскажите о бренде и вставьте текст поста. Сервис сверит его с базой реальных кейсов и покажет риск.">
 <meta property="og:title" content="Think Twice. Проверка постов до публикации">
 <meta property="og:image" content="https://mihailkolt20-sudo.github.io/think-twice/og.png">
 <meta name="apple-mobile-web-app-title" content="Think Twice">
@@ -37,10 +37,10 @@
     <div class="steps" aria-hidden="true"><span class="now"></span><span></span></div>
     <p class="step-label">Шаг 1 из 2</p>
     <h1>Проверить пост</h1>
-    <p class="sub">Расскажите о бренде и вставьте текст. Бот сверит его с базой реальных кейсов.</p>
+    <p class="sub">Расскажите о бренде и вставьте текст. Сервис сверит его с базой реальных кейсов.</p>
 
     <!-- пришли из карточки кейса -->
-    <div class="banner" id="from-case" hidden><span><b>Сравним с кейсом «<span id="fc-name"></span>».</b> Бот проверит ваш пост на этот риск и на все остальные. <a id="fc-link" href="cases.html">Открыть кейс</a></span></div>
+    <div class="banner" id="from-case" hidden><span><b>Сравним с кейсом «<span id="fc-name"></span>».</b> Сервис проверит ваш пост на этот риск и на все остальные. <a id="fc-link" href="cases.html">Открыть кейс</a></span></div>
     <div class="banner" id="recheck" hidden><span><b>Проверяем снова.</b> Поправьте текст и отправьте ещё раз.</span></div>
 
     <form class="form" id="check-form" novalidate>
@@ -52,11 +52,11 @@
 
       <fieldset class="group" id="pf-fields">
         <legend>1. О бренде</legend>
-        <p class="hint">Необязательно. Бот запомнит ответы и учтёт их в каждом разборе.</p>
+        <p class="hint">Необязательно. Сервис запомнит ответы и учтёт их в каждом разборе.</p>
         <div class="field" id="f-name">
           <label for="name">Название бренда</label>
           <input id="name" name="name" type="text" autocomplete="organization" placeholder="Например, tkan.studio" maxlength="40" aria-describedby="name-err">
-          <span class="msg-err" id="name-err">Напишите название. Бот подставит его в разбор.</span>
+          <span class="msg-err" id="name-err">Напишите название. Сервис подставит его в разбор.</span>
         </div>
 
         <fieldset class="field" id="f-age">
@@ -104,7 +104,7 @@
           <span class="counter" id="text-count">0 из 2000</span>
         </div>
         <div class="field">
-          <span class="hint">Нет своего текста? Возьмите пример: в трёх из четырёх есть ошибка, посмотрите, что найдёт бот.</span>
+          <span class="hint">Нет своего текста? Возьмите пример: в трёх из четырёх есть ошибка, посмотрите, что найдёт сервис.</span>
           <div class="examples">
             <button type="button" data-ex="0">Новая коллекция</button>
             <button type="button" data-ex="1">Лицо бренда</button>
