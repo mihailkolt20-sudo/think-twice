@@ -2423,7 +2423,6 @@ body[data-page="home"] main h2 {
 .nav a[aria-current="page"]{font-weight:500}
 
 /* контраст: фон теплее и темнее, у белых карточек видна рамка, на наведении красная */
-:root{--bg:#E8E4DD;--line:#CFC8BD;--muted:#5C5C5C}
 .ccard{border-color:var(--line)}
 .ccard:hover{border-color:var(--red);box-shadow:0 14px 30px -22px rgba(61,13,16,.45)}
 .cbox{box-shadow:inset 0 0 0 1px var(--line)}
