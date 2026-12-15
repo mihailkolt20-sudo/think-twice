@@ -1524,15 +1524,5 @@ if (page === 'support'){
     topics.hidden = !!words.length;
     empty.hidden = !words.length || best > 0;
   });
-  const form = $('#hc-form'), need = $('#hc-need');
-  if (form){
-    form.addEventListener('change', () => { need.textContent = $('input[name=topic]:checked', form).dataset.need; });
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const r = $('input[name=topic]:checked', form);
-      const body = 'Здравствуйте!\n\nМой вопрос:\n\n\nПрикладываю: ' + r.dataset.need + '.\n';
-      location.href = 'mailto:thinktwice.help@gmail.com?subject=' + encodeURIComponent(r.value + '. Think Twice') + '&body=' + encodeURIComponent(body);
-    });
-  }
 }
 })();

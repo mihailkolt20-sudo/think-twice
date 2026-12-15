@@ -2966,3 +2966,17 @@ body[data-page="cases"] .found-row{margin-top:var(--s4);padding-bottom:var(--s3)
 @media (max-width:900px){.help-topic{padding-bottom:22px}.help-topic .ht-go{top:26px;bottom:auto;right:24px}.help-topic h2{margin-top:16px}}
 /* 15.12: в панели помощи своё фото — вязаные свитера, не повтор главной */
 .help-hero::before{background-image:url("../img/photos/sweaters.jpg");background-position:center;filter:brightness(.62) saturate(.8)}
+
+/* 15.12: «Не нашли ответ?» — четыре строки-ссылки вместо вкладок и кнопки; строка чернеет при наведении */
+.hc-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hc-rows li{border-bottom:1px solid var(--line)}
+.hc-row{position:relative;display:block;padding:18px 56px 18px 16px;margin:0 -16px;border-radius:14px;color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.hc-row b{display:block;font:700 18px/1.3 var(--sans)}
+.hc-row span{display:block;margin-top:4px;font-size:15px;line-height:1.4;color:var(--muted);transition:color .2s}
+.hc-row i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font:600 20px/1 var(--sans);font-style:normal;transition:transform .2s}
+.hc-row:hover{background:var(--ink);color:#fff}
+.hc-row:hover span{color:rgba(255,255,255,.72)}
+.hc-row:hover i{transform:translate(4px,-50%)}
+.hc-row:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hc-text .hc-time{margin-top:10px;font-size:15px;color:var(--muted)}
+@media (max-width:540px){.hc-row{margin:0 -8px;padding:16px 44px 16px 8px}.hc-row i{right:10px}.hc-row b{font-size:17px}}
