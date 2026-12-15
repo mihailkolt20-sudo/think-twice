@@ -253,7 +253,7 @@ if (page === 'home'){
 
   /* «100+»: цифра досчитывает от 0 до 100, «+» появляется последним */
   const num = $('#hz-num');
-  if (num && !reduce) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  if (num && !reduce) (document.fonts ? document.fonts.load('750 58px Unbounded', '0123456789+').catch(() => {}).then(() => document.fonts.ready) : Promise.resolve()).then(() => {
     /* ширину меряем после загрузки шрифта, иначе цифра сдвигает вёрстку */
     const n = $('.hz-n', num);
     num.style.width = num.offsetWidth + 'px';
@@ -262,7 +262,7 @@ if (page === 'home'){
     const tick = t => {
       const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       n.textContent = String(Math.round(e * 100));
-      if (k < 1) requestAnimationFrame(tick); else num.classList.remove('counting');
+      if (k < 1) requestAnimationFrame(tick); else { num.classList.remove('counting'); num.style.width = ''; }
     };
     requestAnimationFrame(tick);
   });
@@ -1489,6 +1489,49 @@ if (page === 'checkout'){
         btn.classList.remove('loading'); $('.pay-label', btn).textContent = `Оплатить ${P.sum}`;
         $('#co-fail').hidden = false; $('#co-fail').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       }
+    });
+  }
+}
+
+/* ---------- Помощь: поиск по вопросам, темы открывают ответ, обращение письмом ---------- */
+if (page === 'support'){
+  const q = $('#help-q'), topics = $('#help-topics'), groups = $$('.help-group'), empty = $('#help-empty');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const norm = t => t.toLowerCase().replace(/ё/g, 'е');
+  const openQ = id => {
+    const d = document.getElementById(id);
+    if (!d || d.tagName !== 'DETAILS') return;
+    d.open = true;
+    d.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  };
+  $$('[data-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', '#' + a.dataset.open); openQ(a.dataset.open); }));
+  if (location.hash) openQ(location.hash.slice(1));
+  if (q) q.addEventListener('input', () => {
+    /* слова запроса без коротких служебных; совпадение в самом вопросе весит вдвое больше, показываем лучшие */
+    const words = norm(q.value).split(/[^а-яa-z0-9]+/).filter(w => w.length > 2).map(w => w.length > 4 ? w.slice(0, Math.max(4, w.length - 2)) : w);
+    const all = $$('.help-group details');
+    const score = all.map(d => {
+      const head = norm($('summary', d).textContent), body = norm($('.ans', d).textContent);
+      return words.reduce((n, w) => n + (head.includes(w) ? 2 : body.includes(w) ? 1 : 0), 0);
+    });
+    const best = Math.max(0, ...score);
+    all.forEach((d, k) => {
+      const hit = !words.length || (best > 0 && score[k] === best);
+      d.hidden = !hit;
+      d.open = !!words.length && hit;
+    });
+    groups.forEach(g => { g.hidden = !$$('details', g).some(d => !d.hidden); });
+    topics.hidden = !!words.length;
+    empty.hidden = !words.length || best > 0;
+  });
+  const form = $('#hc-form'), need = $('#hc-need');
+  if (form){
+    form.addEventListener('change', () => { need.textContent = $('input[name=topic]:checked', form).dataset.need; });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const r = $('input[name=topic]:checked', form);
+      const body = 'Здравствуйте!\n\nМой вопрос:\n\n\nПрикладываю: ' + r.dataset.need + '.\n';
+      location.href = 'mailto:thinktwice.help@gmail.com?subject=' + encodeURIComponent(r.value + '. Think Twice') + '&body=' + encodeURIComponent(body);
     });
   }
 }
