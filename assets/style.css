@@ -2940,3 +2940,6 @@ body[data-page="cases"] .found-row{margin-top:var(--s4);padding-bottom:var(--s3)
 .hero-wrap + .slab{margin-top:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 48px),38% 100%,38% calc(100% - 24px),0 100%)}
 @media (max-width:760px){.hero-wrap + .slab{clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),38% 100%,38% calc(100% - 14px),0 100%)}}
 @media (max-width:540px){.hero-wrap .case-strip-inner{padding-top:20px;padding-bottom:24px}}
+
+/* 15.12: заголовок карточки темы при наведении белый */
+.help-topic:hover h2,.help-topic:hover h2 a{color:#fff}
