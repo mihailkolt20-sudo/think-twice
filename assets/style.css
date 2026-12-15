@@ -2845,3 +2845,13 @@ body[data-page="cases"] .found-row{margin-top:var(--s4);padding-bottom:var(--s3)
 /* 15.12: первый экран темнее — текст читается на любом экране */
 .hero-wrap::before{filter:brightness(.6) saturate(.85)}
 .hero-wrap::after{background:radial-gradient(ellipse 60% 55% at 50% 46%,rgba(12,5,6,.72),rgba(12,5,6,.25) 75%),linear-gradient(180deg,rgba(18,7,8,.66),rgba(18,7,8,.55) 45%,rgba(18,7,8,.86))}
+
+/* 15.12: без точек перед текстом — в поддержке номера, в тарифах пункты разделены тонкими линиями */
+.sup-list{list-style:none;padding:0;margin:var(--s4) 0 0;counter-reset:sl;display:grid;gap:0}
+.sup-list li{counter-increment:sl;position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;padding:14px 0 14px 0!important;border-top:1px solid #E4E4E4}
+.sup-list li:last-child{border-bottom:1px solid #E4E4E4}
+.sup-list li::before{content:counter(sl,decimal-leading-zero)!important;position:static!important;width:auto!important;height:auto!important;border-radius:0!important;background:none!important;font:800 18px/1 var(--display);color:var(--red);letter-spacing:-.02em}
+.plan li::before,.plans-3 .plan li::before,.plan.dark li::before{content:none!important;display:none!important}
+.plans-3 .plan ul{gap:0}
+.plans-3 .plan li{padding:9px 0!important}
+.plans-3 .plan li + li{border-top:1px solid #EFEFEF}
