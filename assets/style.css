@@ -2980,3 +2980,19 @@ body[data-page="cases"] .found-row{margin-top:var(--s4);padding-bottom:var(--s3)
 .hc-row:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .hc-text .hc-time{margin-top:10px;font-size:15px;color:var(--muted)}
 @media (max-width:540px){.hc-row{margin:0 -8px;padding:16px 44px 16px 8px}.hc-row i{right:10px}.hc-row b{font-size:17px}}
+
+/* 15.12: обращение на сайте — форма раскрывается под выбранной темой */
+.hc-row{width:calc(100% + 32px);text-align:left;font:inherit;background:none;border:0;cursor:pointer}
+.hc-row i{transition:transform .2s}
+.hc-row[aria-expanded="true"]{background:var(--ink);color:#fff}
+.hc-row[aria-expanded="true"] span{color:rgba(255,255,255,.72)}
+.hc-row[aria-expanded="true"] i{transform:translateY(-50%) rotate(90deg)}
+.hc-form{display:grid;gap:var(--s4);padding:20px 0 24px}
+.hc-form[hidden]{display:none}
+.hc-form .field textarea{min-height:120px}
+.hc-form .btn{justify-self:start}
+.hc-done{margin-top:20px;padding:20px 24px;border-radius:16px;background:var(--bg);font-size:16px;line-height:1.5;color:var(--ink)}
+.hc-done b{display:block;margin-bottom:4px;font:700 18px/1.3 var(--sans)}
+.hc-done button{margin-top:10px;padding:0;border:0;background:none;font:600 15px/1.3 var(--sans);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hc-done[hidden]{display:none}
+@media (max-width:540px){.hc-row{width:calc(100% + 16px)}.hc-form .btn{justify-self:stretch;justify-content:center;text-align:center}}
