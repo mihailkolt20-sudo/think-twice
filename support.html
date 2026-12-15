@@ -12,7 +12,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=189">
+<link rel="stylesheet" href="assets/style.css?v=191">
 </head>
 <body data-page="support">
 <header class="top">
@@ -51,15 +51,23 @@
     <section class="help-contact" id="contact" aria-labelledby="contact-h">
       <div class="hc-text">
         <h2 id="contact-h">Не нашли ответ?</h2>
-        <p>Выберите тему и опишите вопрос. Или напишите на <a href="mailto:thinktwice.help@gmail.com">thinktwice.help@gmail.com</a>.</p><p class="hc-time">Отвечаем по будням с 10:00 до 19:00 по московскому времени.</p>
+        <p>Заполните форму, и мы ответим на почту. Или напишите сами на <a href="mailto:thinktwice.help@gmail.com">thinktwice.help@gmail.com</a>.</p><p class="hc-time">Отвечаем по будням с 10:00 до 19:00 по московскому времени.</p>
       </div>
-      <ul class="hc-rows" aria-label="Тема обращения">
-          <li data-topic="Вход и аккаунт" data-need="Укажите телефон или почту, привязанные к аккаунту."><button class="hc-row" type="button" aria-expanded="false" aria-controls="hc-form"><b>Вход и аккаунт</b><span>Укажите телефон или почту, привязанные к аккаунту</span><i aria-hidden="true">→</i></button></li>
-          <li data-topic="Оплата" data-need="Укажите тариф и дату оплаты."><button class="hc-row" type="button" aria-expanded="false" aria-controls="hc-form"><b>Оплата</b><span>Укажите тариф и дату оплаты</span><i aria-hidden="true">→</i></button></li>
-          <li data-topic="Проверка поста" data-need="Укажите текст поста и что не так в разборе."><button class="hc-row" type="button" aria-expanded="false" aria-controls="hc-form"><b>Проверка поста</b><span>Укажите текст поста и что не так в разборе</span><i aria-hidden="true">→</i></button></li>
-          <li data-topic="Сбой в работе" data-need="Укажите, что вы делали перед сбоем и какую ошибку увидели."><button class="hc-row" type="button" aria-expanded="false" aria-controls="hc-form"><b>Сбой в работе</b><span>Укажите, что вы делали перед сбоем и какую ошибку увидели</span><i aria-hidden="true">→</i></button></li>
-        </ul>
-        <form class="hc-form form" id="hc-form" novalidate hidden>
+      <div class="hc-box">
+        <form class="hc-form form" id="hc-form" novalidate>
+          <div class="field" id="f-hc-topic">
+            <label for="hc-topic">Тема обращения <i class="req" aria-hidden="true">*</i></label>
+            <div class="hc-select">
+              <select id="hc-topic" name="topic">
+                <option value="" selected disabled>Выберите тему</option>
+                <option value="Вход и аккаунт" data-need="Укажите телефон или почту, привязанные к аккаунту.">Вход и аккаунт</option>
+                <option value="Оплата" data-need="Укажите тариф и дату оплаты.">Оплата</option>
+                <option value="Проверка поста" data-need="Вставьте текст поста и напишите, что не так в разборе.">Проверка поста</option>
+                <option value="Сбой в работе" data-need="Напишите, что вы делали перед сбоем и какую ошибку увидели.">Сбой в работе</option>
+              </select>
+            </div>
+            <span class="msg-err">Выберите тему обращения.</span>
+          </div>
           <div class="field" id="f-hc-mail">
             <label for="hc-mail">Почта для ответа <i class="req" aria-hidden="true">*</i></label>
             <input id="hc-mail" name="mail" type="email" autocomplete="email" inputmode="email" maxlength="80" placeholder="name@mail.ru">
@@ -67,16 +75,17 @@
           </div>
           <div class="field" id="f-hc-text">
             <label for="hc-text">Опишите вопрос <i class="req" aria-hidden="true">*</i></label>
-            <p class="hint" id="hc-hint"></p>
-            <textarea id="hc-text" name="text" maxlength="2000" aria-describedby="hc-hint"></textarea>
+            <textarea id="hc-text" name="text" maxlength="2000" aria-describedby="hc-hint" placeholder="Например: оплатил Pro, но в кабинете остался Start"></textarea>
+            <p class="hint" id="hc-hint" hidden></p>
             <span class="msg-err">Опишите вопрос хотя бы в нескольких словах.</span>
           </div>
           <button class="btn btn-lime" type="submit">Отправить</button>
         </form>
         <div class="hc-done" id="hc-done" role="status" hidden></div>
+        </div>
     </section>
   </div>
 </main>
-<script src="assets/app.js?v=99"></script>
+<script src="assets/app.js?v=100"></script>
 </body>
 </html>

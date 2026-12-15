@@ -1524,45 +1524,48 @@ if (page === 'support'){
     topics.hidden = !!words.length;
     empty.hidden = !words.length || best > 0;
   });
-  /* обращение: форма раскрывается под темой, проверка полей, подтверждение, обращение сохраняется в браузере */
-  const hcForm = $('#hc-form'), hcDone = $('#hc-done'), hcRows = $$('.hc-row');
+  /* обращение: тема, почта, вопрос; проверка полей, подтверждение, обращение сохраняется в браузере */
+  const hcForm = $('#hc-form'), hcDone = $('#hc-done');
   if (hcForm){
-    const mail = $('#hc-mail'), text = $('#hc-text'), hint = $('#hc-hint');
-    let cur = null;
-    const close = () => { hcRows.forEach(b => b.setAttribute('aria-expanded', 'false')); hcForm.hidden = true; cur = null; };
-    hcRows.forEach(b => b.addEventListener('click', () => {
-      const li = b.closest('li');
-      if (cur === li){ close(); return; }
-      close(); hcDone.hidden = true;
-      cur = li; b.setAttribute('aria-expanded', 'true');
-      hint.textContent = li.dataset.need;
-      li.appendChild(hcForm); hcForm.hidden = false;
-      $$('.field', hcForm).forEach(f => f.classList.remove('err'));
-      try { const u = JSON.parse(localStorage.getItem('tt_user') || 'null'); if (u && u.email && u.email.includes('@') && !mail.value) mail.value = u.email; } catch (e) {}
-      (mail.value ? text : mail).focus({ preventScroll: true });
-    }));
+    const topic = $('#hc-topic'), mail = $('#hc-mail'), text = $('#hc-text'), hint = $('#hc-hint');
+    const paint = () => topic.classList.toggle('is-empty', !topic.value);
+    paint();
+    try { const u = store.get('tt_user'); if (u && u.email && u.email.includes('@')) mail.value = u.email; } catch (e) {}
+    topic.addEventListener('change', () => {
+      paint(); topic.closest('.field').classList.remove('err');
+      const o = topic.selectedOptions[0];
+      hint.textContent = o ? o.dataset.need || '' : ''; hint.hidden = !hint.textContent;
+    });
     [mail, text].forEach(el => el.addEventListener('input', () => el.closest('.field').classList.remove('err')));
     hcForm.addEventListener('submit', e => {
       e.preventDefault();
-      const okMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim());
-      const okText = text.value.trim().split(/\s+/).filter(Boolean).length >= 3;
-      $('#f-hc-mail').classList.toggle('err', !okMail);
-      $('#f-hc-text').classList.toggle('err', !okText);
-      if (!okMail || !okText){ (okMail ? text : mail).focus(); return; }
-      const topic = cur.dataset.topic, addr = mail.value.trim();
+      const ok = {
+        topic: !!topic.value,
+        mail: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()),
+        text: text.value.trim().split(/\s+/).filter(Boolean).length >= 3,
+      };
+      $('#f-hc-topic').classList.toggle('err', !ok.topic);
+      $('#f-hc-mail').classList.toggle('err', !ok.mail);
+      $('#f-hc-text').classList.toggle('err', !ok.text);
+      const bad = !ok.topic ? topic : !ok.mail ? mail : !ok.text ? text : null;
+      if (bad){ bad.focus(); return; }
+      const addr = mail.value.trim(), t = topic.value;
       try {
         const list = JSON.parse(localStorage.getItem('tt_tickets') || '[]');
-        list.unshift({ topic, mail: addr, text: text.value.trim(), at: new Date().toISOString() });
+        list.unshift({ topic: t, mail: addr, text: text.value.trim(), at: new Date().toISOString() });
         localStorage.setItem('tt_tickets', JSON.stringify(list.slice(0, 20)));
       } catch (e) {}
-      const row = cur;
-      close(); text.value = '';
+      hcForm.hidden = true;
       hcDone.innerHTML = '';
-      hcDone.append(h('b', { text: 'Обращение принято' }), document.createTextNode('Тема: ' + topic + '. Ответим на ' + addr + ' в течение рабочего дня.'));
-      const again = h('button', { type: 'button', text: 'Написать ещё' });
-      again.addEventListener('click', () => { hcDone.hidden = true; $('.hc-row', row).focus(); });
-      hcDone.append(h('br'), again);
+      const again = h('button', { type: 'button', text: 'Написать ещё одно обращение' });
+      again.addEventListener('click', () => {
+        hcForm.reset(); topic.value = ''; paint(); hint.hidden = true;
+        const u = store.get('tt_user'); if (u && u.email && u.email.includes('@')) mail.value = u.email;
+        hcDone.hidden = true; hcForm.hidden = false; topic.focus();
+      });
+      hcDone.append(h('b', { text: 'Обращение принято' }), document.createTextNode('Тема: ' + t + '. Ответим на ' + addr + ' в течение рабочего дня.'), h('br'), again);
       hcDone.hidden = false;
+      hcDone.focus && hcDone.setAttribute('tabindex', '-1'); hcDone.focus();
     });
   }
 }
