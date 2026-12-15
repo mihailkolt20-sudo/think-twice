@@ -2799,3 +2799,12 @@ body[data-page="cases"] .cat-layout{display:block}
 @keyframes heroDolly{to{transform:scale(1.02) translate3d(2.5%,0,0)}}
 @media (max-width:860px){.hero-wrap::before{background-image:url("../img/photos/hero-m.jpg");background-position:center;animation-duration:20s}}
 @media (prefers-reduced-motion:reduce){.hero-wrap::before{animation:none;transform:none}}
+
+/* 15.12: читаемость первого экрана — фото темнее, за текстом мягкое тёмное пятно, текст крупнее и плотнее */
+.hero-wrap::before{filter:brightness(.78) saturate(.9)}
+.hero-wrap::after{background:radial-gradient(ellipse 62% 52% at 50% 46%,rgba(14,6,7,.62),rgba(14,6,7,0) 72%),linear-gradient(180deg,rgba(20,8,9,.62),rgba(20,8,9,.5) 45%,rgba(20,8,9,.84))}
+#hero-title{text-shadow:0 2px 28px rgba(0,0,0,.55)}
+.hero-wrap .intro-copy > p{font-size:20px;font-weight:500;line-height:1.5;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.hero-wrap .intro-actions p{font-size:15px;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero-wrap .intro-actions p a{font-weight:600}
+@media (max-width:540px){.hero-wrap .intro-copy > p{font-size:17px}.hero-wrap .intro-actions p{font-size:14px}}
