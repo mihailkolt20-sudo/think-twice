@@ -2740,13 +2740,6 @@ body[data-page="check"] #pf-fields .own-words label{font-weight:500!important;fo
 body[data-page="cases"] .cat-layout{display:block}
 .cat-filters{margin-top:var(--s5)}
 .kind-h{margin:0 0 var(--s3);font:800 22px/1.2 var(--display);letter-spacing:-.01em;color:var(--ink)}
-.seg{display:flex;gap:4px;width:fit-content;max-width:100%;padding:4px;border-radius:14px;box-shadow:inset 0 0 0 1px #D2D2D2;background:#fff}
-.seg label{position:relative;flex:none}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg span{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;font:600 15px/1 var(--sans);color:var(--text);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
-.seg label:hover span{color:var(--ink);background:#F2F2F2}
-.seg input:checked + span{background:var(--ink);color:#fff}
-.seg input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
 .sel-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s4)}
 .sel{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 14px;border-radius:10px;box-shadow:inset 0 0 0 1px #D2D2D2;background:#fff;cursor:pointer}
 .sel:hover{box-shadow:inset 0 0 0 1px var(--ink)}
@@ -2758,9 +2751,6 @@ body[data-page="cases"] .cat-layout{display:block}
 .reset-link:hover{color:var(--ink)}
 @media (max-width:760px){
   .kind-h{font-size:19px}
-  .seg{width:auto;overflow-x:auto;margin:0 calc(-1 * var(--gutter));border-radius:0;box-shadow:none;padding:0 var(--gutter);background:none;scrollbar-width:none}
-  .seg span{min-height:40px;padding:0 16px;box-shadow:inset 0 0 0 1px #D2D2D2;font-size:14px}
-  .seg input:checked + span{box-shadow:none}
   .sel-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .sel-row .sel:first-child{grid-column:1 / -1}
   .sel select{flex:1;min-width:0}
@@ -2845,3 +2835,13 @@ body[data-page="cases"] .found-row{margin-top:var(--s4);padding-bottom:var(--s3)
 #q-hints button + button{margin-left:12px;padding-left:12px;position:relative}
 #q-hints button + button::before{content:"";position:absolute;left:0;top:50%;width:1px;height:.95em;background:#D2D2D2;transform:translateY(-50%)}
 @media (max-width:540px){.q-hints{flex-wrap:nowrap;white-space:nowrap}#q-hints{flex-wrap:nowrap}#q-hints button:nth-child(n+4){display:none}}
+
+/* 15.12: тарифы и вопросы по центру — заголовок над карточками, список вопросов уже и по центру */
+.plans-sec .row-head{justify-content:center;text-align:center}
+.plans-sec .row-head > div{margin:0 auto}
+#faq-title{text-align:center}
+#faq .faq{max-width:880px;margin-left:auto;margin-right:auto}
+
+/* 15.12: первый экран темнее — текст читается на любом экране */
+.hero-wrap::before{filter:brightness(.6) saturate(.85)}
+.hero-wrap::after{background:radial-gradient(ellipse 60% 55% at 50% 46%,rgba(12,5,6,.72),rgba(12,5,6,.25) 75%),linear-gradient(180deg,rgba(18,7,8,.66),rgba(18,7,8,.55) 45%,rgba(18,7,8,.86))}
