@@ -2862,3 +2862,27 @@ body[data-page="cases"] .found-row{margin-top:var(--s4);padding-bottom:var(--s3)
 .sup-item h3{margin:0;font:700 17px/1.3 var(--sans);color:var(--ink)}
 .sup-item p{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--text)}
 @media (max-width:640px){.sup-grid{grid-template-columns:1fr}}
+
+/* 15.12: «Что указать в обращении» — одна белая панель, четыре колонки через тонкие линии */
+.sup-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:var(--s5) 0;border-radius:24px;background:#fff}
+.sup-item{padding:0 var(--s5);border-radius:0;background:none}
+.sup-item + .sup-item{border-left:1px solid #E6E6E6}
+.sup-item h3{font:500 14px/1.3 var(--sans);color:var(--muted)}
+.sup-item p{margin-top:10px;font:600 17px/1.4 var(--sans);color:var(--ink)}
+@media (max-width:900px){
+  .sup-grid{grid-template-columns:1fr 1fr;padding:0}
+  .sup-item{padding:var(--s4) var(--s5)}
+  .sup-item:nth-child(odd){border-left:0}
+  .sup-item:nth-child(n+3){border-top:1px solid #E6E6E6}
+}
+@media (max-width:540px){
+  .sup-grid{grid-template-columns:1fr}
+  .sup-item + .sup-item{border-left:0;border-top:1px solid #E6E6E6}
+}
+@media (min-width:541px){
+  .sup-grid{grid-template-columns:1fr 1fr;padding:0}
+  .sup-item{padding:var(--s5) var(--s6)}
+  .sup-item + .sup-item{border-left:0}
+  .sup-item:nth-child(even){border-left:1px solid #E6E6E6}
+  .sup-item:nth-child(n+3){border-top:1px solid #E6E6E6}
+}
