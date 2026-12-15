@@ -2808,3 +2808,5 @@ body[data-page="cases"] .cat-layout{display:block}
 .hero-wrap .intro-actions p{font-size:15px;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .hero-wrap .intro-actions p a{font-weight:600}
 @media (max-width:540px){.hero-wrap .intro-copy > p{font-size:17px}.hero-wrap .intro-actions p{font-size:14px}}
+/* 15.12: на телефоне «рваный» верх первой винной секции заезжал на полосу «100+» — у неё верх ровный */
+@media (max-width:760px){.hero-wrap + .slab{margin-top:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),38% 100%,38% calc(100% - 14px),0 100%)}}
