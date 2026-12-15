@@ -3012,3 +3012,5 @@ body[data-page="cases"] .found-row{margin-top:var(--s4);padding-bottom:var(--s3)
 .hc-form .btn{justify-self:stretch;justify-content:center;text-align:center}
 .hc-done{margin-top:0}
 .hc-form .field.err input,.hc-form .field.err textarea,.hc-form .field.err .hc-select select{border-color:var(--risk-high);background:var(--high-bg)}
+/* 15.12: кнопка формы обращения той же формы, что поля */
+.hc-form .btn{min-height:56px;padding-top:0;padding-bottom:0;border-radius:12px}
