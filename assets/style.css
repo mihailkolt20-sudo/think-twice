@@ -2791,3 +2791,11 @@ body[data-page="cases"] .cat-layout{display:block}
 @media (prefers-reduced-motion:reduce){#hz-cta .btn::after{animation:none;display:none}}
 /* 15.12: верхний комментарий не обрезается полосой — плавно уходит под шапку */
 .igc-list{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 64px);mask-image:linear-gradient(to bottom,transparent 0,#000 64px)}
+
+/* 15.12: «живой» первый экран без видеофайла — камера медленно едет вдоль вешалок по нашему фото */
+.hero-wrap{position:relative;isolation:isolate;overflow:hidden;background:#2a1416!important}
+.hero-wrap::before{content:"";position:absolute;inset:-5%;z-index:-2;background:url("../img/photos/hero.jpg") center 40% / cover no-repeat;transform:scale(1.06) translate3d(-2.5%,0,0);animation:heroDolly 26s ease-in-out infinite alternate;will-change:transform}
+.hero-wrap::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(20,8,9,.66),rgba(20,8,9,.52) 45%,rgba(20,8,9,.82))}
+@keyframes heroDolly{to{transform:scale(1.02) translate3d(2.5%,0,0)}}
+@media (max-width:860px){.hero-wrap::before{background-image:url("../img/photos/hero-m.jpg");background-position:center;animation-duration:20s}}
+@media (prefers-reduced-motion:reduce){.hero-wrap::before{animation:none;transform:none}}
