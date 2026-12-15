@@ -2810,3 +2810,38 @@ body[data-page="cases"] .cat-layout{display:block}
 @media (max-width:540px){.hero-wrap .intro-copy > p{font-size:17px}.hero-wrap .intro-actions p{font-size:14px}}
 /* 15.12: на телефоне «рваный» верх первой винной секции заезжал на полосу «100+» — у неё верх ровный */
 @media (max-width:760px){.hero-wrap + .slab{margin-top:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),38% 100%,38% calc(100% - 14px),0 100%)}}
+
+/* 15.12: база кейсов — главный поиск с подсказками и одна строка вкладок, как меню в шапке */
+.cat-top-v2{display:block}
+.cat-top-v2 .big-search{display:block;position:relative;max-width:none;margin-top:var(--s5)}
+.cat-top-v2 .big-search svg{position:absolute;left:22px;top:50%;transform:translateY(-50%);color:var(--muted)}
+body[data-page="cases"] .cat-top-v2 .big-search input{width:100%;min-height:64px;padding:0 24px 0 58px;border:1.5px solid #CFCFCF;border-radius:16px;background:#fff;font-size:19px}
+body[data-page="cases"] .cat-top-v2 .big-search input:focus{border-color:var(--ink);outline:none}
+.q-hints{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:var(--s3) 0 0;font-size:15px;color:var(--muted)}
+.q-hints button{padding:2px 0;border:0;background:none;font:inherit;color:var(--ink);text-decoration:underline;text-decoration-color:#C8C8C8;text-underline-offset:4px;cursor:pointer}
+.q-hints button:hover{color:var(--red);text-decoration-color:currentColor}
+.kind-tabs{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s4);margin-top:var(--s6);border-bottom:2px solid var(--ink)}
+.ktabs{display:flex;gap:var(--s5)}
+.ktabs label{position:relative}
+.ktabs input{position:absolute;opacity:0;pointer-events:none}
+.ktabs span{display:block;padding:0 0 12px;margin-bottom:-2px;border-bottom:2px solid transparent;font:500 18px/1.2 var(--sans);color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+.ktabs label:hover span{color:var(--ink)}
+.ktabs input:checked + span{color:var(--ink);border-bottom-color:var(--red)}
+.ktabs input:focus-visible + span{outline:3px solid var(--focus);outline-offset:4px}
+.sort-toggle{margin-bottom:10px;padding:0;border:0;background:none;font:500 15px/1.2 var(--sans);color:var(--text);cursor:pointer;white-space:nowrap}
+.sort-toggle::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+.sort-toggle:hover{color:var(--red)}
+body[data-page="cases"] .found-row{margin-top:var(--s4);padding-bottom:var(--s3);border-bottom:1px solid #E4E4E4}
+@media (max-width:760px){
+  body[data-page="cases"] .cat-top-v2 .big-search input{min-height:56px;font-size:16px;padding-left:50px}
+  .cat-top-v2 .big-search svg{left:18px}
+  .q-hints{font-size:14px}
+  .kind-tabs{flex-wrap:wrap;border-bottom:0}
+  .ktabs{order:1;width:calc(100% + 2 * var(--gutter));margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter);overflow-x:auto;gap:var(--s4);border-bottom:2px solid var(--ink);scrollbar-width:none}
+  .ktabs span{font-size:16px}
+  .sort-toggle{order:2;margin:var(--s3) 0 0}
+}
+#q-hints{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 0}
+#q-hints button + button{margin-left:12px;padding-left:12px;position:relative}
+#q-hints button + button::before{content:"";position:absolute;left:0;top:50%;width:1px;height:.95em;background:#D2D2D2;transform:translateY(-50%)}
+@media (max-width:540px){.q-hints{flex-wrap:nowrap;white-space:nowrap}#q-hints{flex-wrap:nowrap}#q-hints button:nth-child(n+4){display:none}}

@@ -860,7 +860,7 @@ if (page === 'result'){
 
 
 if (page === 'cases'){
-  const grid = $('#grid'), q = $('#q'), sort = $('#sort'), topicSel = $('#topic'), where = $('#where'), kindBox = $('#kind');
+  const grid = $('#grid'), q = $('#q'), sort = $('#sort'), kindBox = $('#kind');
   /* «Что вы публикуете?»: форматы из базы, собранные в четыре понятные группы */
   const kindOf = c => {
     const f = norm(c.format);
@@ -873,16 +873,17 @@ if (page === 'cases'){
   const state = {
     kind: pick(params.get('kind') || '', ['', 'post', 'ads', 'product', 'show'], ''),
     topic: params.get('topic') || '',
-    where: pick(params.get('where') || '', ['', 'ru', 'world'], ''),
     q: params.get('q') || '',
     sort: pick(params.get('sort') || 'new', ['new', 'old'], 'new')
   };
-  q.value = state.q; sort.value = state.sort; where.value = state.where;
+  q.value = state.q;
+  const sortLabel = () => { const t = state.sort === 'old' ? 'Сначала старые' : 'Сначала новые'; sort.textContent = t; sort.setAttribute('aria-label', 'Порядок: ' + t.toLowerCase() + '. Нажмите, чтобы поменять'); };
+  sortLabel();
   $$('input[name="kind"]', kindBox).forEach(r => { r.checked = r.value === state.kind; });
 
   const saveUrl = () => {
     const u = new URLSearchParams();
-    ['kind', 'topic', 'where', 'q'].forEach(k => { if (state[k]) u.set(k, state[k]); });
+    ['kind', 'topic', 'q'].forEach(k => { if (state[k]) u.set(k, state[k]); });
     if (state.sort !== 'new') u.set('sort', state.sort);
     history.replaceState(null, '', 'cases.html' + (u.toString() ? '?' + u : ''));
   };
@@ -893,8 +894,6 @@ if (page === 'cases'){
     let list = d.cases.filter(c => {
       if (state.kind && kindOf(c) !== state.kind) return false;
       if (state.topic && c.topic !== state.topic) return false;
-      if (state.where === 'ru' && c.country !== 'Россия') return false;
-      if (state.where === 'world' && c.country === 'Россия') return false;
       if (!words.length) return true;
       const hay = norm([c.brand, c.title, c.what, c.topic, c.country, c.format, c.channel, c.keywords.join(' ')].join(' '));
       return words.every(w => hay.includes(w));
@@ -907,19 +906,19 @@ if (page === 'cases'){
     metaFootnote(grid);
     $('#empty').hidden = !!list.length;
     $('#found').textContent = list.length ? 'Найдено: ' + plural(list.length, 'история', 'истории', 'историй') : 'Ничего не найдено';
-    $('#reset-top').hidden = !(state.kind || state.topic || state.where || state.q);
+    $('#reset-top').hidden = !(state.kind || state.topic || state.q);
   }
 
   let t;
   q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { state.q = q.value.trim(); saveUrl(); render(); }, 150); });
   q.addEventListener('keydown', e => { if (e.key === 'Enter') q.blur(); });
   kindBox.addEventListener('change', e => { state.kind = e.target.value; saveUrl(); render(); });
-  topicSel.addEventListener('change', () => { state.topic = topicSel.value; saveUrl(); render(); });
-  where.addEventListener('change', () => { state.where = where.value; saveUrl(); render(); });
-  sort.addEventListener('change', () => { state.sort = sort.value; saveUrl(); render(); });
+  sort.addEventListener('click', () => { state.sort = state.sort === 'old' ? 'new' : 'old'; sortLabel(); saveUrl(); render(); });
+  /* подсказки под поиском: слово сразу подставляется в поиск */
+  $$('#q-hints button').forEach(b => b.addEventListener('click', () => { q.value = state.q = b.textContent; saveUrl(); render(); }));
   const reset = () => {
-    Object.assign(state, { kind: '', topic: '', where: '', q: '' });
-    q.value = ''; topicSel.value = ''; where.value = '';
+    Object.assign(state, { kind: '', topic: '', q: '' });
+    q.value = '';
     $$('input[name="kind"]', kindBox).forEach(r => { r.checked = r.value === ''; });
     saveUrl(); render();
   };
@@ -931,9 +930,6 @@ if (page === 'cases'){
     try {
       const d = await loadCases();
       if (state.topic && !d.topics.some(x => x.name === state.topic)) state.topic = '';
-      topicSel.length = 1;
-      d.topics.forEach(x => topicSel.append(h('option', { value: x.name, text: x.name.charAt(0).toLowerCase() + x.name.slice(1) })));
-      topicSel.value = state.topic;
       render();
     } catch (e) {
       grid.hidden = true; $('#error').hidden = false; $('#found').textContent = ' ';

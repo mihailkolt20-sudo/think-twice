@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/style.css?v=172">
+<link rel="stylesheet" href="assets/style.css?v=175">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="cases">
@@ -35,31 +35,27 @@
 
 <main class="flow wide">
   <div class="wrap">
-    <div class="cat-top">
+    <div class="cat-top cat-top-v2">
       <h1>База кейсов</h1>
-      <label class="search">
+      <label class="search big-search">
         <span class="sr">Поиск по базе</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-        <input id="q" type="search" placeholder="Слово из поста или тема" autocomplete="off" enterkeyhint="search">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Вставьте слово из своего поста" autocomplete="off" enterkeyhint="search">
       </label>
+      <p class="q-hints"><span>Например:</span> <span class="seps" id="q-hints"><button type="button">нейросеть</button><button type="button">размер</button><button type="button">праздник</button><button type="button">флаг</button><button type="button">модель</button></span></p>
     </div>
 
     <div class="cat-layout">
       <div class="cat-main">
-        <div class="cat-filters">
-          <p class="kind-h" id="kind-h">Что вы публикуете?</p>
-          <div class="seg" id="kind" role="radiogroup" aria-labelledby="kind-h">
-            <label><input type="radio" name="kind" value="" checked><span>Всё</span></label>
-            <label><input type="radio" name="kind" value="post"><span>Пост в соцсетях</span></label>
-            <label><input type="radio" name="kind" value="ads"><span>Реклама и съёмка</span></label>
-            <label><input type="radio" name="kind" value="product"><span>Товар и принт</span></label>
-            <label><input type="radio" name="kind" value="show"><span>Показ и интервью</span></label>
+        <div class="kind-tabs">
+          <div class="ktabs" id="kind" role="radiogroup" aria-label="Что публикуете">
+            <label><input type="radio" name="kind" value="" checked><span>Все</span></label>
+            <label><input type="radio" name="kind" value="post"><span>Посты</span></label>
+            <label><input type="radio" name="kind" value="ads"><span>Реклама</span></label>
+            <label><input type="radio" name="kind" value="product"><span>Товары</span></label>
+            <label><input type="radio" name="kind" value="show"><span>Показы</span></label>
           </div>
-          <div class="sel-row">
-            <label class="sel"><span>Тема</span><select id="topic"><option value="">все</option></select></label>
-            <label class="sel"><span>Где</span><select id="where"><option value="">везде</option><option value="ru">в России</option><option value="world">за рубежом</option></select></label>
-            <label class="sel"><span>Сначала</span><select id="sort"><option value="new">новые</option><option value="old">старые</option></select></label>
-          </div>
+          <button class="sort-toggle" type="button" id="sort" aria-label="Порядок: сначала новые">Сначала новые</button>
         </div>
         <div class="found-row">
           <p class="found" id="found" aria-live="polite">&nbsp;</p>
@@ -126,6 +122,6 @@
   <a href="check.html" class="tab-main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Проверить</span></a>
   <a href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Кабинет</span></a>
 </nav>
-<script src="assets/app.js?v=92"></script>
+<script src="assets/app.js?v=93"></script>
 </body>
 </html>
