@@ -2964,3 +2964,5 @@ body[data-page="cases"] .found-row{margin-top:var(--s4);padding-bottom:var(--s3)
 .help-topic h2{margin-top:24px}
 .help-topic{padding-bottom:64px;min-height:0}
 @media (max-width:900px){.help-topic{padding-bottom:22px}.help-topic .ht-go{top:26px;bottom:auto;right:24px}.help-topic h2{margin-top:16px}}
+/* 15.12: в панели помощи своё фото — вязаные свитера, не повтор главной */
+.help-hero::before{background-image:url("../img/photos/sweaters.jpg");background-position:center;filter:brightness(.62) saturate(.8)}
